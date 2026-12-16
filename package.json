@@ -16,6 +16,7 @@
     "migrate:prod": "cross-env NODE_OPTIONS=--no-deprecation MIGRATE_DB=1 payload migrate",
     "vercel-build": "node scripts/vercel-build.mjs",
     "db:backup": "node scripts/db-backup.mjs",
+    "seed:prod": "node scripts/prod-run.mjs",
     "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/index.ts",
     "typecheck": "tsc --noEmit"
   },
