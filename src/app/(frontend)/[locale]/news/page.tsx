@@ -6,8 +6,15 @@ import { ContentSM } from '@/services/content/ContentSM'
 import { getGlobals, getReadContext } from '@/utilities/data'
 import { NewsGrid } from '@/blocks/RenderBlocks'
 import { PageHero } from '../_hero'
+import { pageMeta } from '@/utilities/metadata'
 
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ page?: string }> }
+
+export async function generateMetadata({ params }: Props) {
+  const { locale } = await params
+  if (!isLocale(locale)) return {}
+  return pageMeta({ locale, path: '/news', title: (await getGlobals(locale)).uiMap.news })
+}
 
 export default async function NewsIndex({ params, searchParams }: Props) {
   const { locale: raw } = await params

@@ -6,8 +6,16 @@ import { getGlobals, getReadContext, getTaxonomies } from '@/utilities/data'
 import { MapView } from '@/components/map'
 import { mapLabels, mapPoints } from '@/utilities/map'
 import { PageHero } from '../_hero'
+import { pageMeta } from '@/utilities/metadata'
 
 type Props = { params: Promise<{ locale: string }> }
+
+export async function generateMetadata({ params }: Props) {
+  const { locale } = await params
+  if (!isLocale(locale)) return {}
+  const { uiMap } = await getGlobals(locale)
+  return pageMeta({ locale, path: '/map', title: uiMap.mapLink, description: uiMap.mapNote })
+}
 
 /** Carte interactive Mapbox : seules les fiches avec coordonnées vérifiées apparaissent. */
 export default async function MapPage({ params }: Props) {

@@ -120,6 +120,13 @@ async function run() {
       mapArea: 'Rechercher dans cette zone', mapAreaReset: 'Toute la région', mapEmpty: 'Aucun lieu ne correspond à ces filtres dans cette zone.',
       offline: 'Vous êtes hors ligne : les fiches déjà consultées restent disponibles.', offlineLink: 'Voir les fiches enregistrées', offlineTitle: 'Hors ligne',
       offlineText: 'Cette page n’a pas encore été consultée sur cet appareil. Voici les fiches disponibles sans connexion :',
+      newsletterSubmit: 'Je m’inscris', newsletterSent: 'Merci ! Confirmez votre inscription grâce au lien que nous venons de vous envoyer par e-mail.',
+      newsletterError: 'Merci d’indiquer une adresse e-mail valide.', newsletterEmailSubject: 'Confirmez votre inscription à la newsletter',
+      newsletterEmailText: 'Bonjour, vous avez demandé à recevoir les actualités de Discover Fitovinagny. Confirmez votre inscription en ouvrant ce lien (valable 48 heures) :',
+      newsletterEmailButton: 'Confirmer mon inscription', newsletterEmailIgnore: 'Si vous n’êtes pas à l’origine de cette demande, ignorez simplement ce message : vous ne serez pas inscrit.',
+      newsletterTitle: 'Newsletter', newsletterConfirmText: 'Plus qu’une étape : confirmez votre inscription à la newsletter.',
+      newsletterConfirmed: 'Votre inscription est confirmée. À bientôt dans votre boîte mail !',
+      newsletterInvalid: 'Ce lien n’est plus valide (déjà utilisé ou expiré). Vous pouvez vous réinscrire depuis le site.',
       offlineNone: 'Aucune fiche enregistrée pour l’instant. Consultez des fiches quand vous avez du réseau : elles resteront disponibles ici.',
     },
     en: {
@@ -142,6 +149,13 @@ async function run() {
       mapArea: 'Search this area', mapAreaReset: 'Whole region', mapEmpty: 'No place matches these filters in this area.',
       offline: 'You are offline: listings you have already viewed are still available.', offlineLink: 'See saved listings', offlineTitle: 'Offline',
       offlineText: 'This page has not been viewed on this device yet. Here are the listings available without a connection:',
+      newsletterSubmit: 'Subscribe', newsletterSent: 'Thank you! Please confirm your subscription using the link we have just emailed you.',
+      newsletterError: 'Please enter a valid email address.', newsletterEmailSubject: 'Please confirm your newsletter subscription',
+      newsletterEmailText: 'Hello, you asked to receive news from Discover Fitovinagny. Please confirm your subscription by opening this link (valid for 48 hours):',
+      newsletterEmailButton: 'Confirm my subscription', newsletterEmailIgnore: 'If you did not make this request, simply ignore this message: you will not be subscribed.',
+      newsletterTitle: 'Newsletter', newsletterConfirmText: 'One last step: please confirm your newsletter subscription.',
+      newsletterConfirmed: 'Your subscription is confirmed. See you soon in your inbox!',
+      newsletterInvalid: 'This link is no longer valid (already used or expired). You can subscribe again from the website.',
       offlineNone: 'No saved listings yet. View listings while you have a connection: they will stay available here.',
     },
     mg: {
@@ -164,6 +178,13 @@ async function run() {
       mapArea: 'Hikaroka amin’ity faritra ity', mapAreaReset: 'Ny faritra manontolo', mapEmpty: 'Tsy misy toerana mifanaraka amin’ireo sivana ireo eto amin’ity faritra ity.',
       offline: 'Tsy misy tambajotra ianao: mbola azo jerena ireo lisitra efa nojerenao.', offlineLink: 'Jereo ireo lisitra voatahiry', offlineTitle: 'Tsy misy tambajotra',
       offlineText: 'Mbola tsy nojerena tamin’ity fitaovana ity ity pejy ity. Ireto ny lisitra azo jerena na tsy misy tambajotra aza:',
+      newsletterSubmit: 'Hisoratra anarana', newsletterSent: 'Misaotra! Hamafiso ny fisoratanao amin’ny alalan’ny rohy vao nalefanay tamin’ny mailakao.',
+      newsletterError: 'Ampidiro adiresy mailaka marina azafady.', newsletterEmailSubject: 'Hamafiso ny fisoratanao amin’ny gazetiboky',
+      newsletterEmailText: 'Salama, nangataka ny handray ny vaovaon’i Discover Fitovinagny ianao. Hamafiso ny fisoratanao amin’ny fanokafana ity rohy ity (manan-kery 48 ora):',
+      newsletterEmailButton: 'Hamafiso ny fisoratako', newsletterEmailIgnore: 'Raha tsy ianao no nangataka izany, aza raharahiana ity hafatra ity: tsy ho voasoratra ianao.',
+      newsletterTitle: 'Gazetiboky', newsletterConfirmText: 'Dingana iray sisa: hamafiso ny fisoratanao amin’ny gazetiboky.',
+      newsletterConfirmed: 'Voamafy ny fisoratanao. Mandra-pihaona ao amin’ny mailakao!',
+      newsletterInvalid: 'Tsy manan-kery intsony ity rohy ity (efa nampiasaina na lany daty). Afaka misoratra indray ianao ao amin’ny tranonkala.',
       offlineNone: 'Mbola tsy misy lisitra voatahiry. Jereo ireo lisitra rehefa misy tambajotra: hijanona ho azo jerena eto izy ireo.',
     },
   }
@@ -396,6 +417,27 @@ async function run() {
     ],
   }))
 
+  const NEWSLETTER: Record<Lang, { k: string; t: string; p: string; n: string }> = {
+    fr: {
+      k: 'Newsletter',
+      t: 'Les nouvelles de Fitovinagny',
+      p: 'Nouvelles adresses, programme du festival, conseils de voyage : une à deux lettres par mois, pas plus.',
+      n: 'Un e-mail de confirmation vous sera envoyé. Désinscription en un clic depuis chaque newsletter.',
+    },
+    en: {
+      k: 'Newsletter',
+      t: 'News from Fitovinagny',
+      p: 'New places, festival programme, travel tips: one or two letters a month, no more.',
+      n: 'You will receive a confirmation email. Unsubscribe in one click from any newsletter.',
+    },
+    mg: {
+      k: 'Gazetiboky',
+      t: 'Vaovao avy any Fitovinagny',
+      p: 'Toerana vaovao, fandaharan’ny festival, torohevitra ho an’ny dia: taratasy iray na roa isam-bolana, tsy mihoatra.',
+      n: 'Hahazo mailaka fanamafisana ianao. Afaka miala amin’ny tsindry iray isaky ny gazetiboky.',
+    },
+  }
+
   await createPage('home', (l) => {
     const h = T[l].home
     const catLink: Record<string, object> = {
@@ -424,6 +466,7 @@ async function run() {
         { blockType: 'listings', theme: 'green', kicker: h.xk, title: h.xt, intro: h.xp, listingType: 'activity', source: 'featured', limit: 5, display: 'mosaic', cta: route('explore/activities', h.xall, 'sun') },
         { blockType: 'featuredEvent', theme: 'dark', kicker: h.fk, event: fest.id, rows: h.frows.map(([label, value]: string[]) => ({ label, value })), images: ['troupe', 'fete', 'paint'].map(M), cta: pageLink(festival, h.fb, 'sun') },
         { blockType: 'news', kicker: T[l].ui.explore, title: ui[l].news, limit: 3, cta: route('news', ui[l].seeAll, 'soft') },
+        { blockType: 'newsletter', theme: 'sand', kicker: NEWSLETTER[l].k, title: NEWSLETTER[l].t, intro: NEWSLETTER[l].p, note: NEWSLETTER[l].n },
         { blockType: 'iconCards', kicker: h.lk, title: h.lt, intro: h.lp, items: h.plan.map(([k, title, icon]: string[]) => ({ icon, title, text: T[l].ui.open, link: planLink[k] })) },
         { blockType: 'cta', kicker: h.zk, title: h.zt, text: h.zp, image: M('palms'), links: [{ link: route('explore/places', h.zb, 'sun') }] },
       ],

@@ -30,6 +30,13 @@ export const Settings: GlobalConfig = {
             t('secondaryTagline', 'Signature secondaire', 'The Soul of Southeast Madagascar'),
             { name: 'frenchSignature', type: 'text', defaultValue: 'Découvrez une terre de culture, de nature et de rencontres.' },
             { name: 'logo', type: 'upload', relationTo: 'media' },
+            {
+              name: 'seoImage',
+              label: 'Image de partage par défaut',
+              type: 'upload',
+              relationTo: 'media',
+              admin: { description: 'Utilisée sur les réseaux sociaux quand une page n’a ni image SEO ni image principale (format paysage conseillé).' },
+            },
           ],
         },
         {
@@ -175,6 +182,18 @@ const ui: [string, string, string][] = [
   ['offlineLink', 'Hors ligne : lien vers les fiches enregistrées', 'Voir les fiches enregistrées'],
   ['offlineTitle', 'Hors ligne : titre de la page', 'Hors ligne'],
   ['offlineText', 'Hors ligne : texte de la page', 'Cette page n’a pas encore été consultée sur cet appareil. Voici les fiches disponibles sans connexion :'],
+  // Newsletter (double opt-in)
+  ['newsletterSubmit', 'Newsletter : bouton d’inscription', 'Je m’inscris'],
+  ['newsletterSent', 'Newsletter : message après inscription', 'Merci ! Confirmez votre inscription grâce au lien que nous venons de vous envoyer par e-mail.'],
+  ['newsletterError', 'Newsletter : adresse invalide', 'Merci d’indiquer une adresse e-mail valide.'],
+  ['newsletterEmailSubject', 'Newsletter : objet de l’e-mail de confirmation', 'Confirmez votre inscription à la newsletter'],
+  ['newsletterEmailText', 'Newsletter : texte de l’e-mail de confirmation', 'Bonjour, vous avez demandé à recevoir les actualités de Discover Fitovinagny. Confirmez votre inscription en ouvrant ce lien (valable 48 heures) :'],
+  ['newsletterEmailButton', 'Newsletter : bouton de confirmation (e-mail et page)', 'Confirmer mon inscription'],
+  ['newsletterEmailIgnore', 'Newsletter : mention « pas à l’origine de la demande »', 'Si vous n’êtes pas à l’origine de cette demande, ignorez simplement ce message : vous ne serez pas inscrit.'],
+  ['newsletterTitle', 'Newsletter : titre de la page de confirmation', 'Newsletter'],
+  ['newsletterConfirmText', 'Newsletter : page de confirmation (avant le clic)', 'Plus qu’une étape : confirmez votre inscription à la newsletter.'],
+  ['newsletterConfirmed', 'Newsletter : inscription confirmée', 'Votre inscription est confirmée. À bientôt dans votre boîte mail !'],
+  ['newsletterInvalid', 'Newsletter : lien invalide ou expiré', 'Ce lien n’est plus valide (déjà utilisé ou expiré). Vous pouvez vous réinscrire depuis le site.'],
   ['offlineNone', 'Hors ligne : aucune fiche enregistrée', 'Aucune fiche enregistrée pour l’instant. Consultez des fiches quand vous avez du réseau : elles resteront disponibles ici.'],
 ]
 

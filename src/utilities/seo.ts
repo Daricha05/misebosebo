@@ -1,0 +1,76 @@
+/**
+ * Métadonnées des pages publiques (M4) : titre, description, OpenGraph / Twitter, canonical et `hreflang` FR / EN / MG.
+ * Les slugs ne sont pas traduits : une page existe à la même adresse dans les trois langues, seul le préfixe change.
+ */
+import type { Metadata } from 'next'
+import { LOCALE_CODES, type Locale } from '@/i18n/locales'
+import type { Media } from '@/payload-types'
+
+/** Adresse publique du site (sans « / » final). */
+export const siteUrl = () => (process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000').replace(/\/$/, '')
+export const absoluteUrl = (path: string) => (/^https?:\/\//.test(path) ? path : `${siteUrl()}${path.startsWith('/') ? '' : '/'}${path}`)
+
+/** Langue de la balise `x-default` : la racine « / » redirige les visiteurs selon leur navigateur, avec l'anglais en repli. */
+export const X_DEFAULT: Locale = 'en'
+const OG_LOCALE: Record<Locale, string> = { fr: 'fr_FR', en: 'en_US', mg: 'mg_MG' }
+
+/** Adresse de chaque langue pour un chemin donné sans préfixe (`''` pour l'accueil, `/listing/x`…). */
+export const languageAlternates = (path: string) => ({
+  ...Object.fromEntries(LOCALE_CODES.map((l) => [l, absoluteUrl(`/${l}${path}`)])),
+  'x-default': absoluteUrl(`/${X_DEFAULT}${path}`),
+})
+
+/** Texte brut court pour les descriptions (160 caractères, coupé sur un mot). */
+export const clip = (text: string | null | undefined, max = 160) => {
+  const t = (text ?? '').replace(/\s+/g, ' ').trim()
+  if (t.length <= max) return t
+  const cut = t.slice(0, max - 1)
+  return `${cut.slice(0, Math.max(cut.lastIndexOf(' '), max - 30))}…`
+}
+
+/** Image de partage : la taille « card » (900 px) suffit pour OpenGraph et pèse bien moins que l'original. */
+const ogImage = (m: unknown, fallbackAlt: string) => {
+  if (!m || typeof m !== 'object') return undefined
+  const media = m as Media
+  const pick = media.sizes?.card?.url ? media.sizes.card : media
+  if (!pick.url) return undefined
+  return [{ url: absoluteUrl(pick.url), width: pick.width ?? undefined, height: pick.height ?? undefined, alt: media.alt || fallbackAlt }]
+}
+
+export function buildMetadata(o: {
+  locale: Locale
+  /** Chemin sans préfixe de langue : '' (accueil), '/map', '/listing/slug'… */
+  path: string
+  title?: string | null
+  description?: string | null
+  /** Image prioritaire puis images de repli (première trouvée), ex. [meta.image, cover, réglage par défaut]. */
+  images?: unknown[]
+  type?: 'website' | 'article'
+  publishedTime?: string | null
+  /** Pages utilitaires (Mon voyage, hors ligne…) ou contenus de démonstration. */
+  noindex?: boolean
+  siteName?: string | null
+}): Metadata {
+  const title = o.title || undefined
+  const description = clip(o.description) || undefined
+  const url = absoluteUrl(`/${o.locale}${o.path}`)
+  const images = o.images?.map((m) => ogImage(m, title ?? '')).find(Boolean)
+  return {
+    title,
+    description,
+    alternates: { canonical: url, languages: languageAlternates(o.path) },
+    openGraph: {
+      type: o.type ?? 'website',
+      url,
+      title,
+      description,
+      siteName: o.siteName ?? undefined,
+      locale: OG_LOCALE[o.locale],
+      alternateLocale: LOCALE_CODES.filter((l) => l !== o.locale).map((l) => OG_LOCALE[l]),
+      images,
+      ...(o.type === 'article' && o.publishedTime ? { publishedTime: o.publishedTime } : {}),
+    },
+    twitter: { card: images ? 'summary_large_image' : 'summary', title, description, images: images?.map((i) => i.url) },
+    ...(o.noindex ? { robots: { index: false, follow: true } } : {}),
+  }
+}

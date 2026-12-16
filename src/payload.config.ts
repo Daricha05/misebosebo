@@ -13,10 +13,12 @@ import { Media } from './collections/Media'
 import { Artists, Categories, Events, Listings, Pages, Partners, Posts, Requests } from './collections/content'
 import { Submissions } from './collections/Submissions'
 import { Taxonomies } from './collections/Taxonomies'
+import { Subscribers } from './collections/Subscribers'
 import { Footer, Header, Settings, UiLabels } from './globals'
 import { DEFAULT_LOCALE, LOCALES } from './i18n/locales'
 import { migrations } from './migrations'
 import { searchBeforeSync } from './hooks/searchSync'
+import { seo } from './plugins/seo'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -43,7 +45,7 @@ export default buildConfig({
     defaultLocale: DEFAULT_LOCALE,
     fallback: true,
   },
-  collections: [Pages, Posts, Categories, Listings, Taxonomies, Submissions, Events, Artists, Partners, Media, Requests, Users],
+  collections: [Pages, Posts, Categories, Listings, Taxonomies, Submissions, Events, Artists, Partners, Media, Requests, Subscribers, Users],
   globals: [Settings, Header, Footer, UiLabels],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
@@ -57,6 +59,7 @@ export default buildConfig({
   }),
   sharp,
   plugins: [
+    seo,
     // Recherche globale : un index par document publié, synchronisé à chaque enregistrement (une entrée par langue).
     searchPlugin({
       collections: ['pages', 'listings', 'events', 'posts'],

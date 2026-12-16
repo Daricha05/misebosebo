@@ -12,6 +12,7 @@ import { SiteFooter } from '@/components/SiteFooter'
 import { hrefOf } from '@/components/ui'
 import { Toaster } from '@/components/trip'
 import { OfflineSupport } from '@/components/offline'
+import { buildMetadata, siteUrl } from '@/utilities/seo'
 import type { SearchLabels } from '@/components/search'
 
 /** Seuls les libellés utiles à l'en-tête sont envoyés au client. */
@@ -28,7 +29,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   if (!isLocale(locale)) return {}
   const { settings } = await getGlobals(locale)
-  return { title: { default: `${settings.siteName} — ${settings.tagline}`, template: `%s — ${settings.siteName}` }, description: settings.secondaryTagline }
+  // Valeurs par défaut (accueil et pages sans métadonnées propres) ; chaque route complète avec pageMeta().
+  // Pas de canonical / hreflang ici : ils seraient hérités par les routes qui n'en déclarent pas.
+  const { alternates: _alternates, ...base } = buildMetadata({ locale, path: '', description: settings.secondaryTagline, images: [settings.seoImage], siteName: settings.siteName })
+  return {
+    ...base,
+    metadataBase: new URL(siteUrl()),
+    title: { default: `${settings.siteName} — ${settings.tagline}`, template: `%s — ${settings.siteName}` },
+  }
 }
 
 export default async function LocaleLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {

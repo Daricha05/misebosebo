@@ -7,8 +7,24 @@ import { RichText } from '@/components/ui'
 import { Editable as E } from '@/components/edit/Editable'
 import { EditTargetMarker } from '@/components/edit/EditProvider'
 import { PageHero } from '../../_hero'
+import { isDemoDoc, pageMeta } from '@/utilities/metadata'
 
 type Props = { params: Promise<{ locale: string; slug: string }> }
+
+export async function generateMetadata({ params }: Props) {
+  const { locale, slug } = await params
+  if (!isLocale(locale)) return {}
+  const ev = await ContentSM.event(slug, { locale })
+  if (!ev) return {}
+  return pageMeta({
+    locale,
+    path: `/events/${slug}`,
+    title: ev.meta?.title || ev.title,
+    description: ev.meta?.description || ev.excerpt || [ev.dateLabel, ev.venue].filter(Boolean).join(' · '),
+    images: [ev.meta?.image, ev.cover],
+    noindex: isDemoDoc(ev),
+  })
+}
 
 export default async function EventPage({ params }: Props) {
   const { locale: raw, slug } = await params

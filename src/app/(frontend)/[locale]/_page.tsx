@@ -5,6 +5,7 @@ import { ContentSM } from '@/services/content/ContentSM'
 import { RenderBlocks } from '@/blocks/RenderBlocks'
 import { EditTargetMarker } from '@/components/edit/EditProvider'
 import { getGlobals, getReadContext } from '@/utilities/data'
+import { isDemoDoc, pageMeta } from '@/utilities/metadata'
 
 /** Rendu commun d'une page construite par blocs (accueil, culture, festival, guide…). */
 export async function BlockPage({ slug, locale: raw }: { slug: string; locale: string }) {
@@ -30,8 +31,15 @@ export async function pageMetadata(slug: string, raw: string) {
   if (!isLocale(raw)) return {}
   const page = await ContentSM.page(slug, { locale: raw })
   if (!page) return {}
-  return {
-    title: page.meta?.title || page.title,
-    description: page.meta?.description || undefined,
-  }
+  const layout = (page.layout ?? []) as unknown as Record<string, unknown>[]
+  const first = (k: string) => layout.map((b) => b[k]).find((v) => v && (typeof v !== 'string' || v.trim()))
+  return pageMeta({
+    locale: raw,
+    path: slug === 'home' ? '' : `/${slug}`,
+    // Accueil : le gabarit du site (« nom — signature ») plutôt que « Accueil — nom »
+    title: page.meta?.title || (slug === 'home' ? undefined : page.title),
+    description: page.meta?.description || (first('text') as string | undefined) || (first('intro') as string | undefined),
+    images: [page.meta?.image, first('image')],
+    noindex: isDemoDoc(page),
+  })
 }

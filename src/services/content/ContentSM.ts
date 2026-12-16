@@ -98,6 +98,25 @@ export const ContentSM = {
     return (await payload.find({ collection: 'taxonomies', locale, fallbackLocale: 'fr', sort: ['order', 'label'], limit: 500, depth: 0 })).docs
   },
 
+  /** Sitemap : documents publiés et lisibles par un visiteur, hors contenu de démonstration (slug + date). */
+  async sitemapDocs() {
+    const payload = await getPayloadClient()
+    const read = async (collection: 'pages' | 'posts' | 'listings' | 'events', where?: Where) =>
+      (
+        await payload.find({
+          collection,
+          where,
+          select: { slug: true, updatedAt: true },
+          pagination: false,
+          depth: 0,
+          overrideAccess: false,
+        })
+      ).docs.map((d) => ({ collection, slug: d.slug as string, updatedAt: d.updatedAt as string }))
+    const notDemo: Where = { isDemo: { not_equals: true } }
+    const all = await Promise.all([read('pages'), read('posts', notDemo), read('listings', notDemo), read('events', notDemo)])
+    return all.flat().filter((d) => d.slug)
+  },
+
   async partners(): Promise<Partner[]> {
     const payload = await getPayloadClient()
     return (await payload.find({ collection: 'partners', sort: 'order', limit: 100, depth: 1 })).docs

@@ -4,6 +4,7 @@ import { isLocale, type Locale } from '@/i18n/locales'
 import { getGlobals } from '@/utilities/data'
 import { OfflineList } from '@/components/offline'
 import { PageHero } from '../_hero'
+import { pageMeta } from '@/utilities/metadata'
 
 type Props = { params: Promise<{ locale: string }> }
 
@@ -11,7 +12,7 @@ export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   if (!isLocale(locale)) return {}
   const { uiMap } = await getGlobals(locale)
-  return { title: uiMap.offlineTitle, robots: { index: false } }
+  return pageMeta({ locale, path: '/offline', title: uiMap.offlineTitle, noindex: true })
 }
 
 /**

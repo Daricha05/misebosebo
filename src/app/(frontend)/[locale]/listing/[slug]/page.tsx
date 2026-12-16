@@ -14,6 +14,7 @@ import { EditTargetMarker } from '@/components/edit/EditProvider'
 import { RequestForm } from '@/components/client'
 import { PhoneST, directionsUrl } from '@/services/tech/PhoneST'
 import { PageHero } from '../../_hero'
+import { isDemoDoc, pageMeta } from '@/utilities/metadata'
 
 type Props = { params: Promise<{ locale: string; slug: string }> }
 
@@ -21,7 +22,15 @@ export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await params
   if (!isLocale(locale)) return {}
   const l = await ContentSM.listing(slug, { locale })
-  return l ? { title: l.meta?.title || l.title, description: l.meta?.description || l.excerpt } : {}
+  if (!l) return {}
+  return pageMeta({
+    locale,
+    path: `/listing/${slug}`,
+    title: l.meta?.title || l.title,
+    description: l.meta?.description || l.excerpt,
+    images: [l.meta?.image, l.cover],
+    noindex: isDemoDoc(l),
+  })
 }
 
 /** Fiche détaillée : restaurant, hébergement, activité, lieu ou artisan (champs conditionnels). */

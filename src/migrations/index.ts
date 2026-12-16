@@ -3,6 +3,7 @@ import * as migration_20261216_102259_m1_search from './20261216_102259_m1_searc
 import * as migration_20261216_105214_m2_annuaire_ajouts from './20261216_105214_m2_annuaire_ajouts';
 import * as migration_20261216_105239_m2_annuaire_nettoyage from './20261216_105239_m2_annuaire_nettoyage';
 import * as migration_20261216_112415_m3_carte from './20261216_112415_m3_carte';
+import * as migration_20261216_120607_m4_seo_newsletter from './20261216_120607_m4_seo_newsletter';
 
 export const migrations = [
   {
@@ -28,6 +29,11 @@ export const migrations = [
   {
     up: migration_20261216_112415_m3_carte.up,
     down: migration_20261216_112415_m3_carte.down,
-    name: '20261216_112415_m3_carte'
+    name: '20261216_112415_m3_carte',
+  },
+  {
+    up: migration_20261216_120607_m4_seo_newsletter.up,
+    down: migration_20261216_120607_m4_seo_newsletter.down,
+    name: '20261216_120607_m4_seo_newsletter'
   },
 ];

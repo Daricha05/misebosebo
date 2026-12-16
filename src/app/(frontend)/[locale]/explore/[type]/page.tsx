@@ -9,12 +9,14 @@ import { ListingCard } from '@/components/ListingCard'
 import { Icon } from '@/components/ui'
 import type { Listing } from '@/payload-types'
 import { PageHero } from '../../_hero'
+import { pageMeta } from '@/utilities/metadata'
 
 type Props = { params: Promise<{ locale: string; type: string }>; searchParams: Promise<{ sub?: string; q?: string }> }
 
 export async function generateMetadata({ params }: Props) {
   const { locale, type } = await params
-  return isLocale(locale) && EXPLORE[type] ? { title: (await getTaxonomies(locale)).typeLabel[EXPLORE[type]] } : {}
+  if (!isLocale(locale) || !EXPLORE[type]) return {}
+  return pageMeta({ locale, path: `/explore/${type}`, title: (await getTaxonomies(locale)).typeLabel[EXPLORE[type]] })
 }
 
 /** Annuaire filtrable (rendu serveur : fonctionne sans JavaScript, idéal sur mobile et réseau lent). */

@@ -22,6 +22,8 @@ npm run generate:importmap  # après ajout d'un composant admin personnalisé
 npm run typecheck
 npm run migrate:create <nom> && npm run migrate   # production (le push auto n'est actif qu'en dev)
 npx payload run src/scripts/import-listings.ts fiches.csv [dry-run]   # import CSV → fiches brouillon (modèle : docs/import-listings-template.csv)
+npx payload run src/scripts/test-brevo.ts adresse@exemple.com [fr|en|mg]   # test Brevo en sandbox (aucun envoi)
+npx payload run src/scripts/sync-newsletter.ts   # renvoie à Brevo les abonnés confirmés non synchronisés
 ```
 Pas de suite de tests ni de linter : la vérification = `npm run typecheck` + `npx payload run src/scripts/check-roles.ts` (droits d'édition en ligne par rôle) + contrôle manuel FR / EN / MG.
 Premier lancement : `cp .env.example .env` (renseigner `PAYLOAD_SECRET`, `PREVIEW_SECRET`, `SEED_ADMIN_*`), puis seed.
@@ -101,6 +103,15 @@ PROMPTS/                      prompts Claude Code par jalon (voir ROADMAP.md)
   - Sans réseau, il sert `/[locale]/offline`, qui liste les fiches gardées.
   - `OfflineSupport` (`src/components/offline.tsx`) ne l'enregistre que pour les visiteurs non connectés. Pour un utilisateur connecté, il le retire et vide les caches `fito-*`.
   - Inactif en dev sauf `NEXT_PUBLIC_OFFLINE_DEV=1`. Changer `VERSION` dans `sw.js` invalide les copies.
+- **SEO (M4)** :
+  - Le groupe `meta` utilise les champs de `@payloadcms/plugin-seo`, avec les mêmes noms qu'avant (`meta.image` non traduite). Les boutons « Générer » appellent `src/plugins/seo.ts`.
+  - Chaque route appelle `pageMeta()` (`src/utilities/metadata.ts`), qui produit canonical, `hreflang` fr / en / mg / x-default, OpenGraph et Twitter. L'image de repli est le réglage « Image de partage par défaut ».
+  - Le contenu `isDemo` est en `noindex` et exclu de `src/app/sitemap.ts`. `robots.ts` bloque tout avec `SEO_NOINDEX=1` (préproduction).
+  - Les URL absolues viennent de `NEXT_PUBLIC_SERVER_URL`.
+- **Newsletter (M4)** :
+  - Bloc `newsletter` → `NewsletterSA` → collection `subscribers` (fermée à l'API) → `BrevoST`.
+  - Double opt-in : le lien de l'e-mail ouvre `/[locale]/newsletter?token=…`, et la confirmation se fait par un bouton (les antivirus de messagerie ouvrent les liens). Seule l'empreinte SHA-256 du jeton est stockée.
+  - L'abonné n'est ajouté à la liste Brevo (`BREVO_LIST_ID`) qu'après confirmation. Sans `BREVO_API_KEY`, l'e-mail passe par l'adaptateur Payload (console en dev). `BREVO_SANDBOX=1` : aucun envoi réel.
 - **Mon voyage** : favoris en `localStorage` (`fito-trip`, `src/components/trip.tsx`), aucun stockage serveur ; `/[locale]/trip?ids=…` affiche un voyage partagé.
 - Jalons et prompts prêts à l'emploi : `ROADMAP.md` + `PROMPTS/`. Maquettes de référence : `docs/prototype/`.
 - `payload run` attend la fin du module : les scripts utilisent un `await` de premier niveau.

@@ -363,6 +363,23 @@ export const SubmissionFormBlock: Block = {
   ],
 }
 
+export const NewsletterBlock: Block = {
+  slug: 'newsletter',
+  labels: { singular: 'Inscription newsletter', plural: 'Inscriptions newsletter' },
+  fields: [
+    themeField,
+    ...sectionHeading(),
+    {
+      name: 'note',
+      label: 'Mention sous le formulaire',
+      type: 'text',
+      localized: true,
+      defaultValue: 'Un e-mail de confirmation vous sera envoyé. Désinscription en un clic depuis chaque newsletter.',
+    },
+    { name: 'successMessage', label: 'Message après inscription (sinon libellé « newsletterSent »)', type: 'text', localized: true },
+  ],
+}
+
 export const RichContentBlock: Block = {
   slug: 'richContent',
   labels: { singular: 'Texte libre', plural: 'Textes libres' },
@@ -386,5 +403,6 @@ export const ALL_BLOCKS: Block[] = [
   CtaBlock,
   ContactFormBlock,
   SubmissionFormBlock,
+  NewsletterBlock,
   RichContentBlock,
 ]

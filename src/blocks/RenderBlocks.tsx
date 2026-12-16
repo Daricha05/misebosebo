@@ -10,6 +10,7 @@ import { Editable as E, BlockFrame } from '@/components/edit/Editable'
 import { ListingCard } from '@/components/ListingCard'
 import { Checklist, ProgramTabs, RequestForm, type ProgramDay } from '@/components/client'
 import { MapView } from '@/components/map'
+import { NewsletterForm } from '@/components/newsletter'
 import { mapLabels, mapPoints } from '@/utilities/map'
 import { LightboxGallery, Rail } from '@/components/gallery'
 import { SubmissionForm } from '@/components/submission'
@@ -25,7 +26,7 @@ type P<T extends Block['blockType']> = { b: B<T>; p: string; c: Ctx }
 const BLOCK_LABEL: Record<string, string> = {
   hero: 'Hero', textImage: 'Texte + image', categoryGrid: 'Catégories', listings: 'Fiches', iconCards: 'Cartes',
   featuredEvent: 'Événement', program: 'Programme', news: 'Actualités', gallery: 'Galerie', editorialRows: 'Rangées',
-  guide: 'Guide', partners: 'Partenaires', map: 'Carte', cta: 'Appel à l’action', contactForm: 'Formulaire', submissionForm: 'Proposer un établissement', richContent: 'Texte',
+  guide: 'Guide', partners: 'Partenaires', map: 'Carte', cta: 'Appel à l’action', contactForm: 'Formulaire', submissionForm: 'Proposer un établissement', newsletter: 'Newsletter', richContent: 'Texte',
 }
 
 const th = (t?: string | null) => (t && t !== 'light' ? ` t-${t}` : '')
@@ -545,6 +546,22 @@ async function SubmissionFormBlock({ b, p, c }: P<'submissionForm'>) {
   )
 }
 
+/* ----------------------------------------------------------- newsletter */
+function NewsletterBlock({ b, p, c }: P<'newsletter'>) {
+  return (
+    <section className={`band${th(b.theme)}`} id="newsletter">
+      <div className="in nl">
+        <Head b={b} p={p} c={c} />
+        <NewsletterForm
+          locale={c.locale}
+          labels={{ email: c.ui.formEmail, submit: c.ui.newsletterSubmit, sent: b.successMessage || c.ui.newsletterSent, error: c.ui.newsletterError }}
+        />
+        <E as="p" className="note" value={b.note} path={`${p}.note`} target={c.target} />
+      </div>
+    </section>
+  )
+}
+
 /* ---------------------------------------------------------- richContent */
 function RichContent({ b }: P<'richContent'>) {
   return (
@@ -574,6 +591,7 @@ const REGISTRY: { [K in Block['blockType']]: (props: P<K>) => React.ReactNode | 
   cta: Cta,
   contactForm: ContactForm,
   submissionForm: SubmissionFormBlock,
+  newsletter: NewsletterBlock,
   richContent: RichContent,
 }
 

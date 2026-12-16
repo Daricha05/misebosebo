@@ -1,5 +1,6 @@
 import type { CollectionBeforeChangeHook, CollectionConfig, Field } from 'payload'
 import { slugField, ValidationError } from 'payload'
+import { MetaDescriptionField, MetaImageField, MetaTitleField, OverviewField, PreviewField } from '@payloadcms/plugin-seo/fields'
 import { anyone, editors, editorsOrOwnDocs, publishedOrStaff, staff } from '@/access/roles'
 import { ALL_BLOCKS } from '@/blocks/config'
 import { demoFlag } from '@/fields'
@@ -7,14 +8,22 @@ import { contributorsSaveDrafts, setAuthor, setPublishedAt } from '@/hooks/conte
 import { previewUrl } from '@/utilities/preview'
 import { LISTING_TYPES } from '@/i18n/listingTypes'
 
+/**
+ * SEO (plugin officiel @payloadcms/plugin-seo) : mêmes noms que l'ancien groupe `meta` (title, description, image),
+ * donc aucune donnée perdue. Les boutons « Générer » appellent les fonctions déclarées dans src/plugins/seo.ts.
+ */
 const seoFields: Field = {
   name: 'meta',
   label: 'SEO',
   type: 'group',
+  admin: { description: 'Laisser vide pour utiliser automatiquement le titre, le résumé et l’image principale.' },
   fields: [
-    { name: 'title', type: 'text', localized: true },
-    { name: 'description', type: 'textarea', localized: true },
-    { name: 'image', type: 'upload', relationTo: 'media' },
+    OverviewField({ titlePath: 'meta.title', descriptionPath: 'meta.description', imagePath: 'meta.image' }),
+    MetaTitleField({ hasGenerateFn: true }),
+    MetaDescriptionField({ hasGenerateFn: true }),
+    // Image commune aux trois langues (comme avant la migration vers le plugin)
+    MetaImageField({ relationTo: 'media', hasGenerateFn: true, overrides: { localized: false } }),
+    PreviewField({ hasGenerateFn: true, titlePath: 'meta.title', descriptionPath: 'meta.description' }),
   ],
 }
 
@@ -324,6 +333,7 @@ export const Events: CollectionConfig = {
       ],
     },
     { name: 'artists', type: 'relationship', relationTo: 'artists', hasMany: true },
+    seoFields,
     demoFlag,
     authorField,
   ],

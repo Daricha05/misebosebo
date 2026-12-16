@@ -7,6 +7,7 @@ import { formatDate, RichText } from '@/components/ui'
 import { Editable as E } from '@/components/edit/Editable'
 import { EditTargetMarker } from '@/components/edit/EditProvider'
 import { PageHero } from '../../_hero'
+import { isDemoDoc, pageMeta } from '@/utilities/metadata'
 
 type Props = { params: Promise<{ locale: string; slug: string }> }
 
@@ -14,7 +15,17 @@ export async function generateMetadata({ params }: Props) {
   const { locale, slug } = await params
   if (!isLocale(locale)) return {}
   const p = await ContentSM.post(slug, { locale })
-  return p ? { title: p.meta?.title || p.title, description: p.meta?.description || p.excerpt || undefined } : {}
+  if (!p) return {}
+  return pageMeta({
+    locale,
+    path: `/news/${slug}`,
+    title: p.meta?.title || p.title,
+    description: p.meta?.description || p.excerpt,
+    images: [p.meta?.image, p.cover],
+    type: 'article',
+    publishedTime: p.publishedAt,
+    noindex: isDemoDoc(p),
+  })
 }
 
 export default async function NewsPost({ params }: Props) {

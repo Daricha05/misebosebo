@@ -78,6 +78,7 @@ export interface Config {
     partners: Partner;
     media: Media;
     requests: Request;
+    subscribers: Subscriber;
     users: User;
     search: Search;
     'payload-kv': PayloadKv;
@@ -98,6 +99,7 @@ export interface Config {
     partners: PartnersSelect<false> | PartnersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     requests: RequestsSelect<false> | RequestsSelect<true>;
+    subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     search: SearchSelect<false> | SearchSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -874,6 +876,17 @@ export interface Page {
           }
         | {
             theme?: ('light' | 'sand' | 'terracotta' | 'green' | 'dark') | null;
+            kicker?: string | null;
+            title?: string | null;
+            intro?: string | null;
+            note?: string | null;
+            successMessage?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'newsletter';
+          }
+        | {
+            theme?: ('light' | 'sand' | 'terracotta' | 'green' | 'dark') | null;
             content: {
               root: {
                 type: string;
@@ -895,9 +908,15 @@ export interface Page {
           }
       )[]
     | null;
+  /**
+   * Laisser vide pour utiliser automatiquement le titre, le résumé et l’image principale.
+   */
   meta?: {
     title?: string | null;
     description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
     image?: (number | null) | Media;
   };
   updatedAt: string;
@@ -1021,9 +1040,15 @@ export interface Listing {
     craft?: string | null;
     visits?: boolean | null;
   };
+  /**
+   * Laisser vide pour utiliser automatiquement le titre, le résumé et l’image principale.
+   */
   meta?: {
     title?: string | null;
     description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
     image?: (number | null) | Media;
   };
   featured?: boolean | null;
@@ -1200,6 +1225,17 @@ export interface Event {
     | null;
   artists?: (number | Artist)[] | null;
   /**
+   * Laisser vide pour utiliser automatiquement le titre, le résumé et l’image principale.
+   */
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+  };
+  /**
    * Affiche un badge « Démo » sur le site. À décocher pour les vraies fiches.
    */
   isDemo?: boolean | null;
@@ -1273,9 +1309,15 @@ export interface Post {
    * Affiche un badge « Démo » sur le site. À décocher pour les vraies fiches.
    */
   isDemo?: boolean | null;
+  /**
+   * Laisser vide pour utiliser automatiquement le titre, le résumé et l’image principale.
+   */
   meta?: {
     title?: string | null;
     description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
     image?: (number | null) | Media;
   };
   updatedAt: string;
@@ -1343,6 +1385,26 @@ export interface Request {
   locale?: string | null;
   message: string;
   notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Inscriptions depuis le site. Les envois se font depuis Brevo, où les abonnés confirmés sont ajoutés automatiquement.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "subscribers".
+ */
+export interface Subscriber {
+  id: number;
+  email: string;
+  status: 'pending' | 'confirmed';
+  locale?: ('fr' | 'en' | 'mg') | null;
+  confirmedAt?: string | null;
+  brevoSynced?: boolean | null;
+  requestedAt?: string | null;
+  source?: string | null;
+  tokenHash?: string | null;
+  tokenExpires?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1452,6 +1514,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'requests';
         value: number | Request;
+      } | null)
+    | ({
+        relationTo: 'subscribers';
+        value: number | Subscriber;
       } | null)
     | ({
         relationTo: 'users';
@@ -1894,6 +1960,18 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        newsletter?:
+          | T
+          | {
+              theme?: T;
+              kicker?: T;
+              title?: T;
+              intro?: T;
+              note?: T;
+              successMessage?: T;
+              id?: T;
+              blockName?: T;
+            };
         richContent?:
           | T
           | {
@@ -2092,6 +2170,13 @@ export interface EventsSelect<T extends boolean = true> {
         id?: T;
       };
   artists?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
   isDemo?: T;
   author?: T;
   updatedAt?: T;
@@ -2200,6 +2285,23 @@ export interface RequestsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "subscribers_select".
+ */
+export interface SubscribersSelect<T extends boolean = true> {
+  email?: T;
+  status?: T;
+  locale?: T;
+  confirmedAt?: T;
+  brevoSynced?: T;
+  requestedAt?: T;
+  source?: T;
+  tokenHash?: T;
+  tokenExpires?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
@@ -2291,6 +2393,10 @@ export interface Setting {
   secondaryTagline?: string | null;
   frenchSignature?: string | null;
   logo?: (number | null) | Media;
+  /**
+   * Utilisée sur les réseaux sociaux quand une page n’a ni image SEO ni image principale (format paysage conseillé).
+   */
+  seoImage?: (number | null) | Media;
   email?: string | null;
   phone?: string | null;
   whatsapp?: string | null;
@@ -2485,6 +2591,17 @@ export interface UiLabel {
   offlineLink?: string | null;
   offlineTitle?: string | null;
   offlineText?: string | null;
+  newsletterSubmit?: string | null;
+  newsletterSent?: string | null;
+  newsletterError?: string | null;
+  newsletterEmailSubject?: string | null;
+  newsletterEmailText?: string | null;
+  newsletterEmailButton?: string | null;
+  newsletterEmailIgnore?: string | null;
+  newsletterTitle?: string | null;
+  newsletterConfirmText?: string | null;
+  newsletterConfirmed?: string | null;
+  newsletterInvalid?: string | null;
   offlineNone?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2499,6 +2616,7 @@ export interface SettingsSelect<T extends boolean = true> {
   secondaryTagline?: T;
   frenchSignature?: T;
   logo?: T;
+  seoImage?: T;
   email?: T;
   phone?: T;
   whatsapp?: T;
@@ -2664,6 +2782,17 @@ export interface UiLabelsSelect<T extends boolean = true> {
   offlineLink?: T;
   offlineTitle?: T;
   offlineText?: T;
+  newsletterSubmit?: T;
+  newsletterSent?: T;
+  newsletterError?: T;
+  newsletterEmailSubject?: T;
+  newsletterEmailText?: T;
+  newsletterEmailButton?: T;
+  newsletterEmailIgnore?: T;
+  newsletterTitle?: T;
+  newsletterConfirmText?: T;
+  newsletterConfirmed?: T;
+  newsletterInvalid?: T;
   offlineNone?: T;
   updatedAt?: T;
   createdAt?: T;
