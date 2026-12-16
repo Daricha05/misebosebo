@@ -1,0 +1,578 @@
+import React from 'react'
+import Link from 'next/link'
+import type { Event, Listing, Media as MediaDoc, Page, Partner, Post } from '@/payload-types'
+import type { Locale } from '@/i18n/locales'
+import { ContentSM } from '@/services/content/ContentSM'
+import { TYPE_LABEL } from '@/i18n/dict'
+import { Btn, formatDate, hrefOf, Icon, Media, RichText } from '@/components/ui'
+import { Editable as E, BlockFrame } from '@/components/edit/Editable'
+import { ListingCard } from '@/components/ListingCard'
+import { Checklist, MapView, ProgramTabs, RequestForm, type ProgramDay } from '@/components/client'
+import { docPath } from '@/utilities/preview'
+import type { EditTarget } from '@/services/content/ContentSM'
+import type { User } from '@/payload-types'
+
+type Block = NonNullable<Page['layout']>[number]
+type B<T extends Block['blockType']> = Extract<Block, { blockType: T }>
+export type Ctx = { locale: Locale; ui: Record<string, string>; target: EditTarget; user: User | null; draft: boolean }
+type P<T extends Block['blockType']> = { b: B<T>; p: string; c: Ctx }
+
+const BLOCK_LABEL: Record<string, string> = {
+  hero: 'Hero', textImage: 'Texte + image', categoryGrid: 'Catégories', listings: 'Fiches', iconCards: 'Cartes',
+  featuredEvent: 'Événement', program: 'Programme', news: 'Actualités', gallery: 'Galerie', editorialRows: 'Rangées',
+  guide: 'Guide', partners: 'Partenaires', map: 'Carte', cta: 'Appel à l’action', contactForm: 'Formulaire', richContent: 'Texte',
+}
+
+const th = (t?: string | null) => (t && t !== 'light' ? ` t-${t}` : '')
+
+function Head({ b, p, c }: { b: { kicker?: string | null; title?: string | null; intro?: string | null }; p: string; c: Ctx }) {
+  if (!b.kicker && !b.title && !b.intro) return null
+  return (
+    <div className="head">
+      <div>
+        <E as="p" className="kick" value={b.kicker} path={`${p}.kicker`} target={c.target} />
+        <E as="h2" value={b.title} path={`${p}.title`} target={c.target} />
+      </div>
+      <div>
+        <E as="p" value={b.intro} path={`${p}.intro`} target={c.target} multiline />
+      </div>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ hero */
+function Hero({ b, p, c }: P<'hero'>) {
+  if (b.size === 'page') {
+    return (
+      <section className="ph">
+        <Media m={b.image} size="hero" className="scene" priority />
+        <div className="ct">
+          <E as="p" className="crumb" value={b.kicker} path={`${p}.kicker`} target={c.target} />
+          <h1 className="rise"><E value={b.title} path={`${p}.title`} target={c.target} /></h1>
+          <E as="p" className="rise" value={b.text} path={`${p}.text`} target={c.target} multiline />
+        </div>
+      </section>
+    )
+  }
+  return (
+    <section className="hero">
+      <Media m={b.image} size="hero" className="scene" priority />
+      <div className="ct">
+        {b.kicker && (
+          <div className="loc rise">
+            <i />
+            <E value={b.kicker} path={`${p}.kicker`} target={c.target} />
+          </div>
+        )}
+        <h1 className="rise" style={{ ['--d' as string]: '.1s' }}>
+          <E value={b.title} path={`${p}.title`} target={c.target} />
+          {b.subtitle && <E as="em" value={b.subtitle} path={`${p}.subtitle`} target={c.target} />}
+        </h1>
+        <E as="p" className="sub rise" value={b.text} path={`${p}.text`} target={c.target} multiline />
+        <div className="ctas rise">
+          {b.ctas?.map((x, j) => (
+            <Btn key={j} link={x.link} locale={c.locale}>
+              <E value={x.link?.label} path={`${p}.ctas.${j}.link.label`} target={c.target} /> <Icon n="arrow" s={18} />
+            </Btn>
+          ))}
+        </div>
+        {!!b.quickLinks?.length && (
+          <div className="qs rise">
+            {b.quickLinks.map((q, j) => {
+              const href = hrefOf(q.link, c.locale)
+              return href ? (
+                <Link key={j} href={href}>
+                  <Icon n={q.icon} s={17} />
+                  <E value={q.link?.label} path={`${p}.quickLinks.${j}.link.label`} target={c.target} />
+                </Link>
+              ) : null
+            })}
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------ textImage */
+function TextImage({ b, p, c }: P<'textImage'>) {
+  return (
+    <section className={`band welcome${th(b.theme)}`}>
+      <div className="in grid">
+        <div className="wim" style={b.imagePosition === 'right' ? { order: 2 } : undefined}>
+          <Media m={b.image} className="scene" />
+        </div>
+        <div>
+          <E as="p" className="kick" value={b.kicker} path={`${p}.kicker`} target={c.target} />
+          <E as="h2" value={b.title} path={`${p}.title`} target={c.target} style={{ marginBottom: 24 }} />
+          <E as="p" className="lead" value={b.lead} path={`${p}.lead`} target={c.target} multiline />
+          <RichText data={b.body} className="" />
+          {!!b.facts?.length && (
+            <div className="facts">
+              {b.facts.map((f, j) => (
+                <div key={j}>
+                  <E as="b" value={f.title} path={`${p}.facts.${j}.title`} target={c.target} />
+                  <E value={f.text} path={`${p}.facts.${j}.text`} target={c.target} />
+                </div>
+              ))}
+            </div>
+          )}
+          {b.highlight?.word && (
+            <div className="theme">
+              <E as="b" value={b.highlight.word} path={`${p}.highlight.word`} target={c.target} />
+              <E as="small" value={b.highlight.label} path={`${p}.highlight.label`} target={c.target} />
+              <E value={b.highlight.text} path={`${p}.highlight.text`} target={c.target} />
+            </div>
+          )}
+          {!!b.links?.length && (
+            <div className="ctas" style={{ marginTop: 28 }}>
+              {b.links.map((x, j) => (
+                <Btn key={j} link={x.link} locale={c.locale} />
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* --------------------------------------------------------- categoryGrid */
+function CategoryGrid({ b, p, c }: P<'categoryGrid'>) {
+  return (
+    <section className={`band${th(b.theme)}`}>
+      <div className="in">
+        <Head b={b} p={p} c={c} />
+        <div className="cats">
+          {b.items?.map((it, j) => (
+            <Link key={j} className="cat" href={hrefOf(it.link, c.locale) || '#'}>
+              <Media m={it.image} className="scene" />
+              <div className="tx">
+                <div>
+                  <E as="h3" value={it.title} path={`${p}.items.${j}.title`} target={c.target} />
+                  <E as="p" value={it.text} path={`${p}.items.${j}.text`} target={c.target} />
+                </div>
+                <span className="go"><Icon n="arrow" /></span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------- listings */
+async function Listings({ b, p, c }: P<'listings'>) {
+  const ids = b.source === 'manual' ? (b.manual ?? []).map((x) => (typeof x === 'object' ? x.id : x)) : undefined
+  let items: Listing[] = await ContentSM.listings({
+    locale: c.locale, draft: c.draft, user: c.user, type: b.listingType, featured: b.source === 'featured', ids, limit: b.limit ?? 6,
+  })
+  if (b.source === 'featured' && !items.length) {
+    items = await ContentSM.listings({ locale: c.locale, draft: c.draft, user: c.user, type: b.listingType, limit: b.limit ?? 6 })
+  }
+  const cards = items.map((d) => <ListingCard key={d.id} d={d} locale={c.locale} ui={c.ui} />)
+  const list =
+    b.display === 'rail' ? (
+      <div className="rail">{cards}</div>
+    ) : b.display === 'mosaic' ? (
+      <div className="xgrid">
+        {items.slice(0, 5).map((d) => (
+          <Link key={d.id} className="big" href={docPath('listings', d.slug, c.locale)}>
+            <Media m={d.cover} className="scene" />
+            {d.isDemo && <span className="demo">{c.ui.demoBadge}</span>}
+            <div className="tx">
+              <h3>{d.title}</h3>
+              <p>{d.activity?.duration ?? d.excerpt}</p>
+            </div>
+          </Link>
+        ))}
+      </div>
+    ) : (
+      <div className="cards">{cards}</div>
+    )
+  return (
+    <section className={`band${th(b.theme)}`}>
+      <div className="in">
+        <Head b={b} p={p} c={c} />
+        {b.aside?.length ? (
+          <div className="tgrid">
+            <ul className="spec">
+              {b.aside.map((s, j) => (
+                <li key={j}>
+                  <E as="b" value={s.name} path={`${p}.aside.${j}.name`} target={c.target} />
+                  <E value={s.text} path={`${p}.aside.${j}.text`} target={c.target} />
+                </li>
+              ))}
+            </ul>
+            <div>{list}</div>
+          </div>
+        ) : (
+          list
+        )}
+        {!items.length && <div className="empty">{c.ui.noResults}</div>}
+        {b.cta?.label && (
+          <div style={{ marginTop: 28 }}>
+            <Btn link={b.cta} locale={c.locale}>
+              <E value={b.cta.label} path={`${p}.cta.label`} target={c.target} /> <Icon n="arrow" s={18} />
+            </Btn>
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------ iconCards */
+function IconCards({ b, p, c }: P<'iconCards'>) {
+  return (
+    <section className={`band${th(b.theme)}`}>
+      <div className="in">
+        <Head b={b} p={p} c={c} />
+        <div className="plan">
+          {b.items?.map((it, j) => {
+            const href = hrefOf(it.link, c.locale)
+            const inner = (
+              <>
+                <span className="n"><Icon n={it.icon} s={22} /></span>
+                <E as="b" value={it.title} path={`${p}.items.${j}.title`} target={c.target} />
+                <E as="span" value={it.text} path={`${p}.items.${j}.text`} target={c.target} multiline />
+              </>
+            )
+            return href ? (
+              <Link key={j} href={href} className="pi">{inner}</Link>
+            ) : (
+              <div key={j} className="pi">{inner}</div>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* -------------------------------------------------------- featuredEvent */
+function FeaturedEvent({ b, p, c }: P<'featuredEvent'>) {
+  const ev = typeof b.event === 'object' ? (b.event as Event) : null
+  if (!ev) return null
+  return (
+    <section className={`band fest${th(b.theme)}`}>
+      <div className="in fgrid2">
+        <div>
+          <E as="p" className="kick" value={b.kicker} path={`${p}.kicker`} target={c.target} />
+          <h2>{ev.title}</h2>
+          <p className="fdate">{ev.dateLabel}<small>{ev.venue}</small></p>
+          <p>{ev.excerpt}</p>
+          <dl className="flist">
+            {b.rows?.map((r, j) => (
+              <div key={j}>
+                <E as="dt" value={r.label} path={`${p}.rows.${j}.label`} target={c.target} />
+                <E as="dd" value={r.value} path={`${p}.rows.${j}.value`} target={c.target} />
+              </div>
+            ))}
+          </dl>
+          <Btn link={b.cta} locale={c.locale} className="btn sun">
+            <E value={b.cta?.label} path={`${p}.cta.label`} target={c.target} /> <Icon n="arrow" s={18} />
+          </Btn>
+        </div>
+        <div className="fph">
+          {(b.images ?? []).map((m, j) => (
+            <Media key={j} m={m as MediaDoc} className="scene" />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* -------------------------------------------------------------- program */
+const MG_DAYS = ['Alahady', 'Alatsinainy', 'Talata', 'Alarobia', 'Alakamisy', 'Zoma', 'Asabotsy']
+const MG_MONTHS = ['Janoary', 'Febroary', 'Martsa', 'Aprily', 'Mey', 'Jona', 'Jolay', 'Aogositra', 'Septambra', 'Oktobra', 'Novambra', 'Desambra']
+const dayParts = (iso: string, locale: Locale) => {
+  const d = new Date(iso)
+  if (locale === 'mg') return { weekday: MG_DAYS[d.getUTCDay()], day: String(d.getUTCDate()), month: `${MG_MONTHS[d.getUTCMonth()].slice(0, 3)}. ${d.getUTCFullYear()}` }
+  const f = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { ...o, timeZone: 'UTC' }).format(d)
+  return { weekday: f({ weekday: 'long' }), day: f({ day: 'numeric' }), month: `${f({ month: 'short' })} ${d.getUTCFullYear()}` }
+}
+
+function Program({ b, p, c }: P<'program'>) {
+  const ev = typeof b.event === 'object' ? (b.event as Event) : null
+  const days: ProgramDay[] = (ev?.program ?? []).map((d) => ({
+    date: d.date,
+    ...dayParts(d.date, c.locale),
+    title: d.title,
+    sessions: (d.sessions ?? []).map((s) => ({ period: s.period, time: s.time, title: s.title, venue: s.venue, description: s.description })),
+  }))
+  return (
+    <section className={`band${th(b.theme)}`}>
+      <div className="in">
+        <Head b={b} p={p} c={c} />
+        <ProgramTabs days={days} emptyText={b.intro || ''} />
+      </div>
+    </section>
+  )
+}
+
+/* ----------------------------------------------------------------- news */
+async function News({ b, p, c }: P<'news'>) {
+  const cat = typeof b.category === 'object' ? b.category?.id : b.category
+  const { docs } = await ContentSM.posts({ locale: c.locale, draft: c.draft, user: c.user, limit: b.limit ?? 3, category: cat ?? null })
+  return (
+    <section className={`band${th(b.theme)}`}>
+      <div className="in">
+        <Head b={b} p={p} c={c} />
+        <NewsGrid posts={docs} c={c} />
+        {b.cta?.label && (
+          <div style={{ marginTop: 28 }}>
+            <Btn link={b.cta} locale={c.locale}>
+              <E value={b.cta.label} path={`${p}.cta.label`} target={c.target} />
+            </Btn>
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+export function NewsGrid({ posts, c }: { posts: Post[]; c: Pick<Ctx, 'locale' | 'ui'> }) {
+  if (!posts.length) return <div className="empty">{c.ui.noResults}</div>
+  return (
+    <div className="news">
+      {posts.map((n) => (
+        <Link key={n.id} href={docPath('posts', n.slug, c.locale)}>
+          <div style={{ position: 'relative' }}>
+            <Media m={n.cover} />
+            {n.isDemo && <span className="demo" style={{ position: 'absolute', top: 12, left: 12 }}>{c.ui.demoBadge}</span>}
+          </div>
+          <div className="bd">
+            <time dateTime={n.publishedAt ?? undefined}>{formatDate(n.publishedAt, c.locale)}</time>
+            <h3>{n.title}</h3>
+            <p>{n.excerpt}</p>
+            <span className="more">{c.ui.readMore} <Icon n="arrow" s={16} /></span>
+          </div>
+        </Link>
+      ))}
+    </div>
+  )
+}
+
+/* -------------------------------------------------------------- gallery */
+function Gallery({ b, p, c }: P<'gallery'>) {
+  return (
+    <section className={`band${th(b.theme)}`}>
+      <div className="in">
+        <Head b={b} p={p} c={c} />
+        <div className="gal">
+          {(b.images ?? []).map((m, j) => (
+            <Media key={j} m={m as MediaDoc} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* -------------------------------------------------------- editorialRows */
+function EditorialRows({ b, p, c }: P<'editorialRows'>) {
+  return (
+    <section className={`band${th(b.theme)}`}>
+      <div className="in">
+        <Head b={b} p={p} c={c} />
+        {b.rows?.map((r, j) => (
+          <div key={j} className={`row2${j % 2 ? ' rv' : ''}`}>
+            <div className="im"><Media m={r.image} className="scene" /></div>
+            <div>
+              <E as="h3" value={r.title} path={`${p}.rows.${j}.title`} target={c.target} />
+              <E as="p" value={r.text} path={`${p}.rows.${j}.text`} target={c.target} multiline />
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+/* ---------------------------------------------------------------- guide */
+function Guide({ b, p, c }: P<'guide'>) {
+  return (
+    <section className={`band${th(b.theme)}`}>
+      <div className="in gdoc">
+        <nav className="gnav">
+          {b.sections?.map((s) => (
+            <a key={s.anchor} href={`#${s.anchor}`}>{s.title}</a>
+          ))}
+        </nav>
+        <div>
+          {b.notice && (
+            <p className="warn" style={{ marginTop: 0, marginBottom: 36 }}>
+              <Icon n="alert" s={18} />
+              <E value={b.notice} path={`${p}.notice`} target={c.target} />
+            </p>
+          )}
+          {b.sections?.map((s, j) => (
+            <section key={s.anchor} id={s.anchor} className="gsec">
+              <h2><Icon n={s.icon} s={30} /><E value={s.title} path={`${p}.sections.${j}.title`} target={c.target} /></h2>
+              <E as="p" value={s.intro} path={`${p}.sections.${j}.intro`} target={c.target} multiline style={{ color: 'var(--mute)' }} />
+              {!!s.items?.length && (
+                <div className="opts">
+                  {s.items.map((it, k) => (
+                    <div key={k}>
+                      <b><Icon n={it.icon} s={20} /><E value={it.title} path={`${p}.sections.${j}.items.${k}.title`} target={c.target} /></b>
+                      <E as="p" value={it.text} path={`${p}.sections.${j}.items.${k}.text`} target={c.target} multiline />
+                    </div>
+                  ))}
+                </div>
+              )}
+              {!!s.checklist?.length && <Checklist id={s.anchor} items={s.checklist.map((x) => x.label)} />}
+              {!!s.links?.length && (
+                <div className="ctas" style={{ marginTop: 20 }}>
+                  {s.links.map((x, k) => <Btn key={k} link={x.link} locale={c.locale} />)}
+                </div>
+              )}
+            </section>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------- partners */
+const PARTNER_CATS = ['institutional', 'sponsor', 'media', 'tourism'] as const
+async function Partners({ b, p, c }: P<'partners'>) {
+  const all = await ContentSM.partners()
+  const catLabel: Record<string, Record<Locale, string>> = {
+    institutional: { fr: 'Partenaires institutionnels', en: 'Institutional partners', mg: 'Mpiara-miasa ara-panjakana' },
+    sponsor: { fr: 'Sponsors officiels', en: 'Official sponsors', mg: 'Mpanohana ofisialy' },
+    media: { fr: 'Partenaires médias', en: 'Media partners', mg: 'Haino aman-jery' },
+    tourism: { fr: 'Partenaires touristiques', en: 'Tourism partners', mg: 'Fizahan-tany' },
+  }
+  return (
+    <section className={`band${th(b.theme)}`}>
+      <div className="in">
+        <Head b={b} p={p} c={c} />
+        {PARTNER_CATS.map((cat) => {
+          const list: Partner[] = all.filter((x) => x.category === cat)
+          return (
+            <div className="prow" key={cat}>
+              <h3>{catLabel[cat][c.locale]}</h3>
+              <div className="slots">
+                {list.map((x) => (
+                  <a key={x.id} href={x.url || '#'} target="_blank" rel="noreferrer" title={x.name} style={{ position: 'relative' }}>
+                    {x.logo ? <Media m={x.logo} className="media" /> : x.name}
+                  </a>
+                ))}
+                {Array.from({ length: Math.max(0, 4 - list.length) }).map((_, k) => (
+                  <div key={k}>{b.emptySlotLabel}</div>
+                ))}
+              </div>
+            </div>
+          )
+        })}
+        {b.ctaText && (
+          <div className="pcta">
+            <E as="p" value={b.ctaText} path={`${p}.ctaText`} target={c.target} />
+            <a className="btn" href="#contact"><E value={b.ctaLabel} path={`${p}.ctaLabel`} target={c.target} /></a>
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ map */
+async function MapBlock({ b, p, c }: P<'map'>) {
+  const items = await ContentSM.listings({ locale: c.locale, draft: c.draft, user: c.user, withGeo: true, limit: 500 })
+  const types = b.types?.length ? b.types : Object.keys(TYPE_LABEL)
+  const points = items
+    .filter((d) => types.includes(d.type) && d.geo?.lat != null && d.geo?.lng != null)
+    .map((d) => ({ id: d.id, lat: d.geo!.lat!, lng: d.geo!.lng!, title: d.title, type: d.type, excerpt: d.excerpt, href: docPath('listings', d.slug, c.locale) }))
+  const labels = Object.fromEntries(types.map((t) => [t, TYPE_LABEL[t][c.locale]]))
+  return (
+    <section className={`band${th(b.theme)}`}>
+      <div className="in">
+        <Head b={b} p={p} c={c} />
+        <MapView points={points} token={process.env.NEXT_PUBLIC_MAPBOX_TOKEN} typeLabels={labels} note={c.ui.mapNote} />
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ cta */
+function Cta({ b, p, c }: P<'cta'>) {
+  return (
+    <section className="final">
+      <Media m={b.image} size="hero" className="scene" />
+      <div className="ct">
+        <E as="p" className="kick" value={b.kicker} path={`${p}.kicker`} target={c.target} />
+        <E as="h2" value={b.title} path={`${p}.title`} target={c.target} />
+        <E as="p" value={b.text} path={`${p}.text`} target={c.target} multiline />
+        <div className="ctas" style={{ justifyContent: 'center' }}>
+          {b.links?.map((x, j) => (
+            <Btn key={j} link={x.link} locale={c.locale}>
+              <E value={x.link?.label} path={`${p}.links.${j}.link.label`} target={c.target} /> <Icon n="arrow" s={18} />
+            </Btn>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ---------------------------------------------------------- contactForm */
+function ContactForm({ b, p, c }: P<'contactForm'>) {
+  return (
+    <section className={`band${th(b.theme)}`} id="contact">
+      <div className="in" style={{ maxWidth: 720 }}>
+        <Head b={b} p={p} c={c} />
+        <RequestForm kind={b.kind === 'partner' ? 'partner' : 'contact'} locale={c.locale} labels={{ ...c.ui, formSuccess: b.successMessage || c.ui.formSuccess }} />
+      </div>
+    </section>
+  )
+}
+
+/* ---------------------------------------------------------- richContent */
+function RichContent({ b }: P<'richContent'>) {
+  return (
+    <section className={`band${th(b.theme)}`}>
+      <div className="in">
+        <RichText data={b.content} />
+      </div>
+    </section>
+  )
+}
+
+/* ============================================================ registry */
+const REGISTRY: { [K in Block['blockType']]: (props: P<K>) => React.ReactNode | Promise<React.ReactNode> } = {
+  hero: Hero,
+  textImage: TextImage,
+  categoryGrid: CategoryGrid,
+  listings: Listings,
+  iconCards: IconCards,
+  featuredEvent: FeaturedEvent,
+  program: Program,
+  news: News,
+  gallery: Gallery,
+  editorialRows: EditorialRows,
+  guide: Guide,
+  partners: Partners,
+  map: MapBlock,
+  cta: Cta,
+  contactForm: ContactForm,
+  richContent: RichContent,
+}
+
+export function RenderBlocks({ blocks, c, adminHref }: { blocks: Page['layout']; c: Ctx; adminHref: string }) {
+  return (
+    <>
+      {(blocks ?? []).map((b, i) => {
+        const Comp = REGISTRY[b.blockType] as (props: { b: Block; p: string; c: Ctx }) => React.ReactNode
+        return (
+          <BlockFrame key={b.id ?? i} label={BLOCK_LABEL[b.blockType]} href={adminHref}>
+            <Comp b={b} p={`layout.${i}`} c={c} />
+          </BlockFrame>
+        )
+      })}
+    </>
+  )
+}

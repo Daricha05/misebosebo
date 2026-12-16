@@ -1,0 +1,372 @@
+import type { Block } from 'payload'
+import { iconField, linkGroup, linksArray, sectionHeading, themeField } from '@/fields'
+
+/**
+ * Blocs de mise en page (équivalent du « Flexible Content » d'ACF).
+ * Chaque section du front correspond à un bloc ; les rédacteurs les ajoutent,
+ * les réordonnent et les remplissent dans l'admin, en FR / EN / MG.
+ */
+
+export const HeroBlock: Block = {
+  slug: 'hero',
+  labels: { singular: 'Hero', plural: 'Heros' },
+  fields: [
+    {
+      name: 'size',
+      type: 'select',
+      defaultValue: 'full',
+      options: [
+        { label: 'Plein écran (accueil)', value: 'full' },
+        { label: 'Bandeau de page', value: 'page' },
+      ],
+    },
+    { name: 'kicker', label: 'Petit label (ex. MANAKARA — MADAGASCAR)', type: 'text', localized: true },
+    { name: 'title', label: 'Titre', type: 'text', localized: true, required: true },
+    { name: 'subtitle', label: 'Signature secondaire', type: 'text', localized: true },
+    { name: 'text', label: 'Sous-titre', type: 'textarea', localized: true },
+    { name: 'image', type: 'upload', relationTo: 'media', required: true },
+    linksArray('ctas', 2),
+    {
+      name: 'quickLinks',
+      label: 'Raccourcis « Je cherche »',
+      type: 'array',
+      maxRows: 6,
+      admin: { condition: (_, s) => s?.size === 'full' },
+      fields: [iconField(), linkGroup('link')],
+    },
+  ],
+}
+
+export const TextImageBlock: Block = {
+  slug: 'textImage',
+  labels: { singular: 'Texte + image', plural: 'Textes + images' },
+  fields: [
+    themeField,
+    ...sectionHeading(),
+    { name: 'lead', label: 'Chapeau', type: 'textarea', localized: true },
+    { name: 'body', label: 'Texte', type: 'richText', localized: true },
+    { name: 'image', type: 'upload', relationTo: 'media' },
+    {
+      name: 'imagePosition',
+      type: 'select',
+      defaultValue: 'left',
+      options: [
+        { label: 'Image à gauche', value: 'left' },
+        { label: 'Image à droite', value: 'right' },
+      ],
+    },
+    {
+      name: 'facts',
+      label: 'Chiffres / repères',
+      type: 'array',
+      maxRows: 4,
+      fields: [
+        { name: 'title', type: 'text', localized: true, required: true },
+        { name: 'text', type: 'text', localized: true },
+      ],
+    },
+    {
+      name: 'highlight',
+      label: 'Encadré (ex. thème Mirehareha)',
+      type: 'group',
+      fields: [
+        { name: 'word', type: 'text', localized: true },
+        { name: 'label', type: 'text', localized: true },
+        { name: 'text', type: 'text', localized: true },
+      ],
+    },
+    linksArray('links', 2),
+  ],
+}
+
+export const CategoryGridBlock: Block = {
+  slug: 'categoryGrid',
+  labels: { singular: 'Grille de catégories', plural: 'Grilles de catégories' },
+  fields: [
+    themeField,
+    ...sectionHeading(),
+    {
+      name: 'items',
+      type: 'array',
+      minRows: 1,
+      maxRows: 9,
+      fields: [
+        { name: 'title', type: 'text', localized: true, required: true },
+        { name: 'text', type: 'text', localized: true },
+        { name: 'image', type: 'upload', relationTo: 'media', required: true },
+        linkGroup('link', { label: false }),
+      ],
+    },
+  ],
+}
+
+export const ListingsBlock: Block = {
+  slug: 'listings',
+  labels: { singular: 'Sélection de fiches', plural: 'Sélections de fiches' },
+  fields: [
+    themeField,
+    ...sectionHeading(),
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'listingType',
+          label: 'Type de fiches',
+          type: 'select',
+          required: true,
+          defaultValue: 'place',
+          options: [
+            { label: 'Lieux', value: 'place' },
+            { label: 'Restaurants', value: 'restaurant' },
+            { label: 'Hébergements', value: 'stay' },
+            { label: 'Activités', value: 'activity' },
+            { label: 'Artisans', value: 'artisan' },
+          ],
+        },
+        {
+          name: 'source',
+          type: 'select',
+          defaultValue: 'featured',
+          options: [
+            { label: 'Mises en avant', value: 'featured' },
+            { label: 'Les plus récentes', value: 'latest' },
+            { label: 'Sélection manuelle', value: 'manual' },
+          ],
+        },
+        { name: 'limit', type: 'number', defaultValue: 6, min: 1, max: 12 },
+        {
+          name: 'display',
+          type: 'select',
+          defaultValue: 'grid',
+          options: [
+            { label: 'Grille', value: 'grid' },
+            { label: 'Carrousel', value: 'rail' },
+            { label: 'Mosaïque', value: 'mosaic' },
+          ],
+        },
+      ],
+    },
+    {
+      name: 'manual',
+      type: 'relationship',
+      relationTo: 'listings',
+      hasMany: true,
+      admin: { condition: (_, s) => s?.source === 'manual' },
+    },
+    {
+      name: 'aside',
+      label: 'Colonne de spécialités (optionnel)',
+      type: 'array',
+      maxRows: 8,
+      fields: [
+        { name: 'name', type: 'text', localized: true, required: true },
+        { name: 'text', type: 'text', localized: true },
+      ],
+    },
+    linkGroup('cta'),
+  ],
+}
+
+export const IconCardsBlock: Block = {
+  slug: 'iconCards',
+  labels: { singular: 'Cartes à icônes', plural: 'Cartes à icônes' },
+  fields: [
+    themeField,
+    ...sectionHeading(),
+    {
+      name: 'items',
+      type: 'array',
+      minRows: 1,
+      maxRows: 8,
+      fields: [
+        iconField(),
+        { name: 'title', type: 'text', localized: true, required: true },
+        { name: 'text', type: 'textarea', localized: true },
+        linkGroup('link', { label: false }),
+      ],
+    },
+  ],
+}
+
+export const FeaturedEventBlock: Block = {
+  slug: 'featuredEvent',
+  labels: { singular: 'Événement à la une', plural: 'Événements à la une' },
+  fields: [
+    themeField,
+    { name: 'kicker', type: 'text', localized: true },
+    { name: 'event', type: 'relationship', relationTo: 'events', required: true },
+    {
+      name: 'rows',
+      label: 'Lignes d’information',
+      type: 'array',
+      fields: [
+        { name: 'label', type: 'text', localized: true, required: true },
+        { name: 'value', type: 'text', localized: true },
+      ],
+    },
+    { name: 'images', type: 'upload', relationTo: 'media', hasMany: true, maxRows: 3 },
+    linkGroup('cta'),
+  ],
+}
+
+export const ProgramBlock: Block = {
+  slug: 'program',
+  labels: { singular: 'Programme', plural: 'Programmes' },
+  fields: [themeField, ...sectionHeading(), { name: 'event', type: 'relationship', relationTo: 'events', required: true }],
+}
+
+export const NewsBlock: Block = {
+  slug: 'news',
+  labels: { singular: 'Dernières actualités', plural: 'Dernières actualités' },
+  fields: [
+    themeField,
+    ...sectionHeading(),
+    { name: 'category', type: 'relationship', relationTo: 'categories' },
+    { name: 'limit', type: 'number', defaultValue: 3, min: 1, max: 9 },
+    linkGroup('cta'),
+  ],
+}
+
+export const GalleryBlock: Block = {
+  slug: 'gallery',
+  labels: { singular: 'Galerie', plural: 'Galeries' },
+  fields: [themeField, ...sectionHeading(), { name: 'images', type: 'upload', relationTo: 'media', hasMany: true, required: true }],
+}
+
+export const EditorialRowsBlock: Block = {
+  slug: 'editorialRows',
+  labels: { singular: 'Rangées éditoriales', plural: 'Rangées éditoriales' },
+  fields: [
+    themeField,
+    ...sectionHeading(),
+    {
+      name: 'rows',
+      type: 'array',
+      fields: [
+        { name: 'title', type: 'text', localized: true, required: true },
+        { name: 'text', type: 'textarea', localized: true },
+        { name: 'image', type: 'upload', relationTo: 'media' },
+      ],
+    },
+  ],
+}
+
+export const GuideBlock: Block = {
+  slug: 'guide',
+  labels: { singular: 'Guide pratique', plural: 'Guides pratiques' },
+  fields: [
+    themeField,
+    { name: 'notice', label: 'Avertissement', type: 'text', localized: true },
+    {
+      name: 'sections',
+      type: 'array',
+      fields: [
+        { name: 'anchor', type: 'text', required: true, admin: { description: 'ex. arriver, se-deplacer' } },
+        iconField(),
+        { name: 'title', type: 'text', localized: true, required: true },
+        { name: 'intro', type: 'textarea', localized: true },
+        {
+          name: 'items',
+          type: 'array',
+          fields: [iconField(), { name: 'title', type: 'text', localized: true }, { name: 'text', type: 'textarea', localized: true }],
+        },
+        {
+          name: 'checklist',
+          label: 'Liste à cocher (optionnel)',
+          type: 'array',
+          fields: [{ name: 'label', type: 'text', localized: true, required: true }],
+        },
+        linksArray('links', 2),
+      ],
+    },
+  ],
+}
+
+export const PartnersBlock: Block = {
+  slug: 'partners',
+  labels: { singular: 'Partenaires', plural: 'Partenaires' },
+  fields: [
+    themeField,
+    ...sectionHeading(),
+    { name: 'emptySlotLabel', label: 'Libellé des emplacements vides', type: 'text', localized: true },
+    { name: 'ctaText', type: 'text', localized: true },
+    { name: 'ctaLabel', type: 'text', localized: true },
+  ],
+}
+
+export const MapBlock: Block = {
+  slug: 'map',
+  labels: { singular: 'Carte', plural: 'Cartes' },
+  fields: [
+    themeField,
+    ...sectionHeading(),
+    {
+      name: 'types',
+      type: 'select',
+      hasMany: true,
+      options: [
+        { label: 'Lieux', value: 'place' },
+        { label: 'Restaurants', value: 'restaurant' },
+        { label: 'Hébergements', value: 'stay' },
+        { label: 'Activités', value: 'activity' },
+        { label: 'Artisans', value: 'artisan' },
+      ],
+    },
+  ],
+}
+
+export const CtaBlock: Block = {
+  slug: 'cta',
+  labels: { singular: 'Appel à l’action', plural: 'Appels à l’action' },
+  fields: [
+    { name: 'kicker', type: 'text', localized: true },
+    { name: 'title', type: 'text', localized: true, required: true },
+    { name: 'text', type: 'textarea', localized: true },
+    { name: 'image', type: 'upload', relationTo: 'media' },
+    linksArray('links', 2),
+  ],
+}
+
+export const ContactFormBlock: Block = {
+  slug: 'contactForm',
+  labels: { singular: 'Formulaire de contact', plural: 'Formulaires de contact' },
+  fields: [
+    themeField,
+    ...sectionHeading(),
+    {
+      name: 'kind',
+      type: 'select',
+      defaultValue: 'contact',
+      options: [
+        { label: 'Contact', value: 'contact' },
+        { label: 'Partenariat', value: 'partner' },
+      ],
+    },
+    { name: 'successMessage', type: 'text', localized: true },
+  ],
+}
+
+export const RichContentBlock: Block = {
+  slug: 'richContent',
+  labels: { singular: 'Texte libre', plural: 'Textes libres' },
+  fields: [themeField, { name: 'content', type: 'richText', localized: true, required: true }],
+}
+
+export const ALL_BLOCKS: Block[] = [
+  HeroBlock,
+  TextImageBlock,
+  CategoryGridBlock,
+  ListingsBlock,
+  IconCardsBlock,
+  FeaturedEventBlock,
+  ProgramBlock,
+  NewsBlock,
+  GalleryBlock,
+  EditorialRowsBlock,
+  GuideBlock,
+  PartnersBlock,
+  MapBlock,
+  CtaBlock,
+  ContactFormBlock,
+  RichContentBlock,
+]

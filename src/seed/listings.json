@@ -1,0 +1,650 @@
+[
+ {
+  "key": "p1",
+  "type": "place",
+  "sub": "beach",
+  "img": "shore",
+  "title": {
+   "fr": "Le grand rivage",
+   "en": "The Long Shore",
+   "mg": "Ny morontsiraka lava"
+  },
+  "excerpt": {
+   "fr": "Une longue plage de sable face à l’océan Indien, à découvrir au lever du soleil.",
+   "en": "A long sandy beach facing the Indian Ocean, best discovered at sunrise.",
+   "mg": "Morontsiraka fasika lava manatrika ny Ranomasimbe Indianina, tsara indrindra rehefa miposaka ny masoandro."
+  },
+  "featured": true
+ },
+ {
+  "key": "p2",
+  "type": "place",
+  "sub": "water",
+  "img": "river",
+  "title": {
+   "fr": "Voies d’eau bordées de palmiers",
+   "en": "Palm-lined waterways",
+   "mg": "Lakandrano voahodidin’ny hazo"
+  },
+  "excerpt": {
+   "fr": "Glisser en pirogue entre des berges verdoyantes, au rythme des pêcheurs.",
+   "en": "Glide by pirogue between green banks, at the pace of the fishermen.",
+   "mg": "Mandeha lakana eo anelanelan’ny morona maitso, araka ny gadon’ny mpanjono."
+  },
+  "featured": true
+ },
+ {
+  "key": "p3",
+  "type": "place",
+  "sub": "village",
+  "img": "hamlet",
+  "title": {
+   "fr": "Village des collines",
+   "en": "Hill village",
+   "mg": "Tanàna an-kavoana"
+  },
+  "excerpt": {
+   "fr": "Maisons de bois, rizières et vie rurale au cœur des collines.",
+   "en": "Wooden houses, rice fields and rural life among the hills.",
+   "mg": "Trano hazo, tanimbary ary fiainana ambanivohitra eny an-kavoana."
+  },
+  "featured": true
+ },
+ {
+  "key": "p4",
+  "type": "place",
+  "sub": "nature",
+  "img": "forest",
+  "title": {
+   "fr": "Forêt de l’intérieur",
+   "en": "Inland forest",
+   "mg": "Ala any afovoany"
+  },
+  "excerpt": {
+   "fr": "Une forêt dense à explorer avec un guide, entre fougères et chants d’oiseaux.",
+   "en": "A dense forest to explore with a guide, among ferns and birdsong.",
+   "mg": "Ala matevina azo tsidihina miaraka amin’ny mpitarika, eo anivon’ny ampanga sy ny feon’ny vorona."
+  },
+  "featured": false
+ },
+ {
+  "key": "p5",
+  "type": "place",
+  "sub": "heritage",
+  "img": "carnival",
+  "title": {
+   "fr": "Le vieux quartier",
+   "en": "The old quarter",
+   "mg": "Ny tanàna taloha"
+  },
+  "excerpt": {
+   "fr": "Des rues calmes et des façades anciennes qui racontent l’histoire de la ville.",
+   "en": "Quiet streets and old façades that tell the story of the town.",
+   "mg": "Arabe mangina sy trano taloha mitantara ny tantaran’ny tanàna."
+  },
+  "featured": false
+ },
+ {
+  "key": "p6",
+  "type": "place",
+  "sub": "view",
+  "img": "hike",
+  "title": {
+   "fr": "Belvédère des collines",
+   "en": "Hilltop viewpoint",
+   "mg": "Fijerena an-tampon-kavoana"
+  },
+  "excerpt": {
+   "fr": "Un point de vue sur les rizières, la forêt et, au loin, la côte.",
+   "en": "A viewpoint over rice fields, forest and, in the distance, the coast.",
+   "mg": "Toerana fijerena ny tanimbary, ny ala ary ny morontsiraka any lavitra."
+  },
+  "featured": true
+ },
+ {
+  "key": "p7",
+  "type": "place",
+  "sub": "water",
+  "img": "race",
+  "title": {
+   "fr": "L’embouchure des pêcheurs",
+   "en": "The fishermen’s river mouth",
+   "mg": "Vavaranon’ny mpanjono"
+  },
+  "excerpt": {
+   "fr": "Là où la rivière rejoint l’océan, les pirogues partent et reviennent chaque jour.",
+   "en": "Where the river meets the ocean, pirogues come and go every day.",
+   "mg": "Eo amin’ny ihaonan’ny renirano sy ny ranomasina, mivoaka sy miverina isan’andro ny lakana."
+  },
+  "featured": false
+ },
+ {
+  "key": "p8",
+  "type": "place",
+  "sub": "nature",
+  "img": "falls",
+  "title": {
+   "fr": "Cascade de la vallée",
+   "en": "Valley waterfall",
+   "mg": "Riandranon’ny lohasaha"
+  },
+  "excerpt": {
+   "fr": "Une chute d’eau au creux de la forêt, rafraîchissante après la marche.",
+   "en": "A waterfall deep in the forest, refreshing after the walk.",
+   "mg": "Riandrano ao anaty ala, mamelombelona aorian’ny dia an-tongotra."
+  },
+  "featured": false
+ },
+ {
+  "key": "f1",
+  "type": "restaurant",
+  "sub": "seafood",
+  "img": "terrace",
+  "title": {
+   "fr": "Table du rivage",
+   "en": "Shoreline Table",
+   "mg": "Latabatra amoron-dranomasina"
+  },
+  "excerpt": {
+   "fr": "Poissons grillés et fruits de mer face à l’océan, sur une terrasse au coucher du soleil.",
+   "en": "Grilled fish and seafood facing the ocean, on a terrace at sunset.",
+   "mg": "Trondro natono sy hazandrano manatrika ny ranomasina, eny amin’ny terasy rehefa milentika ny masoandro."
+  },
+  "hours": "11:30 – 21:30",
+  "price": "2",
+  "featured": true
+ },
+ {
+  "key": "f2",
+  "type": "restaurant",
+  "sub": "malagasy",
+  "img": "dishes",
+  "title": {
+   "fr": "Saveurs du Sud-Est",
+   "en": "Southeast Flavours",
+   "mg": "Tsiron’ny Atsimo Atsinanana"
+  },
+  "excerpt": {
+   "fr": "Romazava, ravitoto et plats du jour, servis avec du riz comme il se doit.",
+   "en": "Romazava, ravitoto and daily dishes, served with rice as they should be.",
+   "mg": "Romazava, ravitoto ary laoka isan’andro, miaraka amin’ny vary."
+  },
+  "hours": "11:00 – 21:00",
+  "price": "2",
+  "featured": true
+ },
+ {
+  "key": "f3",
+  "type": "restaurant",
+  "sub": "street",
+  "img": "market",
+  "title": {
+   "fr": "Hotely du marché",
+   "en": "Market hotely",
+   "mg": "Hotelin’ny tsena"
+  },
+  "excerpt": {
+   "fr": "Une petite gargote populaire pour un petit-déjeuner ou un repas rapide.",
+   "en": "A small, popular eatery for breakfast or a quick meal.",
+   "mg": "Hotely madinika malaza ho an’ny sakafo maraina na sakafo haingana."
+  },
+  "hours": "06:30 – 18:00",
+  "price": "1",
+  "featured": true
+ },
+ {
+  "key": "f4",
+  "type": "restaurant",
+  "sub": "cafe",
+  "img": "house",
+  "title": {
+   "fr": "Café des collines",
+   "en": "Hillside Café",
+   "mg": "Kafe an-kavoana"
+  },
+  "excerpt": {
+   "fr": "Un café de la région, du miel local et une vue sur la campagne.",
+   "en": "Regional coffee, local honey and a view over the countryside.",
+   "mg": "Kafe avy amin’ny faritra, tantely eto an-toerana ary fijerena ny ambanivohitra."
+  },
+  "hours": "07:00 – 17:00",
+  "price": "1",
+  "featured": false
+ },
+ {
+  "key": "f5",
+  "type": "restaurant",
+  "sub": "seafood",
+  "img": "cabin",
+  "title": {
+   "fr": "Terrasse des pirogues",
+   "en": "Pirogue Terrace",
+   "mg": "Terasin’ny lakana"
+  },
+  "excerpt": {
+   "fr": "Cuisine de la mer au bord des voies d’eau, à l’ombre des palmiers.",
+   "en": "Seafood by the waterways, in the shade of the palms.",
+   "mg": "Sakafo avy amin’ny ranomasina amoron’ny lakandrano, ambanin’ny aloky ny hazo."
+  },
+  "hours": "12:00 – 22:00",
+  "price": "2",
+  "featured": false
+ },
+ {
+  "key": "f6",
+  "type": "restaurant",
+  "sub": "malagasy",
+  "img": "gather",
+  "title": {
+   "fr": "Maison du riz",
+   "en": "Rice House",
+   "mg": "Tranon’ny vary"
+  },
+  "excerpt": {
+   "fr": "Cuisine familiale et recettes transmises de génération en génération.",
+   "en": "Home-style cooking and recipes passed down through generations.",
+   "mg": "Nahandro an-tokantrano sy fomba fahandro nolovaina tamin’ny taranaka."
+  },
+  "hours": "11:00 – 20:00",
+  "price": "1",
+  "featured": false
+ },
+ {
+  "key": "s1",
+  "type": "stay",
+  "sub": "hotel",
+  "img": "resort",
+  "title": {
+   "fr": "Hôtel de la plage",
+   "en": "Beach Hotel",
+   "mg": "Hotely amoron-dranomasina"
+  },
+  "excerpt": {
+   "fr": "Des chambres ouvertes sur l’océan, à quelques pas du sable.",
+   "en": "Rooms opening onto the ocean, a few steps from the sand.",
+   "mg": "Efitra mitodika amin’ny ranomasina, dia vitsivitsy monja amin’ny fasika."
+  },
+  "amenities": [
+   "wifi",
+   "resto",
+   "beach",
+   "view"
+  ],
+  "featured": true
+ },
+ {
+  "key": "s2",
+  "type": "stay",
+  "sub": "lodge",
+  "img": "bungalow",
+  "title": {
+   "fr": "Lodge des palmiers",
+   "en": "Palm Lodge",
+   "mg": "Lodge anivon’ny hazo"
+  },
+  "excerpt": {
+   "fr": "Des bungalows en matériaux locaux, entre plage et cocotiers.",
+   "en": "Bungalows built from local materials, between the beach and the palms.",
+   "mg": "Bungalow vita amin’ny fitaovana eto an-toerana, eo anelanelan’ny morontsiraka sy ny voanio."
+  },
+  "amenities": [
+   "resto",
+   "beach",
+   "garden",
+   "shuttle"
+  ],
+  "featured": true
+ },
+ {
+  "key": "s3",
+  "type": "stay",
+  "sub": "guest",
+  "img": "house",
+  "title": {
+   "fr": "Chambres d’hôtes du canal",
+   "en": "Canal Guesthouse",
+   "mg": "Trano fandraisam-bahiny amoron-dakandrano"
+  },
+  "excerpt": {
+   "fr": "Une maison accueillante, des petits-déjeuners maison et les conseils de vos hôtes.",
+   "en": "A welcoming home, homemade breakfasts and tips from your hosts.",
+   "mg": "Trano mandray tsara, sakafo maraina nataon’ny tompon-trano ary toro-hevitra."
+  },
+  "amenities": [
+   "wifi",
+   "garden",
+   "fan"
+  ],
+  "featured": true
+ },
+ {
+  "key": "s4",
+  "type": "stay",
+  "sub": "home",
+  "img": "village",
+  "title": {
+   "fr": "Maison d’accueil au village",
+   "en": "Village homestay",
+   "mg": "Fandraisana an-tanàna"
+  },
+  "excerpt": {
+   "fr": "Partager le quotidien d’une famille et découvrir la vie rurale.",
+   "en": "Share a family’s daily life and discover rural life.",
+   "mg": "Hizara ny fiainan’ny fianakaviana iray sy hahafantatra ny fiainana ambanivohitra."
+  },
+  "amenities": [
+   "guide",
+   "fan"
+  ],
+  "featured": false
+ },
+ {
+  "key": "s5",
+  "type": "stay",
+  "sub": "unusual",
+  "img": "cabin",
+  "title": {
+   "fr": "Cabane sur pilotis",
+   "en": "Stilt cabin",
+   "mg": "Trano an-tsongony ambony rano"
+  },
+  "excerpt": {
+   "fr": "Une nuit au-dessus de l’eau, bercé par le calme des voies d’eau.",
+   "en": "A night above the water, lulled by the calm of the waterways.",
+   "mg": "Alina iray ambonin’ny rano, ao anatin’ny fahanginan’ny lakandrano."
+  },
+  "amenities": [
+   "view",
+   "guide"
+  ],
+  "featured": false
+ },
+ {
+  "key": "s6",
+  "type": "stay",
+  "sub": "hotel",
+  "img": "train",
+  "title": {
+   "fr": "Hôtel du centre-ville",
+   "en": "Town-centre Hotel",
+   "mg": "Hotely afovoan-tanàna"
+  },
+  "excerpt": {
+   "fr": "Une adresse pratique au cœur de la ville, proche des commerces et de la gare.",
+   "en": "A convenient base in the heart of town, close to the shops and the station.",
+   "mg": "Toerana mety eo afovoan-tanàna, akaikin’ny fivarotana sy ny gara."
+  },
+  "amenities": [
+   "wifi",
+   "resto",
+   "parking"
+  ],
+  "featured": false
+ },
+ {
+  "key": "s7",
+  "type": "stay",
+  "sub": "lodge",
+  "img": "forest",
+  "title": {
+   "fr": "Écolodge de la forêt",
+   "en": "Forest Ecolodge",
+   "mg": "Ekolodge an’ala"
+  },
+  "excerpt": {
+   "fr": "Des cabanes discrètes en lisière de forêt, pour s’endormir au son de la nature.",
+   "en": "Discreet cabins at the forest’s edge, to fall asleep to the sounds of nature.",
+   "mg": "Trano kely eo amoron’ny ala, hatory ao anatin’ny feon’ny natiora."
+  },
+  "amenities": [
+   "resto",
+   "guide",
+   "garden"
+  ],
+  "featured": false
+ },
+ {
+  "key": "a1",
+  "type": "activity",
+  "sub": "excursion",
+  "img": "river",
+  "title": {
+   "fr": "Une journée sur les voies d’eau",
+   "en": "A day on the waterways",
+   "mg": "Andro iray amin’ny lakandrano"
+  },
+  "excerpt": {
+   "fr": "Une journée en pirogue sur les voies d’eau, avec des arrêts dans les villages riverains.",
+   "en": "A day by pirogue on the waterways, with stops in riverside villages.",
+   "mg": "Andro iray an-dakana amin’ny lakandrano, mijanona any amin’ireo tanàna amoron-drano."
+  },
+  "duration": {
+   "fr": "Journée",
+   "en": "Full day",
+   "mg": "Iray andro"
+  },
+  "featured": true
+ },
+ {
+  "key": "a2",
+  "type": "activity",
+  "sub": "hike",
+  "img": "hike",
+  "title": {
+   "fr": "Randonnée des collines",
+   "en": "Hill trek",
+   "mg": "Dia an-tongotra eny an-kavoana"
+  },
+  "excerpt": {
+   "fr": "Une marche entre rizières et forêts, ponctuée de rencontres.",
+   "en": "A walk through rice fields and forest, with encounters along the way.",
+   "mg": "Dia an-tongotra eo anelanelan’ny tanimbary sy ny ala, feno fihaonana."
+  },
+  "duration": {
+   "fr": "Demi-journée",
+   "en": "Half day",
+   "mg": "Antsasak’andro"
+  },
+  "featured": true
+ },
+ {
+  "key": "a3",
+  "type": "activity",
+  "sub": "nature",
+  "img": "falls",
+  "title": {
+   "fr": "Découverte de la forêt",
+   "en": "Forest discovery",
+   "mg": "Fitsidihana ny ala"
+  },
+  "excerpt": {
+   "fr": "Observer la flore et la faune avec un guide naturaliste.",
+   "en": "Observe plants and wildlife with a naturalist guide.",
+   "mg": "Mijery ny zava-maniry sy ny biby miaraka amin’ny mpitarika manam-pahaizana."
+  },
+  "duration": {
+   "fr": "Demi-journée",
+   "en": "Half day",
+   "mg": "Antsasak’andro"
+  },
+  "featured": true
+ },
+ {
+  "key": "a4",
+  "type": "activity",
+  "sub": "water",
+  "img": "race",
+  "title": {
+   "fr": "Initiation à la pirogue",
+   "en": "Pirogue initiation",
+   "mg": "Fianarana mitondra lakana"
+  },
+  "excerpt": {
+   "fr": "Apprendre les gestes des piroguiers et naviguer en eau calme.",
+   "en": "Learn the paddlers’ techniques and navigate on calm water.",
+   "mg": "Mianatra ny fomba fivoy sy mitondra lakana amin’ny rano milamina."
+  },
+  "duration": {
+   "fr": "Environ 2 heures",
+   "en": "About 2 hours",
+   "mg": "Manodidina ny 2 ora"
+  },
+  "featured": true
+ },
+ {
+  "key": "a5",
+  "type": "activity",
+  "sub": "culture",
+  "img": "fete",
+  "title": {
+   "fr": "Rencontre avec les musiciens",
+   "en": "Meet the musicians",
+   "mg": "Fihaonana amin’ny mpitendry"
+  },
+  "excerpt": {
+   "fr": "Écouter, comprendre et essayer les rythmes de la région.",
+   "en": "Listen to, understand and try the rhythms of the region.",
+   "mg": "Mihaino, mahafantatra ary manandrana ny gadon’ny faritra."
+  },
+  "duration": {
+   "fr": "Environ 2 heures",
+   "en": "About 2 hours",
+   "mg": "Manodidina ny 2 ora"
+  },
+  "featured": true
+ },
+ {
+  "key": "a6",
+  "type": "activity",
+  "sub": "guided",
+  "img": "carnival",
+  "title": {
+   "fr": "Visite guidée de la ville",
+   "en": "Guided town walk",
+   "mg": "Fitsidihana ny tanàna"
+  },
+  "excerpt": {
+   "fr": "L’histoire de la ville racontée par un guide local, de la gare au front de mer.",
+   "en": "The story of the town told by a local guide, from the station to the seafront.",
+   "mg": "Ny tantaran’ny tanàna tantarain’ny mpitarika eto an-toerana, hatramin’ny gara ka hatrany amoron-dranomasina."
+  },
+  "duration": {
+   "fr": "Environ 3 heures",
+   "en": "About 3 hours",
+   "mg": "Manodidina ny 3 ora"
+  },
+  "featured": false
+ },
+ {
+  "key": "a7",
+  "type": "activity",
+  "sub": "craft",
+  "img": "craft",
+  "title": {
+   "fr": "Atelier papier fait main",
+   "en": "Handmade paper workshop",
+   "mg": "Atrikasa taratasy natao tanana"
+  },
+  "excerpt": {
+   "fr": "Fabriquer sa propre feuille, décorée de fleurs séchées, aux côtés d’un artisan.",
+   "en": "Make your own sheet, decorated with dried flowers, alongside an artisan.",
+   "mg": "Manao ny taratasinao manokana voaravaka voninkazo maina miaraka amin’ny mpanao asa tanana."
+  },
+  "duration": {
+   "fr": "Environ 3 heures",
+   "en": "About 3 hours",
+   "mg": "Manodidina ny 3 ora"
+  },
+  "featured": false
+ },
+ {
+  "key": "a8",
+  "type": "activity",
+  "sub": "guided",
+  "img": "market",
+  "title": {
+   "fr": "Marché et saveurs",
+   "en": "Market & flavours tour",
+   "mg": "Tsena sy tsiro"
+  },
+  "excerpt": {
+   "fr": "Parcourir le marché, goûter les produits de saison et rencontrer les vendeurs.",
+   "en": "Wander the market, taste seasonal produce and meet the vendors.",
+   "mg": "Mitsangatsangana ao amin’ny tsena, manandrana ny vokatra ara-potoana ary mihaona amin’ny mpivarotra."
+  },
+  "duration": {
+   "fr": "Environ 3 heures",
+   "en": "About 3 hours",
+   "mg": "Manodidina ny 3 ora"
+  },
+  "featured": false
+ },
+ {
+  "key": "c1",
+  "type": "artisan",
+  "sub": "weaving",
+  "img": "shop",
+  "title": {
+   "fr": "Atelier de tissage",
+   "en": "Weaving workshop",
+   "mg": "Atrikasan’ny tenona"
+  },
+  "excerpt": {
+   "fr": "Des nattes et des tissus aux motifs colorés, réalisés sur place.",
+   "en": "Mats and textiles with colourful patterns, made on site.",
+   "mg": "Tsihy sy lamba miloko, atao eo an-toerana."
+  },
+  "featured": false
+ },
+ {
+  "key": "c2",
+  "type": "artisan",
+  "sub": "paper",
+  "img": "fair",
+  "title": {
+   "fr": "Atelier de papier",
+   "en": "Paper studio",
+   "mg": "Atrikasan’ny taratasy"
+  },
+  "excerpt": {
+   "fr": "Le papier traditionnel fait main, décoré de fleurs séchées.",
+   "en": "Traditional handmade paper, decorated with dried flowers.",
+   "mg": "Taratasy nentim-paharazana natao tanana, voaravaka voninkazo maina."
+  },
+  "featured": false
+ },
+ {
+  "key": "c3",
+  "type": "artisan",
+  "sub": "basket",
+  "img": "weave",
+  "title": {
+   "fr": "Vannières du village",
+   "en": "Village basket makers",
+   "mg": "Mpanao harona an-tanàna"
+  },
+  "excerpt": {
+   "fr": "Paniers, chapeaux et nattes tressés à la main.",
+   "en": "Hand-woven baskets, hats and mats.",
+   "mg": "Harona, satroka ary tsihy tenomina tanana."
+  },
+  "featured": false
+ },
+ {
+  "key": "c4",
+  "type": "artisan",
+  "sub": "wood",
+  "img": "village",
+  "title": {
+   "fr": "Sculpteurs sur bois",
+   "en": "Woodcarvers",
+   "mg": "Mpanao sokitra hazo"
+  },
+  "excerpt": {
+   "fr": "Objets du quotidien et pièces sculptées dans des bois de la région.",
+   "en": "Everyday objects and carved pieces in regional woods.",
+   "mg": "Fitaovana andavanandro sy sokitra vita amin’ny hazo avy amin’ny faritra."
+  },
+  "featured": false
+ }
+]

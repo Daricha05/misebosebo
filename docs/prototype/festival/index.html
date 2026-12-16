@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Festival Misebosebo</title>
+<meta name="claude:search" content="Official-style website concept for the Misebosebo cultural festival in Manakara, Southeast Madagascar, 19–23 December 2026. Visitors browse the festival spirit, cultural heritage, experiences, a day-by-day program, the destination, a gallery with lightbox and a partnership section, in French, English or Malagasy. Warm terracotta, sun orange and forest green with illustrated sunset, dance and coast scenes. A festival landing site, event microsite and tourism destination page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--t:#B94E35;--o:#E69A3A;--g:#245B46;--k:#171916;--w:#FCFAF5;--s:#F3EBDD;--bg:light-dark(#FCFAF5,#171916);--ink:light-dark(#171916,#F3EBDD);--sand:light-dark(#F3EBDD,#211f1b);--mute:light-dark(#5e584f,#b8ae9e);--line:light-dark(#e2d8c6,#38332c);--gr:light-dark(#245B46,#8cc3a7);--serif:'Playfair Display',Georgia,'Times New Roman',serif;--sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:700;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(34px,4.6vw,58px)}
+p{margin:0 0 1em}a{color:inherit}button{font:inherit;cursor:pointer}img{max-width:100%}
+:focus-visible{outline:2px solid var(--o);outline-offset:3px}
+.band{padding:clamp(72px,9vw,128px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+.kick{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--t);margin:0 0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;border:0;background:var(--t);color:#FCFAF5;font-weight:700;font-size:14px;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;transition:transform .25s,background .25s,box-shadow .25s}
+.btn:hover{background:#a3412b;transform:translateY(-2px)}.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}.btn.ghost:hover{background:rgba(252,250,245,.12)}.btn.sun{background:var(--o);color:#171916}.btn.sun:hover{background:#f0aa4f}
+.btn svg{transition:transform .25s}.btn:hover svg{transform:translateX(3px)}
+.scene{position:relative;overflow:hidden;background:#3a2a22}.scene svg,.scene img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.lift .scene svg{transform:scale(1.07)}.lift.seen .scene svg{transform:none}
+.rise{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}@keyframes fade{from{opacity:0}to{opacity:1}}
+.ib{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;border:0;background:rgba(252,250,245,.1);color:inherit}.ib:hover{background:rgba(252,250,245,.2)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="root"><div style="min-height:100vh;display:grid;place-items:center;background:#2b1a17;color:#F3EBDD;text-align:center;padding:24px"><div><p style="font:800 34px/1 Georgia,serif;letter-spacing:.06em;margin:0 0 12px">MISEBOSEBO</p><p style="margin:0;opacity:.8">The Soul of Southeast Madagascar · 19–23.12.2026 · Manakara</p></div></div></div>
+
+<style>
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:20px;padding:0 max(4vw,16px);height:78px;color:#FCFAF5;transition:background .35s,color .35s,height .35s,box-shadow .35s}
+.hd.on{background:color-mix(in srgb,var(--bg) 93%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);height:66px;box-shadow:0 1px 0 var(--line)}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:var(--serif);font-weight:800;font-size:21px;letter-spacing:.05em;flex:none}.logo svg{width:36px;height:36px;flex:none}
+.nav{display:flex;gap:2px;margin-left:auto}.nav a{padding:10px 11px;text-decoration:none;font-size:14.5px;font-weight:500;opacity:.82;position:relative;white-space:nowrap}.nav a:hover,.nav a.act{opacity:1}.nav a.act::after{content:'';position:absolute;left:11px;right:11px;bottom:3px;height:2px;background:var(--o)}
+.lang{display:flex;gap:2px;border-radius:999px;padding:3px;box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 35%,transparent);flex:none}.lang button{background:none;border:0;color:inherit;font-size:12.5px;font-weight:700;min-width:40px;height:38px;border-radius:999px;opacity:.78}.lang button.on{background:var(--o);color:#171916;opacity:1}
+.hd .btn{min-height:44px;padding:0 20px;font-size:13px}
+.burger{display:none;margin-left:auto;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:color-mix(in srgb,currentColor 12%,transparent);color:inherit}
+.pbar{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--o);transform:scaleX(0);transform-origin:left}
+@media(max-width:1120px){.nav,.hd .btn{display:none}.burger{display:grid}.hd .lang{margin-left:auto}.hd .lang+.burger{margin-left:4px}}
+@media(max-width:480px){.hd .lang{display:none}.logo{font-size:19px}}
+.mm{position:fixed;inset:0;z-index:60;background:#171916;color:#F3EBDD;display:flex;flex-direction:column;padding:16px max(5vw,16px) 28px;transform:translateY(-100%);visibility:hidden;transition:transform .5s cubic-bezier(.7,0,.2,1),visibility 0s .5s}
+.mm.open{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+.mm .top{display:flex;align-items:center;justify-content:space-between;height:46px}
+.mm nav{display:flex;flex-direction:column;margin:auto 0;padding:24px 0}.mm nav a{font-family:var(--serif);font-size:clamp(30px,8vw,46px);text-decoration:none;padding:5px 0;line-height:1.15}.mm nav a:hover{color:var(--o)}
+.mm .bot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;color:#b8ae9e;font-size:14px}
+</style>
+
+<style>
+/* hero */
+.hero{position:relative;min-height:max(660px,100svh);display:flex;align-items:flex-end;color:#FCFAF5;overflow:hidden;background:#2b1a17}
+.hero>.scene{position:absolute;inset:-4% 0 -8%;will-change:transform;background:#2b1a17}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,25,22,.78),rgba(23,25,22,.38) 46%,rgba(23,25,22,0) 72%),linear-gradient(0deg,rgba(23,25,22,.88),rgba(23,25,22,0) 48%),linear-gradient(180deg,rgba(23,25,22,.55),rgba(23,25,22,0) 22%);pointer-events:none}
+.hero .ct{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;padding:150px max(5vw,16px) 44px}
+.hero .lab{display:inline-flex;gap:12px;align-items:center;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#F3C98B;margin-bottom:22px}.hero .lab i{width:34px;height:1.5px;background:currentColor}
+.hero h1{font-size:clamp(46px,7.6vw,108px);line-height:.96;font-weight:800;max-width:12ch;margin-bottom:24px;text-wrap:balance}
+.hero h1 em{font-style:italic;font-weight:600;color:#F3C98B}
+.hero .sub{font-size:clamp(17px,1.6vw,21px);max-width:40ch;color:#efe5d4;margin-bottom:34px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:56px;padding-top:22px;border-top:1px solid rgba(243,235,221,.25)}
+.hero .meta div{display:flex;align-items:center;gap:12px}.hero .meta svg{color:var(--o);flex:none}
+.hero .meta b{display:block;font-family:var(--serif);font-size:clamp(20px,2vw,26px);font-weight:700;line-height:1.1}.hero .meta small{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.cue{position:absolute;right:max(5vw,16px);bottom:48px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;writing-mode:vertical-rl;text-decoration:none;opacity:.8}
+.cue i{width:1.5px;height:64px;background:linear-gradient(var(--o),transparent);animation:cue 2s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:760px){.cue{display:none}.hero .meta{margin-top:40px}.hero .ct{padding-bottom:32px}}
+</style>
+
+<style>
+/* spirit */
+.spirit .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,6vw,96px);align-items:center}
+.spirit .fw{position:relative}.spirit .fw .scene{aspect-ratio:4/5;border-radius:4px}
+.spirit .tag{position:absolute;left:0;bottom:28px;background:var(--bg);padding:12px 18px 12px 0;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;gap:10px;align-items:center}.spirit .tag::before{content:'';width:28px;height:1.5px;background:var(--t)}
+.spirit h2{margin-bottom:28px}.spirit .lead{font-size:clamp(18px,1.6vw,21px);line-height:1.55}.spirit p{color:var(--mute);max-width:60ch}.spirit .lead{color:var(--ink)}
+.words{display:flex;flex-wrap:wrap;gap:6px 26px;margin:30px 0 34px;font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(22px,2.3vw,30px);color:var(--gr)}
+.words span{display:inline-flex;align-items:center}.words span+span::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--o);margin-right:22px}
+.theme{background:var(--t);color:#FCFAF5;padding:clamp(24px,3vw,34px);border-radius:4px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 28px;align-items:center}
+.theme b{font-family:var(--serif);font-size:clamp(40px,5vw,64px);font-style:italic;font-weight:700;line-height:1;grid-row:span 2}.theme small{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#F7D9A6}.theme span{font-size:16px;line-height:1.5}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+@media(max-width:860px){.spirit .grid{grid-template-columns:1fr}.spirit .fw .scene{aspect-ratio:5/4}.theme{grid-template-columns:1fr}.theme b{grid-row:auto}}
+</style>
+
+<style>
+/* culture + experience */
+.culture{background:var(--sand)}
+.head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}.head p{color:var(--mute);font-size:18px;max-width:44ch;margin:0}
+.cgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+.cb{position:relative;grid-column:span 7;min-height:clamp(380px,40vw,560px);color:#FCFAF5;overflow:hidden;border-radius:4px;display:flex;align-items:flex-end}.cb:nth-child(2),.cb:nth-child(3){grid-column:span 5}
+.cb .scene,.et .scene{position:absolute;inset:0}
+.cb::after,.et::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(23,25,22,.86),rgba(23,25,22,.15) 58%,rgba(23,25,22,0));pointer-events:none}
+.cb .tx{position:relative;z-index:1;padding:clamp(22px,3vw,40px);max-width:540px}.cb small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#F3C98B;margin-bottom:10px}
+.cb h3{font-size:clamp(28px,3vw,42px);margin-bottom:12px}.cb p{margin:0;color:#ece3d2;font-size:16px}
+.cb:hover .scene svg,.et:hover .scene svg{transform:scale(1.05)}
+.exp{background:#171916;color:#F3EBDD}.exp .head p{color:#b8ae9e}.exp .kick{color:var(--o)}
+.egrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(210px,20vw,290px);gap:clamp(10px,1.2vw,16px)}
+.et{position:relative;overflow:hidden;border-radius:4px;display:flex;align-items:flex-end;color:#FCFAF5}.et.big{grid-column:span 2;grid-row:span 2}.et.wide{grid-column:span 2}
+.et .tx{position:relative;z-index:1;padding:20px 22px}.et h3{font-size:clamp(21px,1.8vw,27px)}.et.big h3{font-size:clamp(28px,3vw,42px)}
+.et p{margin:8px 0 0;font-size:15px;line-height:1.45;color:#e6dccb;max-width:38ch}
+.et .ico{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:rgba(252,250,245,.16);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);margin-bottom:14px;color:#F3C98B}
+@media(max-width:900px){.egrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:250px}.et.big{grid-row:span 1}.cb,.cb:nth-child(2),.cb:nth-child(3){grid-column:1/-1}}
+@media(max-width:760px){.head{grid-template-columns:1fr}}
+@media(max-width:560px){.egrid{grid-template-columns:1fr;grid-auto-rows:250px}.et.big,.et.wide{grid-column:auto}.cb{min-height:400px}}
+</style>
+
+<style>
+/* program */
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.tabs button{background:var(--sand);border:0;color:var(--ink);padding:16px 16px 14px;border-radius:4px;text-align:left;display:flex;flex-direction:column;gap:2px;transition:background .25s,color .25s,transform .25s}.tabs button:hover{transform:translateY(-2px)}
+.tabs small{font-size:13.5px;text-transform:capitalize;opacity:.75}.tabs b{font-family:var(--serif);font-size:clamp(38px,4.4vw,62px);line-height:1;font-weight:700}.tabs span{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.tabs button.on{background:var(--t);color:#FCFAF5}
+.track{height:3px;background:var(--line);margin:18px 0 44px;border-radius:3px;overflow:hidden}.track i{display:block;height:100%;background:var(--t);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.pday{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);animation:rise .6s both}
+.pday .k{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--t);margin-bottom:12px}.pday h3{font-size:clamp(34px,3.8vw,52px);margin-bottom:14px}
+.pday .dt{font-size:18px;text-transform:capitalize;margin-bottom:18px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;background:color-mix(in srgb,var(--o) 22%,transparent);padding:7px 13px;border-radius:999px}
+.pnav{display:flex;gap:10px;margin-top:32px}.pnav button{width:48px;height:48px;border-radius:50%;border:0;background:var(--sand);color:var(--ink);display:grid;place-items:center}.pnav button:hover{background:var(--o);color:#171916}
+.slot{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px 28px;padding:24px 0;border-top:1px solid var(--line)}.slot:last-child{border-bottom:1px solid var(--line)}
+.slot h4{font-size:26px;font-style:italic;font-weight:600;color:var(--t)}
+.slot dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:0}.slot dt{font-size:12.5px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;padding-top:2px}.slot dd{margin:0}.slot dd.ph{color:var(--mute);font-style:italic}
+@media(max-width:760px){.tabs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.tabs button{flex:0 0 112px;scroll-snap-align:start}.pday,.slot{grid-template-columns:1fr}}
+</style>
+
+<style>
+/* destination + world */
+.dest{background:#245B46;color:#F3EBDD}.dest .kick{color:var(--o)}.dest .head p{color:#cfe0d4}
+.dgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(2,clamp(220px,23vw,320px));gap:clamp(10px,1.2vw,16px)}
+.dc{position:relative;border-radius:4px;overflow:hidden}.dc .scene{position:absolute;inset:0}.dc.a{grid-column:span 6;grid-row:span 2}.dc.m{grid-column:span 3;grid-row:span 2;background:#F3EBDD;color:#171916;display:flex;flex-direction:column;padding:18px}.dc.b,.dc.c{grid-column:span 3}
+.dc .lb{position:absolute;left:14px;bottom:14px;z-index:1;background:rgba(23,25,22,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#FCFAF5;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px}
+.dc.m svg{flex:1;width:100%;min-height:0}.dc.m small{font-size:12.5px;color:#6b645a;text-align:center}
+.dtop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3vw,48px);margin:clamp(36px,5vw,64px) 0 clamp(32px,4vw,48px)}
+.dtop div{padding:22px 0;border-top:1px solid rgba(243,235,221,.22);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px}.dtop svg{color:var(--o);grid-row:span 2;margin-top:3px}.dtop h3{font-size:22px}.dtop p{margin:0;color:#cfe0d4;font-size:15.5px}
+.pulse{animation:pulse 2.4s infinite;transform-origin:center;transform-box:fill-box}@keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+@media(max-width:900px){.dgrid{grid-template-rows:none;grid-auto-rows:240px}.dc.a{grid-column:1/-1;grid-row:span 1;min-height:320px}.dc.m{grid-column:span 6;grid-row:span 2}.dc.b,.dc.c{grid-column:span 6}.dtop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.dc.m,.dc.b,.dc.c{grid-column:1/-1}.dc.m{min-height:520px}.dtop{grid-template-columns:1fr}}
+.world{background:var(--sand)}.wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,5vw,80px);align-items:center}
+.wgrid p{color:var(--mute);font-size:18px;max-width:46ch}.wgrid h2{margin-bottom:24px}
+.arcs svg{width:100%;height:auto;display:block;overflow:visible}.arcs .ln{stroke-dasharray:6 8;animation:dash 18s linear infinite}@keyframes dash{to{stroke-dashoffset:-280}}
+.amb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3vw,48px);margin-top:clamp(40px,5vw,72px)}
+.amb div{padding:26px 0;border-top:1px solid var(--line)}.amb svg{color:var(--t)}.amb h3{font-size:23px;margin:14px 0 8px}.amb p{margin:0;color:var(--mute);font-size:15.5px}
+@media(max-width:900px){.wgrid{grid-template-columns:1fr}.amb{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.amb{grid-template-columns:1fr}}
+</style>
+
+<style>
+/* gallery + lightbox */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--sand);color:var(--ink);font-weight:500;font-size:15px}.filters button.on{background:var(--ink);color:var(--bg)}
+.ggrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(170px,17vw,240px);grid-auto-flow:dense;gap:clamp(8px,1vw,14px)}
+.gi{position:relative;border:0;padding:0;border-radius:4px;overflow:hidden;cursor:zoom-in;background:#3a2a22;color:#FCFAF5;text-align:left;animation:fade .5s both}.gi.w{grid-column:span 2}.gi.t{grid-row:span 2}
+.gi .scene{position:absolute;inset:0}.gi:hover .scene svg{transform:scale(1.06)}
+.gi .cap{position:absolute;left:0;right:0;bottom:0;padding:42px 16px 13px;background:linear-gradient(0deg,rgba(23,25,22,.78),rgba(23,25,22,0));font-size:14px;font-weight:500;line-height:1.35}
+.gi .zm{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;background:rgba(23,25,22,.45);display:grid;place-items:center;opacity:0;transition:opacity .3s}.gi:hover .zm,.gi:focus-visible .zm{opacity:1}
+@media(max-width:760px){.ggrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px}.gi .zm{opacity:1}}
+.lbx{position:fixed;inset:0;z-index:80;background:rgba(14,13,12,.96);display:grid;grid-template-rows:auto minmax(0,1fr) auto;color:#F3EBDD;animation:fade .3s}
+.lbx .top,.lbx .bot{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px max(3vw,16px)}.lbx .bot{padding-bottom:22px}
+.lbx .stage{position:relative;display:grid;place-items:center;padding:0 max(3vw,16px)}
+.lbx .fr{position:relative;width:min(100%,calc((100svh - 190px)*1.6));aspect-ratio:16/10;border-radius:4px;overflow:hidden;animation:fade .35s}.lbx .fr .scene{position:absolute;inset:0}
+.lbx .pv,.lbx .nx{position:absolute;top:50%;transform:translateY(-50%);z-index:2;background:rgba(23,25,22,.6)}.lbx .pv{left:max(3vw,16px)}.lbx .nx{right:max(3vw,16px)}
+.lbx .cap{font-family:var(--serif);font-size:clamp(19px,2vw,24px)}.lbx .ct{font-size:14px;color:#b8ae9e;white-space:nowrap}
+</style>
+
+<style>
+/* partners, final, footer, overlays */
+.part .head{align-items:end}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.5fr);gap:16px 40px;padding:26px 0;border-top:1px solid var(--line);align-items:center}.prow:last-of-type{border-bottom:1px solid var(--line)}
+.prow h3{font-size:clamp(21px,2vw,26px)}.prow small{display:block;color:var(--mute);font-size:14px;margin-top:6px}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.slots div{height:86px;border:1.5px dashed var(--line);border-radius:4px;display:grid;place-items:center;font-size:13px;color:var(--mute);text-align:center;padding:8px;transition:border-color .25s,color .25s}.prow:hover .slots div{border-color:var(--o)}
+.pcta{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;margin-top:40px;padding:clamp(24px,3vw,36px);background:var(--sand);border-radius:4px}.pcta p{margin:0;font-family:var(--serif);font-size:clamp(20px,2vw,26px);max-width:34ch}
+@media(max-width:760px){.prow{grid-template-columns:1fr}.slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.final{position:relative;min-height:clamp(580px,86vh,860px);display:grid;place-items:center;text-align:center;color:#FCFAF5;overflow:hidden;background:#141a17}.final>.scene{position:absolute;inset:0}
+.final::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(23,25,22,.62),rgba(23,25,22,.2) 70%),linear-gradient(0deg,rgba(23,25,22,.6),rgba(23,25,22,0) 40%)}
+.final .ct{position:relative;z-index:2;max-width:980px;padding:110px max(5vw,16px)}.final .kick{color:#F3C98B}
+.final h2{font-size:clamp(42px,6.6vw,92px);line-height:1;margin-bottom:24px;text-wrap:balance}.final p{font-size:clamp(17px,1.7vw,21px);color:#efe5d4;max-width:46ch;margin:0 auto 36px}.final .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.ft{background:#171916;color:#d9d0bf;padding:76px max(5vw,16px) 30px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:40px}.ft .logo{color:#F3EBDD;margin-bottom:20px}.ft p{font-size:15px;max-width:40ch;color:#b8ae9e}
+.ft h4{font-family:var(--sans);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--o);margin:0 0 18px}
+.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}.ft a{text-decoration:none;opacity:.85}.ft a:hover{opacity:1;color:#F3C98B}
+.sig{font-family:var(--serif);font-style:italic;font-size:22px;color:#F3EBDD;margin:22px 0 0}
+.soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.soc button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(243,235,221,.08);color:#F3EBDD;display:grid;place-items:center}.soc button:hover{background:var(--t)}
+.legal{margin-top:60px;padding-top:24px;border-top:1px solid #2e2a25;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13.5px;color:#958c7e}
+@media(max-width:960px){.fgrid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fgrid{grid-template-columns:1fr}}
+.totop{position:fixed;right:18px;bottom:18px;z-index:40;width:52px;height:52px;border-radius:50%;border:0;background:var(--t);color:#FCFAF5;display:grid;place-items:center;box-shadow:0 8px 24px rgba(23,25,22,.25);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s}.totop.show{opacity:1;transform:none;pointer-events:auto}.totop:hover{background:#a3412b}
+.toast{position:fixed;left:50%;bottom:24px;z-index:95;transform:translateX(-50%);background:#171916;color:#F3EBDD;padding:12px 20px;border-radius:999px;font-size:14.5px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:rise .4s both;max-width:calc(100vw - 32px)}
+.md{position:fixed;inset:0;z-index:90;background:rgba(14,13,12,.62);display:grid;place-items:center;padding:16px;animation:fade .25s}
+.md .box{background:var(--bg);color:var(--ink);width:min(580px,100%);max-height:calc(100svh - 32px);overflow:auto;border-radius:6px;padding:clamp(24px,4vw,40px);position:relative;animation:rise .4s both}
+.md .x{position:absolute;top:12px;right:12px;background:var(--sand)}.md h3{font-size:clamp(28px,3vw,36px);margin:0 48px 8px 0}.md .intro{color:var(--mute);font-size:15px}
+.md label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}.md input,.md select,.md textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}.md textarea{min-height:110px;resize:vertical}
+.md .row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}@media(max-width:520px){.md .row{grid-template-columns:1fr}}
+.md .err{color:var(--t);font-size:14px;margin:12px 0 0}.md .btn{margin-top:22px;width:100%}.md .ok{text-align:center;padding:12px 0}.md .ok svg{color:var(--g)}
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+{
+/* ============================================================
+   FESTIVAL MISEBOSEBO — site concept
+   React 18 + htm (JSX-like templates, no build step).
+   PHOTOS: put real photo URLs (or data URIs) here to replace
+   an illustrated scene, e.g. PHOTOS.sunset = 'https://…/hero.jpg'
+   ============================================================ */
+const PHOTOS={};
+
+const {useState,useEffect,useRef,useMemo}=React;
+const html=htm.bind(React.createElement);
+const C={t:'#B94E35',o:'#E69A3A',g:'#245B46',s:'#F3EBDD',k:'#171916',w:'#FCFAF5'};
+
+/* ---------- drawing helpers (SVG strings) ---------- */
+const R=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const f1=n=>Math.round(n*10)/10;
+const st=a=>a.map(s=>`<stop offset="${s[0]}" stop-color="${s[1]}"${s[2]!=null?` stop-opacity="${s[2]}"`:''}/>`).join('');
+const lg=(id,a)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${st(a)}</linearGradient>`;
+const rg=(id,a)=>`<radialGradient id="${id}">${st(a)}</radialGradient>`;
+const stars=(n,sd,ym)=>{const r=R(sd);let s='';for(let i=0;i<n;i++)s+=`<circle cx="${f1(r()*1600)}" cy="${f1(r()*ym)}" r="${f1(r()*1.8+.4)}" fill="#FCFAF5" opacity="${f1(r()*.6+.2)}"/>`;return s};
+const birds=(a,c)=>a.map(([x,y,s])=>`<path d="M${x-12*s} ${y} Q${x-6*s} ${y-7*s} ${x} ${y} Q${x+6*s} ${y-7*s} ${x+12*s} ${y}" stroke="${c}" stroke-width="${2*s}" fill="none" stroke-linecap="round"/>`).join('');
+const rav=(x,by,h,z,f)=>{const tp=by-h;let g=`<rect x="${f1(x-z*.045)}" y="${tp}" width="${f1(z*.09)}" height="${h}" rx="${f1(z*.03)}"/>`;for(let i=0;i<13;i++)g+=`<ellipse cx="${x}" cy="${f1(tp-z*.5)}" rx="${f1(z*.07)}" ry="${f1(z*.52)}" transform="rotate(${-78+i*13} ${x} ${tp})"/>`;return `<g fill="${f}">${g}</g>`};
+const coco=(x,by,h,ln,z,f)=>{const tx=x+ln,ty=by-h,mx=x+ln*.25;let g=`<path d="M${f1(x-z*.06)} ${by} Q${f1(mx)} ${f1(by-h*.5)} ${f1(tx-z*.025)} ${ty} L${f1(tx+z*.025)} ${ty} Q${f1(mx+z*.07)} ${f1(by-h*.5)} ${f1(x+z*.06)} ${by}Z"/>`;
+  [-172,-148,-120,-92,-62,-34,-8,14,196].forEach((a,i)=>{const r=a*Math.PI/180,L=z*(.85+((i*37)%10)/40),ex=tx+Math.cos(r)*L,ey=ty+Math.sin(r)*L*.55+L*.38,cx=tx+Math.cos(r)*L*.5,cy=ty+Math.sin(r)*L*.5-z*.12,w=z*.07;g+=`<path d="M${f1(tx)} ${ty} Q${f1(cx)} ${f1(cy-w)} ${f1(ex)} ${f1(ey)} Q${f1(cx)} ${f1(cy+w)} ${f1(tx)} ${ty}Z"/>`});
+  return `<g fill="${f}">${g}</g>`};
+const ARM={up:'M-6 -78 L-17 -93 L-21 -114 M6 -78 L17 -93 L23 -112',wide:'M-6 -78 L-24 -86 L-38 -100 M6 -78 L24 -85 L39 -97',one:'M-6 -78 L-15 -63 L-8 -51 M6 -78 L18 -95 L21 -117',low:'M-6 -78 L-13 -60 L-12 -43 M6 -78 L13 -60 L12 -43',drum:'M-6 -78 L-17 -63 L-6 -55 M6 -78 L17 -63 L8 -55',carry:'M-6 -78 L-13 -60 L-12 -43 M6 -78 L16 -94 L13 -106',hold:'M-6 -78 L-14 -62 L-2 -60 M6 -78 L14 -62 L4 -66'};
+const fig=(x,y,s,f,p='up',a,fl,ex='',m)=>`<g transform="translate(${x} ${y}) scale(${fl?-s:s} ${s})" fill="${f}"><circle cy="-89" r="7.5"/><path d="M-7 -81 L7 -81 L9 -50 L-9 -50Z"/>${m?'<path d="M-9 -52 L9 -52 L12 0 L4 0 L0 -26 L-4 0 L-12 0Z"/>':'<path d="M-9 -54 L9 -54 Q17 -28 24 -2 Q0 3 -24 -2 Q-17 -28 -9 -54Z"/>'}<path d="${ARM[p]}" fill="none" stroke="${f}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>${a?`<path d="M-8 -78 Q-30 -60 -34 -20 Q-30 -8 -22 -4 Q-24 -40 -6 -60Z" fill="${a}"/>`:''}${ex}</g>`;
+const sit=(x,y,s,f,fl)=>`<g transform="translate(${x} ${y}) scale(${fl?-s:s} ${s})" fill="${f}"><circle cy="-62" r="7.5"/><path d="M-7 -54 L7 -54 L9 -24 L-9 -24Z"/><path d="M-9 -26 L9 -26 L30 -20 L32 0 L24 0 L22 -12 L-6 -10 Q-12 -14 -9 -26Z"/><path d="M5 -50 L16 -36 L26 -30" stroke="${f}" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
+const drum=(x,y,s,f,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-16" y="-34" width="32" height="34" rx="4" fill="${f}"/><ellipse cy="-34" rx="16" ry="5" fill="${c}"/><path d="M-16 -26 L16 -10 M-16 -10 L16 -26" stroke="${c}" stroke-width="1.2" opacity=".5"/></g>`;
+const crowd=(y,n,f,sd,x0=-40,x1=1640,arm=.35)=>{const r=R(sd);let d='',a='';for(let i=0;i<n;i++){const x=x0+(x1-x0)*(i+r()*.7)/n,h=r()*46,z=.85+r()*.45,t=y-h;d+=`<circle cx="${f1(x)}" cy="${f1(t-58*z)}" r="${f1(15*z)}"/><path d="M${f1(x-31*z)} ${y+80} Q${f1(x-31*z)} ${f1(t-36*z)} ${f1(x)} ${f1(t-40*z)} Q${f1(x+31*z)} ${f1(t-36*z)} ${f1(x+31*z)} ${y+80}Z"/>`;if(r()<arm){const sg=r()<.5?-1:1;a+=`M${f1(x+sg*20*z)} ${f1(t-28*z)} L${f1(x+sg*32*z)} ${f1(t-88*z)} L${f1(x+sg*27*z)} ${f1(t-128*z)} `}}return `<g fill="${f}">${d}</g>${a?`<path d="${a}" stroke="${f}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`:''}`};
+const hill=(y,amp,sd,f,n=5)=>{const r=R(sd);let d=`M-10 1010 L-10 ${y}`,px=-10,py=y;for(let i=1;i<=n;i++){const x=-10+1620*i/n,ny=y+(r()-.5)*amp;d+=` Q${f1((px+x)/2)} ${f1(Math.min(py,ny)-amp*(.3+r()*.5))} ${f1(x)} ${f1(ny)}`;px=x;py=ny}return `<path d="${d} L1610 1010Z" fill="${f}"/>`};
+const bush=(x,y,r,f,sd,n=6)=>{const q=R(sd);let s='';for(let i=0;i<n;i++)s+=`<circle cx="${f1(x+(q()-.5)*r*1.6)}" cy="${f1(y-q()*r*.9)}" r="${f1(r*(.45+q()*.4))}"/>`;return `<g fill="${f}">${s}</g>`};
+const tree=(x,by,h,r,f)=>`<g fill="${f}"><path d="M${x-9} ${by} L${x-5} ${by-h} L${x+5} ${by-h} L${x+9} ${by}Z"/><circle cx="${x}" cy="${f1(by-h-r*.3)}" r="${r}"/><circle cx="${f1(x-r*.85)}" cy="${f1(by-h+r*.1)}" r="${f1(r*.7)}"/><circle cx="${f1(x+r*.9)}" cy="${by-h}" r="${f1(r*.75)}"/><circle cx="${f1(x+r*.2)}" cy="${f1(by-h-r*.95)}" r="${f1(r*.62)}"/></g>`;
+const hut=(x,by,s,f,d)=>`<g transform="translate(${x} ${by}) scale(${s})"><rect x="-34" y="-20" width="5" height="20" fill="${f}"/><rect x="29" y="-20" width="5" height="20" fill="${f}"/><rect x="-42" y="-64" width="84" height="46" fill="${f}"/><path d="M-54 -60 L0 -124 L54 -60Z" fill="${f}"/><rect x="-9" y="-52" width="18" height="34" fill="${d}" opacity=".9"/></g>`;
+const boat=(x,y,s,f,p=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${f}"><path d="M-70 -6 Q0 12 70 -6 L64 2 Q0 16 -64 2Z"/>${p?`<g transform="translate(-10 -4) scale(.6)"><circle cy="-89" r="7.5"/><path d="M-7 -81 L7 -81 L9 -50 L-9 -50Z M-9 -52 L9 -52 L10 0 L-10 0Z"/><path d="M6 -78 L18 -66 L24 -80" stroke="${f}" stroke-width="5" fill="none" stroke-linecap="round"/></g><path d="M8 -66 L30 24" stroke="${f}" stroke-width="2.4"/>`:''}</g>`;
+const rowers=(x,y,s,f,n=4)=>{let g=`<path d="M-90 -6 Q0 14 90 -6 L84 3 Q0 20 -84 3Z"/>`,pd='';for(let i=0;i<n;i++){const px=-54+i*36;g+=`<circle cx="${px}" cy="-40" r="6.5"/><path d="M${px-7} -32 L${px+7} -32 L${px+8} -4 L${px-8} -4Z"/>`;pd+=`M${px+3} -28 L${px+20} -6 L${px+30} 20 `}return `<g transform="translate(${x} ${y}) scale(${s})" fill="${f}">${g}<path d="${pd}" stroke="${f}" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>`};
+const qp=(a,c,b,t)=>(1-t)**2*a+2*(1-t)*t*c+t*t*b;
+const lights=(x0,y0,x1,y1,sag,n,c)=>{const cx=(x0+x1)/2,cy=(y0+y1)/2+sag*2;let d=`<path d="M${x0} ${y0} Q${cx} ${cy} ${x1} ${y1}" stroke="#171916" stroke-width="2" fill="none" opacity=".7"/>`;for(let i=1;i<n;i++){const t=i/n,x=f1(qp(x0,cx,x1,t)),y=f1(qp(y0,cy,y1,t)+6);d+=`<circle cx="${x}" cy="${y}" r="16" fill="${c}" opacity=".22"/><circle cx="${x}" cy="${y}" r="5" fill="${c}"/>`}return d};
+const flag=(x,y,h,c)=>`<path d="M${x} ${y} V${y-h}" stroke="#171916" stroke-width="5"/><path d="M${x} ${y-h} Q${x+60} ${y-h-18} ${x+120} ${y-h} V${y-h+70} Q${x+60} ${y-h+52} ${x} ${y-h+70}Z" fill="${c}"/>`;
+const pile=(x,y,c,sd,r0=18)=>{const q=R(sd);let s='';[[0,5],[1,4],[2,3],[3,2]].forEach(([row,n])=>{for(let i=0;i<n;i++)s+=`<circle cx="${f1(x+(i-(n-1)/2)*r0*1.8+(q()-.5)*4)}" cy="${f1(y-row*r0*1.4-r0)}" r="${r0}"/>`});return `<g fill="${c}">${s}</g>`};
+
+/* ---------- scenes: each returns [defs, body] for a 1600×1000 canvas ---------- */
+const S={
+sunset:p=>{const r=R(2);let rf='',sh='';for(let i=0;i<12;i++){const w=230-i*15+r()*40;rf+=`<rect x="${f1(1080-w/2+(r()-.5)*30)}" y="${670+i*17}" width="${f1(w)}" height="4" rx="2" fill="#FBD58E" opacity="${f1(.85-i*.06)}"/>`}for(let i=0;i<40;i++)sh+=`<rect x="${f1(r()*1600)}" y="${f1(670+r()*130)}" width="${f1(20+r()*70)}" height="2" fill="#F3B05A" opacity="${f1(.15+r()*.25)}"/>`;
+  return [lg(p+'a',[[0,'#2b1a17'],[.42,'#7d3326'],[.72,'#B94E35'],[1,'#EFA54A']])+rg(p+'b',[[0,'#FFE2A8',.95],[.35,'#F3B05A',.5],[1,'#E69A3A',0]])+lg(p+'c',[[0,'#d9773d'],[.3,'#7a3424'],[1,'#1d1411']]),
+  `<rect width="1600" height="662" fill="url(#${p}a)"/>${stars(40,3,250)}<circle cx="1080" cy="650" r="540" fill="url(#${p}b)"/><circle cx="1080" cy="652" r="120" fill="#FBD58E"/>${birds([[930,400,1.3],[978,368,1],[1016,410,.8],[1250,330,.9]],'#2b1a17')}<path d="M640 662 Q740 626 850 640 Q960 620 1040 650 L1040 662Z" fill="#5c271d" opacity=".75"/><rect y="658" width="1600" height="342" fill="url(#${p}c)"/>${rf}${sh}${boat(700,728,1.15,'#1b1210')}<path d="M0 770 Q260 730 560 790 Q820 842 1100 828 Q1380 816 1610 800 L1610 1010 L0 1010Z" fill="#171916"/>${lights(-10,340,640,500,44,13,'#FBD58E')}${lights(1250,540,1610,320,36,9,'#FBD58E')}${coco(110,800,440,70,250,C.k)}${rav(300,804,170,200,C.k)}${coco(450,818,300,-50,185,'#1d1a17')}${rav(1470,822,220,230,C.k)}${coco(1560,826,480,-110,275,C.k)}${fig(850,850,1.55,C.k,'drum',null,false,'',1)}${drum(850,850,1.5,'#241712',C.s)}${fig(965,846,1.75,C.k,'up',C.o)}${fig(1085,838,1.95,C.k,'wide',C.t)}${fig(1205,848,1.75,C.k,'one',C.o,true)}${crowd(1000,30,'#0f0c0b',11)}`]},
+people:p=>[lg(p+'a',[[0,'#DE853A'],[1,'#F3C98B']]),
+  `<rect width="1600" height="1000" fill="url(#${p}a)"/><circle cx="960" cy="470" r="340" fill="#F8DDA6"/><circle cx="960" cy="470" r="380" fill="none" stroke="#FCEBC4" stroke-width="2" opacity=".5"/>${rav(380,860,210,260,'#cf7d3f')}${rav(1330,860,250,300,'#cf7d3f')}${coco(1500,860,420,-80,220,'#c8733a')}${birds([[1150,300,1.3],[1200,270,1],[1100,330,.9]],'#8a3a26')}<rect y="840" width="1600" height="160" fill="#B94E35"/><path d="M0 840 Q400 810 800 836 Q1200 860 1610 828 L1610 852 L0 852Z" fill="#a3432d"/>${fig(870,952,6.2,C.k,'carry',C.g,false,`<path d="M-19 -97 L19 -97 L14 -118 L-14 -118Z"/><path d="M-16 -103 H16 M-15 -110 H15" stroke="${C.o}" stroke-width="1.6"/>`)}${fig(1075,952,3.6,C.k,'low',C.o,true)}`],
+village:p=>[lg(p+'a',[[0,'#F6E3BE'],[1,'#EDB46A']]),
+  `<rect width="1600" height="1000" fill="url(#${p}a)"/><circle cx="1220" cy="300" r="90" fill="#FBE7BF"/>${birds([[600,220,1],[640,200,.8]],'#6b4a32')}${hill(560,90,4,'#9dbca6',5)}${rav(980,560,90,110,'#7fa58f')}${hill(640,110,5,'#4b8467',6)}${tree(260,660,60,70,'#3a7258')}${tree(1460,650,50,80,'#3a7258')}${hill(724,70,6,C.g,5)}<ellipse cx="560" cy="730" rx="120" ry="18" fill="${C.g}"/><ellipse cx="760" cy="724" rx="90" ry="16" fill="${C.g}"/><ellipse cx="1180" cy="736" rx="130" ry="18" fill="${C.g}"/>${hut(560,730,1.3,'#3b2b22','#F0B55E')}${hut(760,724,1,'#3b2b22','#F0B55E')}${hut(1180,736,1.4,'#3b2b22','#F0B55E')}${rav(1350,760,150,160,'#1f4f3d')}${rav(920,756,110,130,'#1f4f3d')}<path d="M572 566 q-20 -40 10 -80 q30 -40 0 -90" stroke="#FCFAF5" stroke-width="10" fill="none" opacity=".35" stroke-linecap="round"/><rect y="850" width="1600" height="160" fill="#173b2e"/>${hill(862,40,8,'#173b2e',4)}${tree(380,905,170,150,'#10291f')}${sit(300,915,1.7,C.k)}${sit(460,918,1.7,C.k,true)}${fig(560,930,1.9,C.k,'hold',C.t)}${fig(200,930,1.8,C.k,'low',null,false,'',1)}`],
+craft:p=>{const r=R(9);let fib='',fl='',coil='';for(let i=0;i<80;i++){const x=r()*440,y=r()*320;fib+=`M${f1(x)} ${f1(y)} l${f1(r()*30-15)} ${f1(r()*8-4)} `}
+  [[110,90,C.o],[300,150,C.t],[190,240,C.o],[360,60,'#d4733f'],[70,250,C.t]].forEach(([x,y,c])=>{fl+=`<g transform="translate(${x} ${y})">`;for(let k=0;k<5;k++)fl+=`<ellipse cy="-14" rx="8" ry="14" fill="${c}" transform="rotate(${k*72})"/>`;fl+=`<circle r="6" fill="#7a3a1f"/><ellipse cx="30" cy="22" rx="7" ry="20" fill="#3f7a4f" transform="rotate(-40 30 22)"/><ellipse cx="-26" cy="26" rx="6" ry="16" fill="#3f7a4f" transform="rotate(35 -26 26)"/></g>`});
+  for(let i=0;i<15;i++)coil+=`<circle r="${300-i*19}" fill="none" stroke="${i%2?'#b98445':'#d4a565'}" stroke-width="17"/>`;for(let i=0;i<36;i++)coil+=`<path d="M0 -${300-(i%4)*57} L0 -${262-(i%4)*57}" stroke="${i%3?C.t:C.g}" stroke-width="5" transform="rotate(${i*10})"/>`;
+  return [`<pattern id="${p}m" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#E9D7B4"/><rect width="60" height="14" fill="${C.t}"/><rect y="24" width="60" height="6" fill="${C.o}"/><rect y="40" width="60" height="10" fill="${C.g}"/><path d="M0 60 L60 0" stroke="#d6bf96" stroke-width="2" opacity=".6"/></pattern>`,
+  `<rect width="1600" height="1000" fill="#E3CFAE"/><g transform="rotate(-8 700 500)"><rect x="166" y="150" width="960" height="760" fill="#000" opacity=".12"/><rect x="150" y="130" width="960" height="760" fill="url(#${p}m)"/></g><g transform="translate(1210 600)"><circle r="320" cx="18" cy="24" fill="#000" opacity=".14"/>${coil}<circle r="22" fill="#8c5a2c"/></g><g transform="translate(330 430) rotate(6)"><rect x="14" y="18" width="460" height="340" fill="#000" opacity=".14"/><rect width="460" height="340" fill="#F6EEDD"/><path d="${fib}" stroke="#e2d3b6" stroke-width="2" fill="none"/>${fl}</g>`]},
+dance:p=>[lg(p+'a',[[0,'#B94E35'],[.65,'#D9773C'],[1,'#EFA54A']]),
+  `<rect width="1600" height="1000" fill="url(#${p}a)"/><circle cx="800" cy="520" r="300" fill="#F3B868" opacity=".55"/>${rav(160,800,200,220,'#8f3a28')}${rav(1440,800,240,250,'#8f3a28')}${coco(1290,800,360,60,200,'#8f3a28')}${coco(320,800,300,-50,180,'#8f3a28')}<rect y="790" width="1600" height="220" fill="#6e2a1d"/><ellipse cx="800" cy="842" rx="620" ry="40" fill="#E69A3A" opacity=".18"/>${[[450,'one',C.s,0,2.6],[625,'wide',C.g,1,2.9],[800,'up',C.o,0,3.2],[975,'wide',C.s,1,2.9],[1150,'one',C.g,1,2.6]].map(([x,po,a,fl,s])=>fig(x,882,s,C.k,po,a,fl)).join('')}${sit(250,905,2.2,C.k)}${drum(312,905,2,'#2a1a14',C.s)}${sit(1350,905,2.2,C.k,true)}${drum(1288,905,2,'#2a1a14',C.s)}`],
+food:p=>{const r=R(4);let gr='',ly='',wood='';for(let i=0;i<260;i++){const a=r()*6.283,d=Math.sqrt(r())*165,x=f1(Math.cos(a)*d),y=f1(Math.sin(a)*d);gr+=`<ellipse cx="${x}" cy="${y}" rx="5" ry="2.2" transform="rotate(${f1(r()*180)} ${x} ${y})"/>`}
+  [[0,0],[62,12],[28,58],[-40,50],[96,64],[-10,110],[60,118]].forEach(([x,y],i)=>{ly+=i===2?`<circle cx="${x}" cy="${y}" r="33" fill="#F4EEDF"/><circle cx="${x}" cy="${y}" r="33" fill="none" stroke="#e5dac3" stroke-width="3"/>`:`<circle cx="${x}" cy="${y}" r="35" fill="#B5352B"/><circle cx="${x}" cy="${y}" r="33" fill="none" stroke="#7d1f19" stroke-width="5" stroke-dasharray="2 6"/><circle cx="${x-10}" cy="${y-12}" r="7" fill="#e06a5e" opacity=".6"/>`});
+  for(let i=0;i<14;i++)wood+=`<path d="M0 ${i*76+20} Q800 ${f1(i*76+(r()*30-15))} 1600 ${i*76+10}" stroke="#8a3926" stroke-width="3" fill="none" opacity=".5"/>`;
+  const leaf='M-560 0 Q-300 -300 0 -300 Q300 -300 560 0 Q300 300 0 300 Q-300 300 -560 0Z';
+  return ['',`<rect width="1600" height="1000" fill="#9e4431"/>${wood}<g transform="translate(700 520) rotate(-18)"><path d="${leaf}" fill="#000" opacity=".15" transform="translate(16 20)"/><path d="${leaf}" fill="#2f6a4a"/><path d="M-540 0 L540 0" stroke="#5f9a6f" stroke-width="6"/>${[-400,-280,-160,-40,80,200,320].map(x=>`<path d="M${x} 0 Q${x+60} -120 ${x+140} -220 M${x} 0 Q${x+60} 120 ${x+140} 220" stroke="#4a8a5e" stroke-width="3" fill="none"/>`).join('')}</g><g transform="translate(640 520)"><circle r="240" cx="12" cy="16" fill="#000" opacity=".15"/><circle r="240" fill="#F4EEDF"/><circle r="215" fill="none" stroke="#e3d6bd" stroke-width="3"/><circle r="185" fill="#FCFAF5"/><g fill="#ece2cf">${gr}</g></g><g transform="translate(1150 330)"><circle r="160" cx="12" cy="16" fill="#000" opacity=".15"/><circle r="160" fill="#2a2420"/><circle r="135" fill="#4b6b33"/>${bush(0,40,60,'#6a8f45',3,9)}${bush(-40,-10,40,'#3d5c2a',5,6)}</g><g transform="translate(1160 760)">${ly}</g><g transform="translate(330 250)"><circle r="82" cx="8" cy="10" fill="#000" opacity=".15"/><circle r="82" fill="#2a2420"/><circle r="64" fill="#C43C23"/><circle cx="-18" cy="-16" r="14" fill="#E2603A" opacity=".7"/></g>`]},
+music:p=>[lg(p+'a',[[0,'#0f0d0c'],[.7,'#2c1813'],[1,'#4a2117']]),
+  `<rect width="1600" height="1000" fill="url(#${p}a)"/>${stars(30,7,300)}<path d="M560 0 L380 780 L760 780Z" fill="${C.o}" opacity=".16"/><path d="M820 0 L640 780 L1000 780Z" fill="#FBD58E" opacity=".13"/><path d="M1080 0 L880 780 L1260 780Z" fill="${C.o}" opacity=".16"/><ellipse cx="820" cy="772" rx="560" ry="46" fill="${C.o}" opacity=".22"/><rect y="772" width="1600" height="30" fill="#2a1a14"/><rect y="772" width="1600" height="4" fill="${C.o}" opacity=".7"/>${fig(600,772,2.7,C.k,'hold',C.t,false,'<g transform="rotate(-18)"><rect x="-5" y="-132" width="10" height="122" rx="5" fill="#C9A46A"/><path d="M-2 -128 L-2 -14 M2 -128 L2 -14" stroke="#7a5a2f" stroke-width=".8"/></g>')}${fig(820,772,3,C.k,'wide',C.o)}${fig(1040,772,2.7,C.k,'drum',null,false,'',1)}${drum(1040,772,2.5,'#3a2219',C.s)}${crowd(1010,24,'#090807',21,-40,1640,.5)}`],
+night:p=>{let b='';for(let i=0;i<=16;i++){const t=i/16,x=f1(qp(470,800,1130,t)),y=f1(qp(430,250,430,t));b+=`<circle cx="${x}" cy="${y}" r="18" fill="#FBD58E" opacity=".25"/><circle cx="${x}" cy="${y}" r="6" fill="#FBD58E"/>`}
+  return [lg(p+'a',[[0,'#0d1210'],[.55,'#1b2a23'],[1,'#3a2a1f']])+rg(p+'b',[[0,'#FBD58E',.9],[.4,C.o,.35],[1,C.o,0]]),
+  `<rect width="1600" height="1000" fill="url(#${p}a)"/>${stars(90,12,420)}<circle cx="800" cy="560" r="460" fill="url(#${p}b)"/><path d="M800 620 L520 0 L640 0Z M800 620 L960 0 L1080 0Z M800 620 L200 120 L280 60Z M800 620 L1320 60 L1400 120Z" fill="#FBD58E" opacity=".08"/><path d="M470 780 L470 430 Q800 250 1130 430 L1130 780" fill="none" stroke="#2a1d16" stroke-width="26"/>${b}${lights(-10,240,700,330,50,14,'#FBD58E')}${lights(900,330,1610,220,50,14,'#FBD58E')}${rav(120,1000,300,300,'#0a0c0b')}${coco(1520,1000,620,-120,300,'#0a0c0b')}${crowd(930,26,'#100d0c',31,-40,1640,.4)}${crowd(1010,20,'#060505',41,-40,1640,.55)}`]},
+carnival:p=>{const r=R(21),cols=['#E9C9A0','#D98C5B','#F3EBDD','#c96a4a','#e8b77a'];let b='',bt='',x=-20,pr='';while(x<1620){const w=140+r()*120,h=260+r()*180,c=cols[Math.floor(r()*5)];b+=`<rect x="${f1(x)}" y="${f1(760-h)}" width="${f1(w)}" height="${f1(h)}" fill="${c}"/><rect x="${f1(x)}" y="${f1(760-h)}" width="${f1(w)}" height="14" fill="#000" opacity=".08"/>`;for(let wy=760-h+50;wy<690;wy+=90)for(let wx=x+22;wx<x+w-40;wx+=56)b+=`<rect x="${f1(wx)}" y="${f1(wy)}" width="26" height="44" fill="#5b3326" opacity=".55"/>`;x+=w}
+  const bc=[C.t,C.o,C.g,C.s];for(let i=1;i<34;i++){const t=i/34,px=f1(qp(-10,800,1610,t)),py=f1(qp(300,420,290,t));bt+=`<path d="M${px-14} ${py} L${px+14} ${py} L${px} ${py+34}Z" fill="${bc[i%4]}"/>`}
+  [[250,'up',C.t,0,2.4,C.o],[430,'wide',C.g,1,2.6,0],[610,'one',C.o,0,2.8,C.g],[800,'up',C.s,1,3,0],[990,'wide',C.t,0,2.8,C.s],[1170,'one',C.g,1,2.6,0],[1350,'up',C.o,0,2.4,C.t]].forEach(([x,po,a,fl,s,fc])=>{if(fc)pr+=flag(x+26*s,930-40*s,250,fc);pr+=fig(x,930,s,C.k,po,a,fl)});
+  return [lg(p+'a',[[0,'#F6E3BE'],[1,'#EDB46A']]),`<rect width="1600" height="1000" fill="url(#${p}a)"/>${b}<path d="M-10 300 Q800 420 1610 290" stroke="#171916" stroke-width="2" fill="none"/>${bt}<rect y="760" width="1600" height="250" fill="#c98a5a"/><path d="M0 760 H1600" stroke="#a96a44" stroke-width="6"/>${pr}`]},
+market:p=>{let s='';[[60,'t',C.o],[450,'g','#6a8f45'],[840,'t','#B5352B'],[1230,'g','#e8c14a']].forEach(([x,k,c],i)=>{let sc='';for(let j=0;j<8;j++)sc+=`a22.5 22.5 0 0 0 45 0`;s+=`<rect x="${x+20}" y="430" width="10" height="400" fill="#3b2b22"/><rect x="${x+330}" y="430" width="10" height="400" fill="#3b2b22"/><path d="M${x} 430 L${x+40} 330 L${x+320} 330 L${x+360} 430Z" fill="url(#${p}${k})"/><path d="M${x} 428 ${sc}Z" fill="${k==='t'?C.t:C.g}"/><rect x="${x+10}" y="640" width="340" height="30" fill="#6a4630"/><rect x="${x+20}" y="670" width="320" height="160" fill="#4a3022"/>${pile(x+110,640,c,i+3)}${pile(x+250,640,i%2?'#d4a565':C.o,i+9,15)}`});
+  return [`<pattern id="${p}t" width="56" height="10" patternUnits="userSpaceOnUse"><rect width="28" height="10" fill="${C.t}"/><rect x="28" width="28" height="10" fill="#F3EBDD"/></pattern><pattern id="${p}g" width="56" height="10" patternUnits="userSpaceOnUse"><rect width="28" height="10" fill="${C.g}"/><rect x="28" width="28" height="10" fill="#F3EBDD"/></pattern>`+lg(p+'a',[[0,'#F6E3BE'],[1,'#EBB36C']]),
+  `<rect width="1600" height="1000" fill="url(#${p}a)"/>${coco(260,700,420,40,230,'#2f6b52')}${rav(800,700,200,220,'#3d7a60')}${coco(1400,700,440,-60,240,'#2f6b52')}<rect y="690" width="1600" height="320" fill="#c98a5a"/>${s}${fig(430,930,2.2,C.k,'hold',C.t)}${fig(820,936,2.3,C.k,'carry',C.g,true,'<path d="M-19 -97 L19 -97 L14 -116 L-14 -116Z" fill="#B98445"/>')}${fig(1210,930,2.2,C.k,'low',null,false,'',1)}${fig(1500,940,2.4,C.k,'hold',C.o,true)}`]},
+fair:p=>{let s='';[[200,C.s],[520,'#EFD8B5'],[840,C.s],[1160,'#EFD8B5'],[1460,C.s]].forEach(([x,c],i)=>{s+=`<path d="M${x-150} 760 L${x-150} 560 L${x} 420 L${x+150} 560 L${x+150} 760Z" fill="${c}"/><path d="M${x} 420 L${x+150} 560 L${x+150} 760 L${x} 760Z" fill="#000" opacity=".07"/><path d="M${x-150} 560 L${x} 420 L${x+150} 560" stroke="${i%2?C.g:C.t}" stroke-width="10" fill="none"/><path d="M${x} 420 V360" stroke="#171916" stroke-width="3"/><path d="M${x} 360 L${x+40} 372 L${x} 384Z" fill="${i%2?C.t:C.o}"/><path d="M${x-50} 760 L${x-50} 640 Q${x} 600 ${x+50} 640 L${x+50} 760Z" fill="#3b2b22"/>`});
+  return [lg(p+'a',[[0,'#F3D7A6'],[1,'#E69A3A']]),`<rect width="1600" height="1000" fill="url(#${p}a)"/>${hill(640,90,14,'#7aa58c',5)}${coco(120,700,380,40,200,'#2f6b52')}${coco(1500,700,400,-60,220,'#2f6b52')}<rect y="752" width="1600" height="260" fill="#d9b98a"/>${s}${crowd(1040,18,'#171916',5,-40,1640,.2)}`]},
+race:p=>{const r=R(31);let wv='';for(let i=0;i<60;i++){const x=r()*1600,y=320+r()*680;wv+=`<path d="M${f1(x)} ${f1(y)} q30 -10 60 0" stroke="#F3EBDD" stroke-width="2" fill="none" opacity="${f1(.12+r()*.2)}"/>`}
+  const wake=(x,y,s)=>`<path d="M${x-90*s} ${y+8*s} Q${x-260*s} ${y+30*s} ${x-480*s} ${y+10*s} M${x-90*s} ${y+14*s} Q${x-240*s} ${y+50*s} ${x-420*s} ${y+56*s}" stroke="#F3EBDD" stroke-width="${3*s}" fill="none" opacity=".45"/>`+[0,1,2].map(k=>`<circle cx="${x+(k*30-20)*s}" cy="${y+18*s}" r="${4*s}" fill="#F3EBDD" opacity=".6"/>`).join('');
+  return [lg(p+'a',[[0,'#F3D7A6'],[1,'#E69A3A']])+lg(p+'b',[[0,'#3a7a66'],[1,'#163a30']]),
+  `<rect width="1600" height="320" fill="url(#${p}a)"/><circle cx="1300" cy="250" r="70" fill="#FBE0A8"/><path d="M-10 312 Q300 284 700 300 L700 320 L-10 320Z" fill="#3a6a4f"/>${coco(180,308,150,20,90,'#2f5a45')}${coco(420,306,130,-20,80,'#2f5a45')}<rect y="316" width="1600" height="700" fill="url(#${p}b)"/>${wv}${wake(420,520,2.2)}${rowers(420,520,2.2,C.k)}${wake(860,690,2.8)}${rowers(860,690,2.8,C.k)}${wake(1260,880,3.4)}${rowers(1260,880,3.4,C.k)}`]},
+forest:p=>{let L='';[['#a7c3a6',430,46,14],['#77a083',540,62,12],['#3e7660',650,82,10],['#245B46',770,104,8]].forEach(([c,y,r,n],j)=>{for(let i=0;i<n;i++)L+=bush(i*1600/(n-1),y,r,c,j*20+i,6);if(j===1)L+=`<rect x="300" y="380" width="14" height="200" fill="#5f7d62"/><rect x="1180" y="360" width="16" height="220" fill="#5f7d62"/>`;if(j===2)L+=rav(240,700,200,190,'#2d6650')+rav(1380,690,220,200,'#2d6650')});
+  return [lg(p+'a',[[0,'#EFE8C8'],[1,'#B9CFA4']]),`<rect width="1600" height="1000" fill="url(#${p}a)"/><path d="M1100 0 L700 1000 L900 1000 L1250 0Z M1350 0 L1050 1000 L1150 1000 L1450 0Z" fill="#FFFBEA" opacity=".3"/>${L}<rect y="840" width="1600" height="170" fill="#1d3f31"/><path d="M0 850 Q800 810 1600 846 L1600 860 L0 860Z" fill="#1d3f31"/><ellipse cx="860" cy="922" rx="70" ry="14" fill="#5a3a28"/><path d="M860 920 Q854 880 862 820" stroke="#3d6b2e" stroke-width="7" fill="none"/>${[[-40,860],[40,850],[-34,830],[34,822]].map(([dx,y],i)=>`<ellipse cx="${862+dx/2}" cy="${y}" rx="26" ry="11" fill="#7cbf5a" transform="rotate(${dx<0?-25:25} ${862+dx/2} ${y})"/>`).join('')}${sit(760,930,2.2,C.k,true)}${fig(1030,930,2.4,C.k,'hold',null,true,'<path d="M4 -66 L10 2" stroke="#5a3a28" stroke-width="3"/><path d="M3 0 L17 0 L15 12 L5 12Z" fill="#8a8578"/>',1)}`]},
+gather:p=>[lg(p+'a',[[0,'#5a2a22'],[.6,'#B94E35'],[1,'#E69A3A']])+rg(p+'b',[[0,'#FBD58E',.8],[1,'#E69A3A',0]]),
+  `<rect width="1600" height="1000" fill="url(#${p}a)"/><circle cx="420" cy="700" r="160" fill="#F3B868" opacity=".5"/>${hill(760,60,40,'#5c271d',4)}${tree(1300,880,260,210,'#1d120f')}<path d="M1050 560 V600 M1160 540 V610 M1260 560 V630" stroke="#1d120f" stroke-width="2"/>${[[1050,612],[1160,622],[1260,642]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="40" fill="url(#${p}b)"/><circle cx="${x}" cy="${y}" r="12" fill="#FBD58E"/>`).join('')}<rect y="860" width="1600" height="150" fill="#2a1510"/><ellipse cx="800" cy="900" rx="160" ry="30" fill="url(#${p}b)"/><path d="M780 900 L800 860 L820 900Z M790 900 L812 872 L826 900Z" fill="#FBD58E"/>${sit(520,905,2.2,C.k)}${sit(640,920,2.3,C.k)}${sit(980,920,2.3,C.k,true)}${sit(1110,905,2.2,C.k,true)}${fig(800,940,2.6,C.k,'wide',C.o)}`],
+canal:p=>{const veg=`${coco(140,600,360,40,200,'#2f6b52')}${rav(360,606,180,200,'#2a5f49')}${bush(560,612,90,'#356f55',3,7)}${coco(700,604,300,-40,170,'#2f6b52')}${bush(980,600,70,'#4d8a6b',8,6)}${rav(1180,600,150,170,'#3a7a5e')}${coco(1360,600,330,60,190,'#2f6b52')}${bush(1520,610,80,'#356f55',11,7)}`;
+  return [lg(p+'a',[[0,'#F7E7C6'],[1,'#F0C27F']])+lg(p+'b',[[0,'#6f9a83'],[1,'#245B46']])+`<clipPath id="${p}c"><rect y="604" width="1600" height="400"/></clipPath>`,
+  `<rect width="1600" height="1000" fill="url(#${p}a)"/><circle cx="420" cy="360" r="80" fill="#FBEBC6"/>${hill(560,60,31,'#b5cdb3',6)}${veg}<rect y="600" width="1600" height="410" fill="url(#${p}b)"/><g clip-path="url(#${p}c)" opacity=".28" transform="translate(0 1204) scale(1 -1)">${veg}</g><rect y="590" width="1600" height="40" fill="#F7E7C6" opacity=".25"/>${[...Array(18)].map((_,i)=>`<path d="M${(i*97)%1600} ${640+i*19} h${60+(i*31)%90}" stroke="#F3EBDD" stroke-width="2" opacity=".3"/>`).join('')}${boat(820,700,2.2,C.k)}<g opacity=".2" transform="translate(0 1412) scale(1 -1)">${boat(820,700,2.2,C.k)}</g>`]},
+beach:p=>{const r=R(44);let fp='';for(let i=0;i<14;i++)fp+=`<ellipse cx="${f1(560+i*40+r()*10)}" cy="${f1(960-i*16+(i%2)*10)}" rx="5" ry="3" fill="#c9a272"/>`;
+  return [lg(p+'a',[[0,'#F6E2BB'],[1,'#F1C68A']])+lg(p+'b',[[0,'#2f7366'],[1,'#4a9580']])+lg(p+'c',[[0,'#EBD3AC'],[1,'#d8b585']]),
+  `<rect width="1600" height="480" fill="url(#${p}a)"/><circle cx="560" cy="320" r="90" fill="#FBEBC6"/>${birds([[760,200,1],[800,180,.8]],'#8a5a36')}<rect y="470" width="1600" height="190" fill="url(#${p}b)"/><path d="M0 600 Q200 585 400 604 T800 600 T1200 606 T1610 598 L1610 640 L0 640Z" fill="#F3EBDD" opacity=".8"/><path d="M0 560 Q200 548 400 562 T800 556 T1200 564 T1610 556" stroke="#F3EBDD" stroke-width="3" fill="none" opacity=".5"/><rect y="630" width="1600" height="380" fill="url(#${p}c)"/><path d="M0 640 Q400 660 800 646 T1610 652 L1610 680 L0 680Z" fill="#cfae7c" opacity=".5"/>${fp}${boat(480,830,2.6,'#3b2b22',0)}${fig(1010,712,.9,C.k,'low',null,false,'',1)}${fig(1050,714,.85,C.k,'low',C.t,true)}${coco(1330,1000,640,-300,330,'#1e3b30')}${coco(1520,1000,560,-120,280,'#183126')}`]},
+train:p=>{const car=(x,c)=>`<g transform="translate(${x} 680)"><rect y="-92" width="236" height="76" rx="8" fill="${c}"/><rect y="-40" width="236" height="8" fill="${C.t}"/>${[0,1,2,3].map(i=>`<rect x="${18+i*54}" y="-80" width="38" height="28" rx="3" fill="#3b2b22"/><circle cx="${37+i*54}" cy="-60" r="7" fill="#171916"/>`).join('')}<circle cx="40" cy="-10" r="14" fill="#171916"/><circle cx="196" cy="-10" r="14" fill="#171916"/></g>`;
+  return [lg(p+'a',[[0,'#F6E3BE'],[1,'#EDB46A']]),`<rect width="1600" height="1000" fill="url(#${p}a)"/>${hill(470,100,51,'#a7c3a6',5)}${hill(560,120,52,'#6f9a7e',6)}${hill(650,80,53,'#3e7660',5)}<rect y="672" width="1600" height="16" fill="#5a3a28"/><path d="M0 674 H1600" stroke="#8a8578" stroke-width="3"/><path d="M0 688 L1610 688 L1610 1010 L0 1010Z" fill="#2c6650"/>${car(-40,'#F3EBDD')}${car(210,'#F3EBDD')}${car(460,'#F3EBDD')}<g transform="translate(710 680)"><rect y="-104" width="250" height="88" rx="10" fill="${C.t}"/><rect x="180" y="-130" width="70" height="40" rx="6" fill="${C.t}"/><rect x="192" y="-124" width="46" height="24" rx="3" fill="#F3EBDD"/><rect y="-46" width="250" height="10" fill="${C.o}"/><circle cx="50" cy="-10" r="16" fill="#171916"/><circle cx="200" cy="-10" r="16" fill="#171916"/></g>${rav(1180,700,160,190,'#1f4f3d')}${rav(1400,710,230,240,'#183f30')}${fig(1060,760,1.5,C.k,'one',C.o)}${bush(200,1000,140,'#1f4f3d',61,8)}${bush(1500,1010,160,'#183f30',62,8)}`]}
+};
+const sceneSvg=k=>{const p='s'+Math.random().toString(36).slice(2,8);const [d,b]=S[k](p);return `<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>${d}</defs>${b}</svg>`};
+function Scene({k,label}){const svg=useMemo(()=>PHOTOS[k]?'':sceneSvg(k),[k]);return PHOTOS[k]?html`<div className="scene"><img src=${PHOTOS[k]} alt=${label||''}/></div>`:html`<div className="scene" role="img" aria-label=${label||''} dangerouslySetInnerHTML=${{__html:svg}}></div>`}
+
+/* ---------- map of Madagascar (stylised, approximate) ---------- */
+const MG='M251 18 L280 76 L292 140 L299 152 L276 188 L260 220 L256 266 L236 320 L220 360 L214 388 L202 426 L193 452 L176 500 L160 541 L120 556 L86 564 L40 540 L27 474 L24 420 L52 352 L56 300 L56 188 L132 168 L160 148 L192 120 L212 84 L236 40Z';
+const mapSvg=m=>`<svg viewBox="0 0 330 590" role="img" aria-label="${m.region}"><g transform="translate(8 8)"><path d="${MG}" fill="#245B46" stroke="#245B46" stroke-width="8" stroke-linejoin="round"/><path d="M214 388 L202 426 L193 452 L170 446 L166 410 L184 384Z" fill="#E69A3A" stroke="#E69A3A" stroke-width="5" stroke-linejoin="round"/><circle cx="181" cy="296" r="5" fill="#F3EBDD"/><text x="172" y="290" text-anchor="end" font-size="13" font-family="DM Sans,sans-serif" fill="#F3EBDD">${m.tana}</text><circle cx="202" cy="426" r="7" fill="#B94E35" class="pulse"/><circle cx="202" cy="426" r="6" fill="#B94E35" stroke="#F3EBDD" stroke-width="2"/><text x="214" y="431" font-size="15" font-weight="700" font-family="DM Sans,sans-serif" fill="#171916">Manakara</text><text x="160" y="474" text-anchor="end" font-size="12.5" font-style="italic" font-family="Playfair Display,serif" fill="#B94E35">${m.region}</text><text transform="translate(300 330) rotate(-90)" text-anchor="middle" font-size="13" font-style="italic" font-family="Playfair Display,serif" fill="#245B46" opacity=".75">${m.ocean}</text></g></svg>`;
+
+const arcsSvg=(labels)=>{const o=[505,366],pts=[[250,58],[110,250],[530,66],[36,120],[588,214]];let s=`<g transform="translate(440 230) scale(.32)"><path d="${MG}" fill="#245B46" stroke="#245B46" stroke-width="10" stroke-linejoin="round"/></g>`;
+  pts.forEach(([x,y],i)=>{const mx=(o[0]+x)/2,my=(o[1]+y)/2,dx=x-o[0],dy=y-o[1],d=Math.hypot(dx,dy),cx=mx+dy*.25*(x<o[0]?1:-1),cy=my-d*.25;s+=`<path class="ln" d="M${o[0]} ${o[1]} Q${f1(cx)} ${f1(cy)} ${x} ${y}" stroke="#B94E35" stroke-width="1.8" fill="none"/><circle cx="${x}" cy="${y}" r="10" fill="#E69A3A" class="pulse" style="animation-delay:${i*.4}s"/><circle cx="${x}" cy="${y}" r="5.5" fill="#E69A3A"/><text x="${x>450?x-14:x+14}" y="${y+5}" text-anchor="${x>450?'end':'start'}" font-size="16" font-weight="700" font-family="DM Sans,sans-serif" fill="currentColor">${labels[i]}</text>`});
+  return `<svg viewBox="0 0 620 440" role="img" aria-label="${labels.join(', ')}">${s}<circle cx="505" cy="366" r="7" fill="#B94E35" stroke="#F3EBDD" stroke-width="2"/><text x="505" y="400" text-anchor="middle" font-size="15" font-style="italic" font-weight="700" font-family="Playfair Display,serif" fill="currentColor">Manakara</text></svg>`};
+
+/* ---------- icons (Lucide-style, inline) ---------- */
+const P=(...d)=>d.map(x=>`<path d="${x}"/>`).join('');
+const IC={menu:P('M4 7h16M4 12h16M4 17h16'),x:P('M18 6 6 18M6 6l12 12'),arrow:P('M5 12h14','m12 5 7 7-7 7'),up:P('M12 19V5','m5 12 7-7 7 7'),left:P('m15 18-6-6 6-6'),right:P('m9 18 6-6-6-6'),
+pin:P('M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z')+'<circle cx="12" cy="10" r="3"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="2"/>'+P('M16 2v4M8 2v4M3 10h18'),clock:'<circle cx="12" cy="12" r="10"/>'+P('M12 6v6l4 2'),
+globe:'<circle cx="12" cy="12" r="10"/>'+P('M2 12h20','M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'),users:P('M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2','M22 21v-2a4 4 0 0 0-3-3.87','M16 3.13a4 4 0 0 1 0 7.75')+'<circle cx="9" cy="7" r="4"/>',
+music:P('M9 18V5l12-2v13')+'<circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',mic:P('M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z','M19 10v2a7 7 0 0 1-14 0v-2','M12 19v3'),sparkles:P('M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z','M19 17v4M17 19h4'),
+utensils:P('M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2','M7 2v20','M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7'),scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/>'+P('M20 4 8.12 15.88','M14.47 14.48 20 20','M8.12 8.12 12 12'),
+store:P('M3 9l1.5-5h15L21 9','M3 9h18v11H3z','M9 20v-6h6v6'),activity:P('M22 12h-4l-3 9L9 3l-3 9H2'),leaf:P('M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z','M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12'),
+compass:'<circle cx="12" cy="12" r="10"/>'+P('M16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88Z'),mountain:P('m8 3 4 8 5-5 5 15H2L8 3z'),waves:P('M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1','M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1','M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1'),
+home:P('m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z','M9 22V12h6v10'),plane:P('M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z'),
+repeat:P('m17 2 4 4-4 4','M3 11v-1a4 4 0 0 1 4-4h14','m7 22-4-4 4-4','M21 13v1a4 4 0 0 1-4 4H3'),link:P('M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71','M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'),heart:P('M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z'),
+zoom:P('M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'),mail:'<rect x="2" y="4" width="20" height="16" rx="2"/>'+P('m22 7-10 5L2 7'),check:'<circle cx="12" cy="12" r="10"/>'+P('m8 12 3 3 5-6'),
+fb:P('M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z'),ig:'<rect x="2" y="2" width="20" height="20" rx="5"/>'+P('M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z','M17.5 6.5h.01'),tt:P('M9 12a4 4 0 1 0 4 4V2h3a5 5 0 0 0 5 5'),yt:P('M2.5 17a24 24 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24 24 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17','m10 15 5-3-5-3z')};
+const I=({n,s=20})=>html`<svg width=${s} height=${s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML=${{__html:IC[n]}}></svg>`;
+const Logo=()=>html`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#B94E35"/><path d="M8 25a12 12 0 0 1 24 0Z" fill="#E69A3A"/><path d="M7 29h26M11 33h18" stroke="#FCFAF5" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+
+/* ---------- content (FR / EN / MG) ---------- */
+const NAV=['festival','culture','program','destination','gallery','partners'];
+const T={
+en:{nav:{festival:'Festival',culture:'Culture',program:'Program',destination:'Destination',gallery:'Gallery',partners:'Partners'},menu:'Menu',close:'Close',tickets:'Contact',
+ hero:{lab:['Culture','Heritage','Celebration'],t1:'The Soul of',t2:'Southeast Madagascar',sub:'Discover the culture, traditions and vibrant spirit of Fitovinagny.',b1:'Discover the festival',b2:'Explore Manakara',dates:'19–23 December 2026',dl:'Festival dates',place:'Manakara, Madagascar',pl:'Location',scroll:'Scroll'},
+ spirit:{k:'The spirit of Misebosebo',t:'More than a festival. A celebration of identity.',lead:'Misebosebo gathers the people of Fitovinagny around what makes them who they are: their traditions, their music, their know-how and their way of welcoming others.',p:'Rooted in Manakara, on the southeast coast of Madagascar, the festival aims to become an international meeting point — a place where heritage is lived rather than displayed, and where culture also drives tourism and local economic development.',words:['Identity','Pride','Heritage','Community'],tl:'Theme',tt:'Pride — the pride of a people in its land, its history and its future.',tag:'Manakara · Fitovinagny',note:'Presentation text to be validated by the organizers.'},
+ culture:{k:'Culture & heritage',t:'Discover our cultural treasures',p:'Four doors into the living heritage of the Southeast.',items:[['Traditions & Culture','The customs, rites and ways of life of the Antemoro and Antanala peoples, passed down from one generation to the next.'],['Art & Craftsmanship','Weaving, basketry, handmade paper and the patient know-how of local artisans.'],['Music & Dance','Rhythms, songs and dances that bring villages together and carry the stories of the region.'],['Gastronomy','Rice, fruit, the catch of the day and recipes from the coast and the hills.']]},
+ exp:{k:'The festival experience',t:'Live the experience',p:'Eight ways to take part in five days of celebration.',items:[['Shows & concerts','Stages open to local voices and invited artists.'],['Cultural carnival','A parade through Manakara, in colour and rhythm.'],['Food village','Regional dishes and flavours, cooked by those who know them best.'],['Craft village','Meet the artisans and see their work up close.'],['Economic fair','A showcase for local producers, businesses and initiatives.'],['Sports activities','Friendly competitions open to residents and visitors.'],['Environmental actions','Collective initiatives to protect the land and the coast.'],['Cultural encounters','Moments of exchange between communities, visitors and the diaspora.']]},
+ prog:{k:'The program',t:'Five days. One unforgettable experience.',p:'The official program will be announced by the organizers. Each day will be presented here, slot by slot.',wk:['Saturday','Sunday','Monday','Tuesday','Wednesday'],mon:'Dec',month:'December',open:'Opening day',close:'Closing day',day:'Day {n}',theme:'Theme to be announced',badge:'Official program coming soon',per:['Morning','Afternoon','Evening'],L:['Activities','Time','Venue','Description'],act:'Program to be announced',time:'To be confirmed',place:'Venue to be confirmed · Manakara',desc:'Details will be published by the organizers.',prev:'Previous day',next:'Next day',date:'Date'},
+ dest:{k:'Discover Fitovinagny',t:'Beyond the festival, discover a land of wonders',p:'Between the Indian Ocean and the green hills inland, Manakara and the Fitovinagny region invite you to slow down: long beaches, palm-lined waterways, villages and the warmth of their people.',items:[['Natural landscapes','Green hills, forests and waterways.','mountain'],['Beaches','The long shores of the Indian Ocean.','waves'],['Villages','Rural life, close to the land.','home'],['Traditions','A heritage that is still lived every day.','sparkles'],['Gastronomy','Flavours from the sea and the fields.','utensils'],['Human encounters','The welcome of the people of the Southeast.','users']],b:'Explore the destination',lbl:['Waterways','The coast','The train to the coast'],map:{region:'Fitovinagny region',ocean:'Indian Ocean',tana:'Antananarivo',note:'Stylised map, not to scale'}},
+ world:{k:'International reach',t:'From Madagascar to the world',p:'Misebosebo wants to become a cultural meeting point open to the world — a stage where Southeast Madagascar welcomes, exchanges and travels.',sub:'Our ambitions',pl:['Europe','Africa','Asia','Americas','Indian Ocean'],items:[['International artists','Inviting artists from abroad to meet local talent.','music'],['Foreign visitors','Welcoming travellers who come to discover the region.','plane'],['Cultural exchanges','Creating dialogue between traditions and contemporary scenes.','repeat'],['Collaborations','Building projects with festivals, schools and institutions.','link'],['The Malagasy diaspora','Bringing Malagasy people living abroad back to their roots.','heart'],['International partners','Opening the festival to partners who share its values.','globe']]},
+ gal:{k:'Gallery',t:'Moments that connect us',f:{all:'All',cul:'Culture',dan:'Dance',mus:'Music',pop:'People',lan:'Landscapes',cel:'Celebrations'},note:'Illustrations shown until the official photographs are added.',prev:'Previous',next:'Next',open:'Enlarge'},
+ part:{k:'Partners & sponsors',t:'Let’s make culture shine together',p:'Supporting Misebosebo means helping a region showcase its heritage, its talent and its future. Partnership opportunities are open.',cats:[['Institutional partners','Public bodies and institutions'],['Official sponsors','Companies supporting the festival'],['Media partners','Press, radio, TV and digital'],['Tourism partners','Hotels, travel and transport']],slot:'Your logo here',cta:'Join the first partners of Misebosebo.',b:'Become a partner'},
+ fin:{k:'Misebosebo 2026',t:'Your journey to Misebosebo starts here',p:'Come discover the spirit, culture and beauty of Southeast Madagascar.',b1:'Discover the festival',b2:'Contact the organizers'},
+ foot:{about:'Misebosebo is a cultural festival held in Manakara, in the Fitovinagny region, celebrating the heritage and spirit of Southeast Madagascar.',h:['Navigation','Contact','Practical information'],contact:['Manakara, Fitovinagny region, Madagascar','Email and phone: to be announced'],follow:'Follow us',prac:['Dates: 19–23 December 2026','Venues: to be announced','Access, accommodation and tickets: information coming soon'],copy:'© 2026 Festival Misebosebo. All rights reserved.',made:'Website concept — content to be validated by the organizers.'},
+ form:{partner:'Become a partner',contact:'Contact the organizers',ip:'Tell us about your organisation and the kind of partnership you have in mind.',ic:'A question about the festival, a project, a request? Write to the organizers.',name:'Full name',org:'Organisation',email:'Email',type:'Partnership type',msg:'Message',send:'Send',req:'Please fill in your name, a valid email and a message.',ok:'Thank you, your message is ready.',okn:'Demo version: this form will be connected to the organizers’ inbox when the site goes live. Nothing has been sent.',close:'Close'},
+ toast:'Official account link coming soon',top:'Back to top'},
+fr:{nav:{festival:'Festival',culture:'Culture',program:'Programme',destination:'Destination',gallery:'Galerie',partners:'Partenaires'},menu:'Menu',close:'Fermer',tickets:'Contact',
+ hero:{lab:['Culture','Patrimoine','Célébration'],t1:'L’âme du',t2:'Sud-Est de Madagascar',sub:'Découvrez la culture, les traditions et l’esprit vibrant de Fitovinagny.',b1:'Découvrir le festival',b2:'Explorer Manakara',dates:'19–23 décembre 2026',dl:'Dates du festival',place:'Manakara, Madagascar',pl:'Lieu',scroll:'Défiler'},
+ spirit:{k:'L’esprit Misebosebo',t:'Plus qu’un festival. Une célébration de l’identité.',lead:'Misebosebo rassemble la population de Fitovinagny autour de ce qui fait ce qu’elle est : ses traditions, sa musique, ses savoir-faire et son sens de l’accueil.',p:'Ancré à Manakara, sur la côte sud-est de Madagascar, le festival ambitionne de devenir un rendez-vous international — un lieu où le patrimoine se vit plutôt qu’il ne s’expose, et où la culture devient aussi un moteur du tourisme et du développement économique local.',words:['Identité','Fierté','Patrimoine','Communauté'],tl:'Thème',tt:'La fierté — celle d’un peuple pour sa terre, son histoire et son avenir.',tag:'Manakara · Fitovinagny',note:'Texte de présentation à valider par les organisateurs.'},
+ culture:{k:'Culture & patrimoine',t:'Découvrez nos trésors culturels',p:'Quatre portes d’entrée vers le patrimoine vivant du Sud-Est.',items:[['Traditions & culture','Les coutumes, les rites et les modes de vie des peuples Antemoro et Antanala, transmis de génération en génération.'],['Art & artisanat','Tissage, vannerie, papier fait main et le patient savoir-faire des artisans locaux.'],['Musique & danse','Des rythmes, des chants et des danses qui rassemblent les villages et portent les récits de la région.'],['Gastronomie','Le riz, les fruits, la pêche du jour et les recettes de la côte et des collines.']]},
+ exp:{k:'L’expérience du festival',t:'Vivez l’expérience',p:'Huit façons de prendre part à cinq jours de célébration.',items:[['Spectacles & concerts','Des scènes ouvertes aux voix locales et aux artistes invités.'],['Carnaval culturel','Un défilé à travers Manakara, en couleurs et en rythme.'],['Village gastronomique','Plats et saveurs de la région, cuisinés par ceux qui les connaissent le mieux.'],['Village artisanal','Rencontrez les artisans et découvrez leur travail de près.'],['Foire économique','Une vitrine pour les producteurs, entreprises et initiatives locales.'],['Activités sportives','Des compétitions conviviales ouvertes aux habitants et aux visiteurs.'],['Actions environnementales','Des initiatives collectives pour protéger la terre et le littoral.'],['Rencontres culturelles','Des moments d’échange entre communautés, visiteurs et diaspora.']]},
+ prog:{k:'Le programme',t:'Cinq jours. Une expérience inoubliable.',p:'Le programme officiel sera annoncé par les organisateurs. Chaque journée sera présentée ici, créneau par créneau.',wk:['samedi','dimanche','lundi','mardi','mercredi'],mon:'déc.',month:'décembre',open:'Journée d’ouverture',close:'Journée de clôture',day:'Jour {n}',theme:'Thème à annoncer',badge:'Programme officiel à venir',per:['Matin','Après-midi','Soirée'],L:['Activités','Horaires','Lieu','Description'],act:'Programmation à annoncer',time:'À confirmer',place:'Lieu à confirmer · Manakara',desc:'Le détail sera publié par les organisateurs.',prev:'Jour précédent',next:'Jour suivant',date:'Date'},
+ dest:{k:'Découvrir Fitovinagny',t:'Au-delà du festival, découvrez une terre de merveilles',p:'Entre l’océan Indien et les collines verdoyantes de l’intérieur, Manakara et la région Fitovinagny invitent à ralentir : longues plages, voies d’eau bordées de palmiers, villages et chaleur de leurs habitants.',items:[['Paysages naturels','Collines vertes, forêts et voies d’eau.','mountain'],['Plages','Les longs rivages de l’océan Indien.','waves'],['Villages','La vie rurale, au plus près de la terre.','home'],['Traditions','Un patrimoine encore vécu au quotidien.','sparkles'],['Gastronomie','Les saveurs de la mer et des champs.','utensils'],['Rencontres humaines','L’accueil des habitants du Sud-Est.','users']],b:'Explorer la destination',lbl:['Voies d’eau','La côte','Le train vers la côte'],map:{region:'Région Fitovinagny',ocean:'Océan Indien',tana:'Antananarivo',note:'Carte stylisée, non à l’échelle'}},
+ world:{k:'Rayonnement international',t:'De Madagascar au monde',p:'Misebosebo veut devenir un rendez-vous culturel ouvert sur le monde — une scène où le Sud-Est de Madagascar accueille, échange et voyage.',sub:'Nos ambitions',pl:['Europe','Afrique','Asie','Amériques','Océan Indien'],items:[['Artistes internationaux','Inviter des artistes venus d’ailleurs à la rencontre des talents locaux.','music'],['Visiteurs étrangers','Accueillir les voyageurs qui viennent découvrir la région.','plane'],['Échanges culturels','Faire dialoguer traditions et scènes contemporaines.','repeat'],['Collaborations','Construire des projets avec des festivals, écoles et institutions.','link'],['La diaspora malgache','Rassembler les Malgaches de l’étranger autour de leurs racines.','heart'],['Partenaires internationaux','Ouvrir le festival à des partenaires qui partagent ses valeurs.','globe']]},
+ gal:{k:'Galerie',t:'Des moments qui nous relient',f:{all:'Tout',cul:'Culture',dan:'Danse',mus:'Musique',pop:'Population',lan:'Paysages',cel:'Célébrations'},note:'Illustrations affichées en attendant les photographies officielles.',prev:'Précédent',next:'Suivant',open:'Agrandir'},
+ part:{k:'Partenaires & sponsors',t:'Faisons rayonner la culture ensemble',p:'Soutenir Misebosebo, c’est aider un territoire à valoriser son patrimoine, ses talents et son avenir. Les partenariats sont ouverts.',cats:[['Partenaires institutionnels','Organismes publics et institutions'],['Sponsors officiels','Entreprises qui soutiennent le festival'],['Partenaires médias','Presse, radio, télévision et digital'],['Partenaires touristiques','Hôtels, voyages et transport']],slot:'Votre logo ici',cta:'Rejoignez les premiers partenaires de Misebosebo.',b:'Devenir partenaire'},
+ fin:{k:'Misebosebo 2026',t:'Votre voyage vers Misebosebo commence ici',p:'Venez découvrir l’esprit, la culture et la beauté du Sud-Est de Madagascar.',b1:'Découvrir le festival',b2:'Contacter les organisateurs'},
+ foot:{about:'Misebosebo est un festival culturel organisé à Manakara, dans la région Fitovinagny, qui célèbre le patrimoine et l’esprit du Sud-Est de Madagascar.',h:['Navigation','Contact','Informations pratiques'],contact:['Manakara, région Fitovinagny, Madagascar','E-mail et téléphone : à communiquer'],follow:'Suivez-nous',prac:['Dates : 19–23 décembre 2026','Lieux : à annoncer','Accès, hébergement et billetterie : informations à venir'],copy:'© 2026 Festival Misebosebo. Tous droits réservés.',made:'Concept de site — contenus à valider par les organisateurs.'},
+ form:{partner:'Devenir partenaire',contact:'Contacter les organisateurs',ip:'Présentez votre organisation et le type de partenariat envisagé.',ic:'Une question sur le festival, un projet, une demande ? Écrivez aux organisateurs.',name:'Nom complet',org:'Organisation',email:'E-mail',type:'Type de partenariat',msg:'Message',send:'Envoyer',req:'Merci d’indiquer votre nom, un e-mail valide et un message.',ok:'Merci, votre message est prêt.',okn:'Version de démonstration : ce formulaire sera relié à la messagerie des organisateurs à la mise en ligne. Rien n’a été envoyé.',close:'Fermer'},
+ toast:'Lien du compte officiel bientôt disponible',top:'Retour en haut'},
+mg:{nav:{festival:'Festival',culture:'Kolontsaina',program:'Fandaharana',destination:'Toerana',gallery:'Sary',partners:'Mpiara-miasa'},menu:'Menu',close:'Hidio',tickets:'Fifandraisana',
+ hero:{lab:['Kolontsaina','Lova','Fankalazana'],t1:'Ny fanahin’i',t2:'Madagasikara Atsimo Atsinanana',sub:'Fantaro ny kolontsaina, ny fomban-drazana ary ny hafanam-pon’i Fitovinagny.',b1:'Hijery ny festival',b2:'Hitsidika an’i Manakara',dates:'19–23 Desambra 2026',dl:'Daty',place:'Manakara, Madagasikara',pl:'Toerana',scroll:'Midina'},
+ spirit:{k:'Ny fanahin’ny Misebosebo',t:'Mihoatra noho ny festival. Fankalazana ny maha-izy antsika.',lead:'Mampivondrona ny mponin’i Fitovinagny ny Misebosebo manodidina izay maha-izy azy: ny fomban-drazana, ny mozika, ny fahaiza-manao ary ny fandraisana vahiny.',p:'Miorina eto Manakara, amin’ny morontsiraka atsimo atsinanan’i Madagasikara, ny festival dia mikendry ho toerana fihaonana iraisam-pirenena — toerana iainana ny lova, ary mampandroso ny fizahan-tany sy ny toekarena eto an-toerana.',words:['Maha-izy','Rehareha','Lova','Fiaraha-monina'],tl:'Lohahevitra',tt:'Ny rehareha — reharehan’ny vahoaka amin’ny taniny, ny tantarany ary ny ho aviny.',tag:'Manakara · Fitovinagny',note:'Lahatsoratra mbola hankatoavin’ny mpikarakara.'},
+ culture:{k:'Kolontsaina sy lova',t:'Fantaro ny harentsika ara-kolontsaina',p:'Varavarana efatra mankany amin’ny lova velona any Atsimo Atsinanana.',items:[['Fomban-drazana sy kolontsaina','Ny fomba amam-panao sy ny fiainan’ny Antemoro sy Antanala, nolovaina tamin’ny taranaka nifandimby.'],['Zavakanto sy asa tanana','Tenona, harona, taratasy natao tanana ary ny fahaizan’ny mpanao asa tanana.'],['Mozika sy dihy','Gadona, hira ary dihy mampiray ny tanàna sy mitondra ny tantaran’ny faritra.'],['Sakafo','Vary, voankazo, hazandrano vao ary nahandro avy amin’ny morontsiraka sy ny havoana.']]},
+ exp:{k:'Ny festival',t:'Iaino ny fety',p:'Fomba valo handraisana anjara amin’ny fankalazana dimy andro.',items:[['Seho sy fampisehoana mozika','Sehatra misokatra ho an’ny mpanakanto eto an-toerana sy ny vahiny nasaina.'],['Karnavaly ara-kolontsaina','Filaharana eto Manakara, feno loko sy gadona.'],['Tanànan’ny sakafo','Nahandro sy tsiro avy amin’ny faritra.'],['Tanànan’ny asa tanana','Hihaona amin’ireo mpanao asa tanana sy hijery akaiky ny asany.'],['Foara ara-toekarena','Fampirantiana ho an’ny mpamokatra sy orinasa eto an-toerana.'],['Fanatanjahantena','Fifaninanana sariaka misokatra ho an’ny mponina sy ny vahiny.'],['Hetsika ho an’ny tontolo iainana','Hetsika iombonana hiarovana ny tany sy ny morontsiraka.'],['Fihaonana ara-kolontsaina','Fotoana fifanakalozana eo amin’ny vondrom-piarahamonina, ny vahiny ary ny Malagasy any ivelany.']]},
+ prog:{k:'Fandaharana',t:'Dimy andro. Traikefa tsy hay hadinoina.',p:'Ny mpikarakara no hamoaka ny fandaharana ofisialy. Hasehoana eto isan’andro sy isaky ny fotoana izany.',wk:['Asabotsy','Alahady','Alatsinainy','Talata','Alarobia'],mon:'Des.',month:'Desambra',open:'Andro fanokafana',close:'Andro fanakatonana',day:'Andro faha-{n}',theme:'Lohahevitra mbola hambara',badge:'Fandaharana ofisialy ho avy',per:['Maraina','Tolakandro','Hariva'],L:['Hetsika','Ora','Toerana','Fanazavana'],act:'Fandaharana mbola hambara',time:'Mbola hamafisina',place:'Toerana mbola hamafisina · Manakara',desc:'Ny mpikarakara no hamoaka ny antsipiriany.',prev:'Andro teo aloha',next:'Andro manaraka',date:'Daty'},
+ dest:{k:'Fantaro i Fitovinagny',t:'Mihoatra ny festival, fantaro tany mahagaga',p:'Eo anelanelan’ny Ranomasimbe Indianina sy ny havoana maitso, manasa anao hiadana i Manakara sy ny faritra Fitovinagny: morontsiraka lava, lakandrano voahodidin’ny hazo, tanàna ary ny hafanam-pon’ny mponina.',items:[['Tontolo voajanahary','Havoana maitso, ala ary lakandrano.','mountain'],['Morontsiraka','Ny moron’ny Ranomasimbe Indianina.','waves'],['Tanàna','Fiainana ambanivohitra, akaiky ny tany.','home'],['Fomban-drazana','Lova mbola iainana isan’andro.','sparkles'],['Sakafo','Tsiron’ny ranomasina sy ny saha.','utensils'],['Fihaonana','Ny fandraisan’ny mponina any Atsimo Atsinanana.','users']],b:'Hijery ny toerana',lbl:['Lakandrano','Morontsiraka','Ny lamasinina mankany amoron-dranomasina'],map:{region:'Faritra Fitovinagny',ocean:'Ranomasimbe Indianina',tana:'Antananarivo',note:'Sarintany tsotsotra, tsy araka ny refy'}},
+ world:{k:'Iraisam-pirenena',t:'Avy eto Madagasikara mankany amin’izao tontolo izao',p:'Te ho toerana fihaonana ara-kolontsaina misokatra amin’izao tontolo izao ny Misebosebo — sehatra ahafahan’i Madagasikara Atsimo Atsinanana mandray, mifanakalo ary mandeha lavitra.',sub:'Ny tanjonay',pl:['Eoropa','Afrika','Azia','Amerika','Ranomasimbe Indianina'],items:[['Mpanakanto iraisam-pirenena','Manasa mpanakanto avy any ivelany hihaona amin’ny talenta eto an-toerana.','music'],['Mpizaha tany vahiny','Mandray ireo mpandeha tonga hahafantatra ny faritra.','plane'],['Fifanakalozana ara-kolontsaina','Mampifanakalo hevitra ny fomban-drazana sy ny zavakanto ankehitriny.','repeat'],['Fiaraha-miasa','Manorina tetikasa miaraka amin’ny festival, sekoly ary andrim-panjakana.','link'],['Malagasy any ivelany','Mampiray ny Malagasy any ivelany manodidina ny fakany.','heart'],['Mpiara-miasa iraisam-pirenena','Manokatra ny festival ho an’ny mpiara-miasa mitovy soatoavina.','globe']]},
+ gal:{k:'Sary',t:'Fotoana mampiray antsika',f:{all:'Rehetra',cul:'Kolontsaina',dan:'Dihy',mus:'Mozika',pop:'Olona',lan:'Tontolo',cel:'Fankalazana'},note:'Sary vonjimaika mandra-pahatongan’ny sary ofisialy.',prev:'Teo aloha',next:'Manaraka',open:'Hanitatra'},
+ part:{k:'Mpiara-miasa sy mpanohana',t:'Andao hampamirapiratra ny kolontsaina miaraka',p:'Ny fanohanana ny Misebosebo dia manampy faritra iray hampiseho ny lovany, ny talentany ary ny ho aviny. Misokatra ny fiaraha-miasa.',cats:[['Mpiara-miasa ara-panjakana','Sampan-draharaha sy andrim-panjakana'],['Mpanohana ofisialy','Orinasa manohana ny festival'],['Haino aman-jery','Gazety, radio, fahitalavitra ary nomerika'],['Fizahan-tany','Hotely, dia ary fitaterana']],slot:'Ny logonao eto',cta:'Midira ho anisan’ny mpiara-miasa voalohany amin’ny Misebosebo.',b:'Hiara-hiasa aminay'},
+ fin:{k:'Misebosebo 2026',t:'Eto no manomboka ny dianao mankany Misebosebo',p:'Avia hahafantatra ny fanahy, ny kolontsaina ary ny hakanton’i Madagasikara Atsimo Atsinanana.',b1:'Hijery ny festival',b2:'Hifandray amin’ny mpikarakara'},
+ foot:{about:'Festival ara-kolontsaina atao eto Manakara, faritra Fitovinagny, ny Misebosebo, mankalaza ny lova sy ny fanahin’i Madagasikara Atsimo Atsinanana.',h:['Fitetezana','Fifandraisana','Fampahalalana'],contact:['Manakara, faritra Fitovinagny, Madagasikara','Mailaka sy finday: mbola hambara'],follow:'Araho izahay',prac:['Daty: 19–23 Desambra 2026','Toerana: mbola hambara','Fidirana, trano fandraisam-bahiny ary tapakila: ho avy ny fampahalalana'],copy:'© 2026 Festival Misebosebo. Zo rehetra voatokana.',made:'Tetikasa tranonkala — mbola hankatoavin’ny mpikarakara ny votoatiny.'},
+ form:{partner:'Hiara-hiasa aminay',contact:'Hifandray amin’ny mpikarakara',ip:'Ampahafantaro anay ny fikambananao sy ny karazana fiaraha-miasa tianao.',ic:'Fanontaniana momba ny festival, tetikasa, fangatahana? Manorata any amin’ny mpikarakara.',name:'Anarana feno',org:'Fikambanana',email:'Mailaka',type:'Karazana fiaraha-miasa',msg:'Hafatra',send:'Alefa',req:'Ampidiro ny anaranao, mailaka marina ary hafatra.',ok:'Misaotra, vonona ny hafatrao.',okn:'Dika fanandramana: hampifandraisina amin’ny mailaky ny mpikarakara ity taratasy ity rehefa miditra an-tserasera ny tranonkala. Tsy nisy nalefa.',close:'Hidio'},
+ toast:'Ho avy tsy ho ela ny rohy ofisialy',top:'Hiakatra'}
+};
+const CULT=['village','craft','dance','food'];
+const EXP=[['music','mic','big'],['carnival','sparkles',''],['market','utensils',''],['craft','scissors',''],['fair','store',''],['race','activity','wide'],['forest','leaf',''],['gather','compass','']];
+const GAL=[['sunset','cel','w',{en:'Evening celebration on the coast',fr:'Célébration du soir sur la côte',mg:'Fankalazana hariva amoron-dranomasina'}],['people','pop','t',{en:'Daily life in the Southeast',fr:'Scène de vie du Sud-Est',mg:'Fiainana andavanandro any Atsimo Atsinanana'}],['dance','dan','',{en:'Dancers and drummers',fr:'Danseuses et percussionnistes',mg:'Mpandihy sy mpitendry amponga'}],['music','mus','',{en:'Music under the stage lights',fr:'Musique sous les projecteurs',mg:'Mozika eo ambony sehatra'}],['village','cul','',{en:'Gathering in the village',fr:'Rassemblement au village',mg:'Fivoriana eny an-tanàna'}],['canal','lan','t',{en:'Morning on the waterways',fr:'Matin sur les voies d’eau',mg:'Maraina eny amin’ny lakandrano'}],['craft','cul','',{en:'Weaving, basketry and handmade paper',fr:'Tissage, vannerie et papier fait main',mg:'Tenona, harona ary taratasy natao tanana'}],['carnival','dan','',{en:'The colours of the parade',fr:'Les couleurs du défilé',mg:'Ny lokon’ny filaharana'}],['beach','lan','',{en:'The Indian Ocean shore',fr:'Le rivage de l’océan Indien',mg:'Ny moron’ny Ranomasimbe Indianina'}],['night','mus','w',{en:'Festival night',fr:'Nuit de festival',mg:'Alin’ny festival'}],['gather','pop','',{en:'Evening encounters',fr:'Rencontres du soir',mg:'Fihaonana hariva'}],['race','cel','',{en:'Pirogue race',fr:'Course de pirogues',mg:'Hazakazaka lakana'}],['food','cul','',{en:'Flavours of the region',fr:'Saveurs de la région',mg:'Tsiron’ny faritra'}],['train','lan','w',{en:'The train to the coast',fr:'Le train vers la côte',mg:'Ny lamasinina mankany amoron-dranomasina'}],['forest','lan','',{en:'Planting for tomorrow',fr:'Planter pour demain',mg:'Mamboly ho an’ny rahampitso'}],['market','pop','',{en:'Market stalls',fr:'Étals du marché',mg:'Tsena'}],['fair','cel','',{en:'Exhibitors’ village',fr:'Village des exposants',mg:'Tanànan’ny mpampiranti-javatra'}]];
+
+/* ---------- sections ---------- */
+function Header({t,lang,setLang,solid,act,openMenu,bar,onContact}){return html`<header className=${'hd'+(solid?' on':'')}>
+  <a className="logo" href="#top" aria-label="Misebosebo"><${Logo}/>MISEBOSEBO</a>
+  <nav className="nav" aria-label="Main">${NAV.map(id=>html`<a key=${id} href=${'#'+id} className=${act===id?'act':''}>${t.nav[id]}</a>`)}</nav>
+  <${Lang} lang=${lang} setLang=${setLang}/>
+  <button className="btn" onClick=${onContact}>${t.tickets}</button>
+  <button className="burger" onClick=${openMenu} aria-label=${t.menu}><${I} n="menu" s=${22}/></button>
+  <span className="pbar" ref=${bar}></span></header>`}
+function Lang({lang,setLang}){return html`<div className="lang" role="group" aria-label="Language">${['fr','en','mg'].map(l=>html`<button key=${l} className=${lang===l?'on':''} aria-pressed=${lang===l} onClick=${()=>setLang(l)}>${l.toUpperCase()}</button>`)}</div>`}
+function Menu({t,open,close,lang,setLang}){return html`<div className=${'mm'+(open?' open':'')} aria-hidden=${!open}>
+  <div className="top"><a className="logo" href="#top" onClick=${close}><${Logo}/>MISEBOSEBO</a><button className="ib" onClick=${close} aria-label=${t.close}><${I} n="x" s=${22}/></button></div>
+  <nav>${NAV.map(id=>html`<a key=${id} href=${'#'+id} onClick=${close} tabIndex=${open?0:-1}>${t.nav[id]}</a>`)}<a href="#contact" onClick=${close} tabIndex=${open?0:-1}>${t.tickets}</a></nav>
+  <div className="bot"><${Lang} lang=${lang} setLang=${setLang}/><span>19–23.12.2026 · Manakara</span></div></div>`}
+
+function Hero({t}){const h=t.hero;return html`<section className="hero" id="top">
+  <${Scene} k="sunset" label=${h.t1+' '+h.t2}/>
+  <div className="ct">
+    <div className="lab rise"><i></i>${h.lab.join(' • ')}</div>
+    <h1 className="rise" style=${{'--d':'.12s'}}>${h.t1} <em>${h.t2}</em></h1>
+    <p className="sub rise" style=${{'--d':'.28s'}}>${h.sub}</p>
+    <div className="ctas rise" style=${{'--d':'.42s'}}><a className="btn sun" href="#festival">${h.b1} <${I} n="arrow" s=${18}/></a><a className="btn ghost" href="#destination">${h.b2}</a></div>
+    <div className="meta rise" style=${{'--d':'.58s'}}><div><${I} n="cal" s=${26}/><span><small>${h.dl}</small><b>${h.dates}</b></span></div><div><${I} n="pin" s=${26}/><span><small>${h.pl}</small><b>${h.place}</b></span></div></div>
+  </div>
+  <a className="cue" href="#festival">${h.scroll}<i></i></a></section>`}
+
+function Spirit({t}){const s=t.spirit;return html`<section className="band spirit" id="festival"><div className="in grid">
+  <div className="fw lift"><${Scene} k="people" label=${s.tag}/><span className="tag">${s.tag}</span></div>
+  <div><p className="kick">${s.k}</p><h2>${s.t}</h2><p className="lead">${s.lead}</p><p>${s.p}</p>
+    <div className="words">${s.words.map(w=>html`<span key=${w}>${w}</span>`)}</div>
+    <div className="theme"><b>Mirehareha</b><small>${s.tl}</small><span>${s.tt}</span></div>
+    <p className="note">${s.note}</p></div></div></section>`}
+
+function Culture({t}){const c=t.culture;return html`<section className="band culture" id="culture"><div className="in">
+  <div className="head"><div><p className="kick">${c.k}</p><h2>${c.t}</h2></div><p>${c.p}</p></div>
+  <div className="cgrid">${c.items.map(([h,p],i)=>html`<article key=${i} className="cb lift"><${Scene} k=${CULT[i]} label=${h}/><div className="tx"><h3>${h}</h3><p>${p}</p></div></article>`)}</div></div></section>`}
+
+function Experience({t}){const e=t.exp;return html`<section className="band exp" id="experience"><div className="in">
+  <div className="head"><div><p className="kick">${e.k}</p><h2>${e.t}</h2></div><p>${e.p}</p></div>
+  <div className="egrid">${e.items.map(([h,p],i)=>html`<article key=${i} className=${'et lift '+EXP[i][2]}><${Scene} k=${EXP[i][0]} label=${h}/><div className="tx"><span className="ico"><${I} n=${EXP[i][1]} s=${20}/></span><h3>${h}</h3><p>${p}</p></div></article>`)}</div></div></section>`}
+
+function Program({t}){const g=t.prog;const [d,setD]=useState(0);
+  const go=n=>{const v=(n+5)%5;setD(v);requestAnimationFrame(()=>{const el=document.getElementById('tab'+v);if(el){el.focus({preventScroll:true});el.scrollIntoView({block:'nearest',inline:'nearest'})}})};
+  const key=e=>{if(e.key==='ArrowRight'){e.preventDefault();go(d+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(d-1)}};
+  const title=d===0?g.open:d===4?g.close:g.day.replace('{n}',d+1);
+  return html`<section className="band prog" id="program"><div className="in">
+  <div className="head"><div><p className="kick">${g.k}</p><h2>${g.t}</h2></div><p>${g.p}</p></div>
+  <div className="tabs" role="tablist" aria-label=${g.k} onKeyDown=${key}>${[0,1,2,3,4].map(i=>html`<button key=${i} id=${'tab'+i} role="tab" aria-selected=${i===d} aria-controls="pday" tabIndex=${i===d?0:-1} className=${i===d?'on':''} onClick=${()=>setD(i)}><small>${g.wk[i]}</small><b>${19+i}</b><span>${g.mon} 2026</span></button>`)}</div>
+  <div className="track" aria-hidden="true"><i style=${{width:((d+1)*20)+'%'}}></i></div>
+  <div className="pday" id="pday" role="tabpanel" aria-labelledby=${'tab'+d} key=${d}>
+    <div><p className="k">${g.date}</p><h3>${title}</h3><p className="dt">${g.wk[d]} ${19+d} ${g.month} 2026</p><span className="badge"><${I} n="clock" s=${16}/>${g.badge}</span><p className="note">${g.theme}</p>
+      <div className="pnav"><button onClick=${()=>go(d-1)} aria-label=${g.prev}><${I} n="left"/></button><button onClick=${()=>go(d+1)} aria-label=${g.next}><${I} n="right"/></button></div></div>
+    <div>${g.per.map(per=>html`<div className="slot" key=${per}><h4>${per}</h4><dl><dt>${g.L[0]}</dt><dd className="ph">${g.act}</dd><dt>${g.L[1]}</dt><dd className="ph">${g.time}</dd><dt>${g.L[2]}</dt><dd className="ph">${g.place}</dd><dt>${g.L[3]}</dt><dd className="ph">${g.desc}</dd></dl></div>`)}</div>
+  </div></div></section>`}
+
+function Destination({t,explore}){const s=t.dest;const map=useMemo(()=>mapSvg(s.map),[s]);return html`<section className="band dest" id="destination"><div className="in">
+  <div className="head"><div><p className="kick">${s.k}</p><h2>${s.t}</h2></div><p>${s.p}</p></div>
+  <div className="dgrid"><div className="dc a lift"><${Scene} k="canal" label=${s.lbl[0]}/><span className="lb">${s.lbl[0]}</span></div>
+    <div className="dc m" dangerouslySetInnerHTML=${{__html:map+`<small>${s.map.note}</small>`}}></div>
+    <div className="dc b lift"><${Scene} k="beach" label=${s.lbl[1]}/><span className="lb">${s.lbl[1]}</span></div>
+    <div className="dc c lift"><${Scene} k="train" label=${s.lbl[2]}/><span className="lb">${s.lbl[2]}</span></div></div>
+  <div className="dtop">${s.items.map(([h,p,ic])=>html`<div key=${h}><${I} n=${ic} s=${24}/><h3>${h}</h3><p>${p}</p></div>`)}</div>
+  <button className="btn sun" onClick=${explore}>${s.b} <${I} n="arrow" s=${18}/></button></div></section>`}
+
+function World({t}){const w=t.world;const arcs=useMemo(()=>arcsSvg(w.pl),[w]);return html`<section className="band world" id="world"><div className="in">
+  <div className="wgrid"><div><p className="kick">${w.k}</p><h2>${w.t}</h2><p>${w.p}</p></div><div className="arcs" dangerouslySetInnerHTML=${{__html:arcs}}></div></div>
+  <div className="amb">${w.items.map(([h,p,ic])=>html`<div key=${h}><${I} n=${ic} s=${26}/><h3>${h}</h3><p>${p}</p></div>`)}</div>
+  <p className="note">${w.sub}</p></div></section>`}
+
+function Gallery({t,lang,filter,setFilter,openLb}){const g=t.gal;const list=GAL.filter(x=>filter==='all'||x[1]===filter);return html`<section className="band gal" id="gallery"><div className="in">
+  <div className="head"><div><p className="kick">${g.k}</p><h2>${g.t}</h2></div><p>${g.note}</p></div>
+  <div className="filters" role="group" aria-label=${g.k}>${Object.keys(g.f).map(f=>html`<button key=${f} className=${filter===f?'on':''} aria-pressed=${filter===f} onClick=${()=>setFilter(f)}>${g.f[f]}</button>`)}</div>
+  <div className="ggrid">${list.map((x,i)=>html`<button key=${x[0]} className=${'gi '+x[2]} onClick=${()=>openLb(list,i)} aria-label=${g.open+': '+x[3][lang]}><${Scene} k=${x[0]} label=${x[3][lang]}/><span className="zm"><${I} n="zoom" s=${17}/></span><span className="cap">${x[3][lang]}</span></button>`)}</div></div></section>`}
+
+function Lightbox({t,lang,lb,setLb}){const touch=useRef(0);if(!lb)return null;const {list,i}=lb,x=list[i],n=list.length;const mv=s=>setLb({list,i:(i+s+n)%n});
+  return html`<div className="lbx" role="dialog" aria-modal="true" aria-label=${x[3][lang]} onClick=${e=>{if(e.target.classList.contains('stage'))setLb(null)}}>
+  <div className="top"><span className="ct">${i+1} / ${n}</span><button className="ib" onClick=${()=>setLb(null)} aria-label=${t.form.close} autoFocus><${I} n="x" s=${22}/></button></div>
+  <div className="stage" onTouchStart=${e=>{touch.current=e.touches[0].clientX}} onTouchEnd=${e=>{const dx=e.changedTouches[0].clientX-touch.current;if(Math.abs(dx)>50)mv(dx<0?1:-1)}}>
+    <button className="ib pv" onClick=${()=>mv(-1)} aria-label=${t.gal.prev}><${I} n="left" s=${22}/></button>
+    <div className="fr" key=${x[0]}><${Scene} k=${x[0]} label=${x[3][lang]}/></div>
+    <button className="ib nx" onClick=${()=>mv(1)} aria-label=${t.gal.next}><${I} n="right" s=${22}/></button></div>
+  <div className="bot"><span className="cap">${x[3][lang]}</span><span className="ct">${t.gal.f[x[1]]}</span></div></div>`}
+
+function Partners({t,onPartner}){const p=t.part;return html`<section className="band part" id="partners"><div className="in">
+  <div className="head"><div><p className="kick">${p.k}</p><h2>${p.t}</h2></div><p>${p.p}</p></div>
+  ${p.cats.map(([h,s])=>html`<div className="prow" key=${h}><div><h3>${h}</h3><small>${s}</small></div><div className="slots">${[0,1,2,3].map(j=>html`<div key=${j}>${p.slot}</div>`)}</div></div>`)}
+  <div className="pcta"><p>${p.cta}</p><button className="btn" onClick=${onPartner}>${p.b} <${I} n="arrow" s=${18}/></button></div></div></section>`}
+
+function Final({t,onContact}){const f=t.fin;return html`<section className="final" id="contact"><${Scene} k="night" label=${f.t}/>
+  <div className="ct"><p className="kick">${f.k}</p><h2>${f.t}</h2><p>${f.p}</p><div className="ctas"><a className="btn sun" href="#festival">${f.b1} <${I} n="arrow" s=${18}/></a><button className="btn ghost" onClick=${onContact}><${I} n="mail" s=${18}/>${f.b2}</button></div></div></section>`}
+
+function Footer({t,toast,onContact}){const f=t.foot;return html`<footer className="ft"><div className="in">
+  <div className="fgrid"><div><a className="logo" href="#top"><${Logo}/>MISEBOSEBO</a><p>${f.about}</p><p className="sig">Fierté d’un peuple, richesse d’un territoire.</p></div>
+  <div><h4>${f.h[0]}</h4><ul>${NAV.map(id=>html`<li key=${id}><a href=${'#'+id}>${t.nav[id]}</a></li>`)}</ul></div>
+  <div><h4>${f.h[1]}</h4><ul><li>${f.contact[0]}</li><li>${f.contact[1]}</li><li><a href="#contact" onClick=${e=>{e.preventDefault();onContact()}}>${t.fin.b2} →</a></li></ul>
+    <h4 style=${{marginTop:'28px'}}>${f.follow}</h4><div className="soc">${[['fb','Facebook'],['ig','Instagram'],['tt','TikTok'],['yt','YouTube']].map(([n,l])=>html`<button key=${n} aria-label=${l} title=${l} onClick=${()=>toast(l+' — '+t.toast)}><${I} n=${n} s=${19}/></button>`)}</div></div>
+  <div><h4>${f.h[2]}</h4><ul>${f.prac.map(x=>html`<li key=${x}>${x}</li>`)}</ul></div></div>
+  <div className="legal"><span>${f.copy}</span><span>${f.made}</span></div></div></footer>`}
+
+function Modal({t,md,setMd}){const fm=t.form;const [v,setV]=useState({name:'',org:'',email:'',type:'',msg:''});const [err,setErr]=useState(false);const [ok,setOk]=useState(false);
+  useEffect(()=>{setOk(false);setErr(false)},[md]);
+  if(!md)return null;const partner=md==='partner';const up=k=>e=>setV({...v,[k]:e.target.value});
+  const submit=e=>{e.preventDefault();if(!v.name.trim()||!/^\S+@\S+\.\S+$/.test(v.email)||!v.msg.trim()){setErr(true);return}setErr(false);setOk(true)};
+  return html`<div className="md" role="dialog" aria-modal="true" aria-labelledby="mdt" onClick=${e=>{if(e.target===e.currentTarget)setMd(null)}}><div className="box">
+  <button className="ib x" onClick=${()=>setMd(null)} aria-label=${fm.close}><${I} n="x" s=${20}/></button>
+  ${ok?html`<div className="ok"><${I} n="check" s=${48}/><h3 id="mdt" style=${{margin:'16px 0 10px'}}>${fm.ok}</h3><p className="intro">${fm.okn}</p><button className="btn" onClick=${()=>setMd(null)}>${fm.close}</button></div>`:html`
+  <h3 id="mdt">${partner?fm.partner:fm.contact}</h3><p className="intro">${partner?fm.ip:fm.ic}</p>
+  <form onSubmit=${submit} noValidate>
+    <div className="row"><div><label htmlFor="f-name">${fm.name} *</label><input id="f-name" value=${v.name} onInput=${up('name')} autoComplete="name" autoFocus/></div><div><label htmlFor="f-org">${fm.org}</label><input id="f-org" value=${v.org} onInput=${up('org')} autoComplete="organization"/></div></div>
+    <label htmlFor="f-email">${fm.email} *</label><input id="f-email" type="email" value=${v.email} onInput=${up('email')} autoComplete="email"/>
+    ${partner&&html`<label htmlFor="f-type">${fm.type}</label><select id="f-type" value=${v.type} onChange=${up('type')}><option value="">—</option>${t.part.cats.map(([c])=>html`<option key=${c} value=${c}>${c}</option>`)}</select>`}
+    <label htmlFor="f-msg">${fm.msg} *</label><textarea id="f-msg" value=${v.msg} onInput=${up('msg')}></textarea>
+    ${err&&html`<p className="err" role="alert">${fm.req}</p>`}
+    <button className="btn" type="submit">${fm.send} <${I} n="arrow" s=${18}/></button></form>`}
+  </div></div>`}
+
+/* ---------- app ---------- */
+function App(){
+  const [lang,setLangS]=useState(()=>{try{const l=localStorage.getItem('mb-lang');return T[l]?l:'en'}catch(e){return 'en'}});
+  const setLang=l=>{setLangS(l);try{localStorage.setItem('mb-lang',l)}catch(e){}};
+  const t=T[lang];
+  const [solid,setSolid]=useState(false),[showTop,setShowTop]=useState(false),[act,setAct]=useState(''),[menu,setMenu]=useState(false),[lb,setLb]=useState(null),[md,setMd]=useState(null),[filter,setFilter]=useState('all'),[msg,setMsg]=useState('');
+  const bar=useRef(null),tm=useRef(0);
+  const toast=m=>{setMsg(m);clearTimeout(tm.current);tm.current=setTimeout(()=>setMsg(''),2800)};
+  useEffect(()=>{document.documentElement.lang=lang==='mg'?'mg':lang},[lang]);
+  useEffect(()=>{const red=matchMedia('(prefers-reduced-motion: reduce)').matches;let raf=0;
+    const on=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;setSolid(y>40);setShowTop(y>innerHeight*.9);if(bar.current)bar.current.style.transform=`scaleX(${h>0?Math.min(1,y/h):0})`;const hs=document.querySelector('.hero>.scene');if(hs&&!red&&y<innerHeight*1.3)hs.style.transform=`translate3d(0,${f1(y*.22)}px,0)`})};
+    addEventListener('scroll',on,{passive:true});on();return()=>removeEventListener('scroll',on)},[]);
+  useEffect(()=>{const els=document.querySelectorAll('.lift');if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('seen'));return}
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.12});els.forEach(e=>io.observe(e));
+    const nav=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setAct(e.target.id)}),{rootMargin:'-45% 0px -50% 0px'});document.querySelectorAll('section[id]').forEach(s=>nav.observe(s));
+    return()=>{io.disconnect();nav.disconnect()}},[]);
+  useEffect(()=>{document.body.style.overflow=(menu||lb||md)?'hidden':''},[menu,lb,md]);
+  useEffect(()=>{const k=e=>{if(e.key==='Escape'){setMenu(false);setLb(null);setMd(null)}if(lb&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){const n=lb.list.length;setLb({list:lb.list,i:(lb.i+(e.key==='ArrowRight'?1:-1)+n)%n})}};addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[lb]);
+  const explore=()=>{setFilter('lan');document.getElementById('gallery').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+  return html`<${React.Fragment}>
+    <${Header} t=${t} lang=${lang} setLang=${setLang} solid=${solid&&!menu} act=${act} openMenu=${()=>setMenu(true)} bar=${bar} onContact=${()=>setMd('contact')}/>
+    <${Menu} t=${t} open=${menu} close=${()=>setMenu(false)} lang=${lang} setLang=${setLang}/>
+    <main><${Hero} t=${t}/><${Spirit} t=${t}/><${Culture} t=${t}/><${Experience} t=${t}/><${Program} t=${t}/><${Destination} t=${t} explore=${explore}/><${World} t=${t}/><${Gallery} t=${t} lang=${lang} filter=${filter} setFilter=${setFilter} openLb=${(list,i)=>setLb({list,i})}/><${Partners} t=${t} onPartner=${()=>setMd('partner')}/><${Final} t=${t} onContact=${()=>setMd('contact')}/></main>
+    <${Footer} t=${t} toast=${toast} onContact=${()=>setMd('contact')}/>
+    <${Lightbox} t=${t} lang=${lang} lb=${lb} setLb=${setLb}/>
+    <${Modal} t=${t} md=${md} setMd=${setMd}/>
+    <button className=${'totop'+(showTop?' show':'')} onClick=${()=>scrollTo({top:0,behavior:'smooth'})} aria-label=${t.top} title=${t.top}><${I} n="up" s=${22}/></button>
+    ${msg&&html`<div className="toast" role="status">${msg}</div>`}
+  <//>`}
+
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
+}
+</script>
+</body>
+</html>

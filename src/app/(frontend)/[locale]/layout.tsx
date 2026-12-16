@@ -1,0 +1,68 @@
+import React from 'react'
+import { notFound } from 'next/navigation'
+import { draftMode } from 'next/headers'
+import '../styles.css'
+import { isLocale, LOCALE_CODES, type Locale } from '@/i18n/locales'
+import { getGlobals } from '@/utilities/data'
+import { currentUser } from '../actions'
+import { EditProvider } from '@/components/edit/EditProvider'
+import { AdminBar } from '@/components/edit/AdminBar'
+import { LivePreviewListener, MobileNav, SiteHeader } from '@/components/client'
+import { SiteFooter } from '@/components/SiteFooter'
+import { hrefOf } from '@/components/ui'
+
+export const dynamic = 'force-dynamic'
+
+export function generateStaticParams() {
+  return LOCALE_CODES.map((locale) => ({ locale }))
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  if (!isLocale(locale)) return {}
+  const { settings } = await getGlobals(locale)
+  return { title: { default: `${settings.siteName} — ${settings.tagline}`, template: `%s — ${settings.siteName}` }, description: settings.secondaryTagline }
+}
+
+export default async function LocaleLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
+  const { locale: raw } = await params
+  if (!isLocale(raw)) notFound()
+  const locale = raw as Locale
+  const [{ settings, header, footer }, user, draft] = await Promise.all([getGlobals(locale), currentUser(), draftMode()])
+
+  const nav = (header.nav ?? [])
+    .map((n, i) => ({ href: hrefOf(n.link, locale) || '#', label: n.link?.label || '', path: `nav.${i}.link.label` }))
+    .filter((n) => n.label)
+  const mobile = (header.mobileNav ?? [])
+    .map((n) => ({ href: hrefOf(n.link, locale) || '#', label: n.link?.label || '', icon: n.icon || 'arrow' }))
+    .filter((n) => n.label)
+
+  return (
+    <html lang={locale}>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap"
+        />
+      </head>
+      <body>
+        <EditProvider canEdit={Boolean(user)} locale={locale}>
+          <SiteHeader
+            locale={locale}
+            siteName={settings.siteName || 'MISEBOSEBO'}
+            tagline={settings.tagline || ''}
+            nav={nav}
+            banner={settings.bannerEnabled ? settings.bannerText : null}
+          />
+          <main>{children}</main>
+          <SiteFooter locale={locale} settings={settings} footer={footer} />
+          <MobileNav items={mobile} />
+          {user && <AdminBar name={user.name} role={user.role} />}
+          {draft.isEnabled && <LivePreviewListener serverURL={process.env.NEXT_PUBLIC_SERVER_URL || ''} />}
+        </EditProvider>
+      </body>
+    </html>
+  )
+}

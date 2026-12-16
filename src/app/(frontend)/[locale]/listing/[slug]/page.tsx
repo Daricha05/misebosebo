@@ -1,0 +1,117 @@
+import React from 'react'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { isLocale, type Locale } from '@/i18n/locales'
+import { ContentSM } from '@/services/content/ContentSM'
+import { getGlobals, getReadContext } from '@/utilities/data'
+import { AMENITY, EXPLORE, SUB_LABEL, TYPE_LABEL, subOf } from '@/i18n/dict'
+import { Icon, Media, RichText } from '@/components/ui'
+import { Editable as E } from '@/components/edit/Editable'
+import { EditTargetMarker } from '@/components/edit/EditProvider'
+import { RequestForm } from '@/components/client'
+import { PhoneST, directionsUrl } from '@/services/tech/PhoneST'
+import { PageHero } from '../../_hero'
+
+type Props = { params: Promise<{ locale: string; slug: string }> }
+
+export async function generateMetadata({ params }: Props) {
+  const { locale, slug } = await params
+  if (!isLocale(locale)) return {}
+  const l = await ContentSM.listing(slug, { locale })
+  return l ? { title: l.meta?.title || l.title, description: l.meta?.description || l.excerpt } : {}
+}
+
+const SEG = Object.fromEntries(Object.entries(EXPLORE).map(([seg, t]) => [t, seg]))
+
+/** Fiche détaillée : restaurant, hébergement, activité, lieu ou artisan (champs conditionnels). */
+export default async function ListingPage({ params }: Props) {
+  const { locale: raw, slug } = await params
+  if (!isLocale(raw)) notFound()
+  const locale = raw as Locale
+  const [{ uiMap: ui }, { user, draft }] = await Promise.all([getGlobals(locale), getReadContext()])
+  const d = await ContentSM.listing(slug, { locale, user, draft })
+  if (!d) notFound()
+  const target = { collection: 'listings' as const, id: d.id }
+  const sub = subOf(d as never)
+  const tel = PhoneST.tel(d.phone)
+  const wa = PhoneST.whatsapp(d.whatsapp || d.phone, d.title)
+  const dir = directionsUrl(d.geo?.lat, d.geo?.lng)
+  const rows: [string, string, React.ReactNode][] = []
+  if (d.address) rows.push(['pin', ui.address, d.address])
+  if (d.type === 'restaurant') {
+    if (d.restaurant?.hours) rows.push(['clock', ui.hours, d.restaurant.hours])
+    if (d.restaurant?.priceRange) rows.push(['cash', ui.price, '€'.repeat(Number(d.restaurant.priceRange))])
+  }
+  if (d.type === 'stay') rows.push(['cash', ui.rates, d.stay?.rateFrom ? `${d.stay.rateFrom.toLocaleString(locale)} ${d.stay.currency}` : ui.onRequest])
+  if (d.type === 'activity') {
+    if (d.activity?.duration) rows.push(['clock', ui.duration, d.activity.duration])
+    if (d.activity?.provider) rows.push(['users', ui.provider, d.activity.provider])
+  }
+  if (d.phone) rows.push(['phone', ui.call, PhoneST.display(d.phone)])
+  if (d.email) rows.push(['mail', 'E-mail', d.email])
+
+  return (
+    <>
+      <EditTargetMarker {...target} label={d.title} />
+      <PageHero image={d.cover} title={d.title} locale={locale} crumb={{ href: `/${locale}/explore/${SEG[d.type]}`, label: TYPE_LABEL[d.type][locale] }} />
+      <section className="band" style={{ paddingTop: 48 }}>
+        <div className="in detail">
+          <div>
+            <p className="kick">
+              {TYPE_LABEL[d.type][locale]}
+              {sub ? ` · ${SUB_LABEL[d.type][sub]?.[locale]}` : ''}
+              {d.isDemo ? ` · ${ui.demoBadge}` : ''}
+            </p>
+            <E as="p" className="lead" value={d.excerpt} path="excerpt" target={target} multiline style={{ fontSize: 21, lineHeight: 1.5 }} />
+            <RichText data={d.description} />
+            {!!d.gallery?.length && (
+              <div className="gal">
+                {d.gallery.map((m, i) => (
+                  <Media key={i} m={m} />
+                ))}
+              </div>
+            )}
+            {d.type === 'stay' && !!d.stay?.amenities?.length && (
+              <>
+                <h3 style={{ margin: '28px 0 12px' }}>{ui.amenities}</h3>
+                <div className="tags">
+                  {d.stay.amenities.map((a) => (
+                    <span key={a}>
+                      <Icon n={AMENITY[a]?.[0]} s={14} />
+                      {AMENITY[a]?.[1][locale]}
+                    </span>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+          <aside>
+            {rows.length > 0 && (
+              <dl className="fields" style={{ borderTop: 0, paddingTop: 0 }}>
+                {rows.map(([ic, k, v]) => (
+                  <React.Fragment key={k}>
+                    <dt><Icon n={ic} s={15} />{k}</dt>
+                    <dd>{v}</dd>
+                  </React.Fragment>
+                ))}
+              </dl>
+            )}
+            <div className="acts">
+              {dir && <a className="btn green" href={dir} target="_blank" rel="noreferrer"><Icon n="nav" s={17} />{ui.directions}</a>}
+              {wa && <a className="btn wa" href={wa} target="_blank" rel="noreferrer"><Icon n="chat" s={17} />{ui.whatsapp}</a>}
+              {tel && <a className="btn soft" href={tel}><Icon n="phone" s={17} />{ui.call}</a>}
+              {d.stay?.bookingUrl && <a className="btn" href={d.stay.bookingUrl} target="_blank" rel="noreferrer">{ui.book}</a>}
+            </div>
+            {d.type !== 'place' && (
+              <>
+                <h3 style={{ fontSize: 22 }}>{d.type === 'stay' ? ui.book : ui.contactTitle}</h3>
+                <RequestForm kind={d.type === 'stay' ? 'booking' : 'contact'} listingId={d.id} locale={locale} labels={ui} />
+              </>
+            )}
+            <Link className="more" href={`/${locale}/map`}><Icon n="map" s={16} /> {ui.mapLink}</Link>
+          </aside>
+        </div>
+      </section>
+    </>
+  )
+}

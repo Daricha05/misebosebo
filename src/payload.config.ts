@@ -1,0 +1,55 @@
+import { postgresAdapter } from '@payloadcms/db-postgres'
+import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import path from 'path'
+import { buildConfig } from 'payload'
+import { fr } from '@payloadcms/translations/languages/fr'
+import { en } from '@payloadcms/translations/languages/en'
+import sharp from 'sharp'
+import { fileURLToPath } from 'url'
+
+import { Users } from './collections/Users'
+import { Media } from './collections/Media'
+import { Artists, Categories, Events, Listings, Pages, Partners, Posts, Requests } from './collections/content'
+import { Footer, Header, Settings, UiLabels } from './globals'
+import { DEFAULT_LOCALE, LOCALES } from './i18n/locales'
+import { migrations } from './migrations'
+
+const filename = fileURLToPath(import.meta.url)
+const dirname = path.dirname(filename)
+
+export default buildConfig({
+  serverURL: process.env.NEXT_PUBLIC_SERVER_URL || '',
+  admin: {
+    user: Users.slug,
+    importMap: { baseDir: path.resolve(dirname) },
+    meta: { titleSuffix: ' — Misebosebo' },
+    livePreview: {
+      breakpoints: [
+        { label: 'Mobile', name: 'mobile', width: 390, height: 844 },
+        { label: 'Tablette', name: 'tablet', width: 820, height: 1180 },
+        { label: 'Desktop', name: 'desktop', width: 1440, height: 900 },
+      ],
+    },
+  },
+  // Interface d'administration en français (et anglais)
+  i18n: { supportedLanguages: { fr, en }, fallbackLanguage: 'fr' },
+  // Contenus en FR / EN / MG, avec repli sur le français si une traduction manque
+  localization: {
+    locales: LOCALES.map((l) => ({ code: l.code, label: l.label })),
+    defaultLocale: DEFAULT_LOCALE,
+    fallback: true,
+  },
+  collections: [Pages, Posts, Categories, Listings, Events, Artists, Partners, Media, Requests, Users],
+  globals: [Settings, Header, Footer, UiLabels],
+  editor: lexicalEditor(),
+  secret: process.env.PAYLOAD_SECRET || '',
+  typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
+  db: postgresAdapter({
+    pool: { connectionString: process.env.DATABASE_URL || '' },
+    // En développement le schéma est synchronisé automatiquement ; en production, utiliser les migrations.
+    push: process.env.NODE_ENV !== 'production',
+    // En production, les migrations versionnées s'exécutent au démarrage.
+    prodMigrations: migrations,
+  }),
+  sharp,
+})
