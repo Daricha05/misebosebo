@@ -3,8 +3,9 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { isLocale, type Locale } from '@/i18n/locales'
 import { ContentSM } from '@/services/content/ContentSM'
-import { getGlobals, getReadContext } from '@/utilities/data'
-import { AMENITY, EXPLORE, SUB_LABEL, TYPE_LABEL, subOf } from '@/i18n/dict'
+import { getGlobals, getReadContext, getTaxonomies } from '@/utilities/data'
+import { EXPLORE_SEGMENT } from '@/i18n/listingTypes'
+import { label, taxo } from '@/utilities/taxonomy'
 import { Icon, RichText } from '@/components/ui'
 import { LightboxGallery } from '@/components/gallery'
 import { FavButton } from '@/components/trip'
@@ -23,18 +24,17 @@ export async function generateMetadata({ params }: Props) {
   return l ? { title: l.meta?.title || l.title, description: l.meta?.description || l.excerpt } : {}
 }
 
-const SEG = Object.fromEntries(Object.entries(EXPLORE).map(([seg, t]) => [t, seg]))
-
 /** Fiche détaillée : restaurant, hébergement, activité, lieu ou artisan (champs conditionnels). */
 export default async function ListingPage({ params }: Props) {
   const { locale: raw, slug } = await params
   if (!isLocale(raw)) notFound()
   const locale = raw as Locale
-  const [{ uiMap: ui }, { user, draft }] = await Promise.all([getGlobals(locale), getReadContext()])
+  const [{ uiMap: ui }, { user, draft }, tax] = await Promise.all([getGlobals(locale), getReadContext(), getTaxonomies(locale)])
   const d = await ContentSM.listing(slug, { locale, user, draft })
   if (!d) notFound()
   const target = { collection: 'listings' as const, id: d.id }
-  const sub = subOf(d as never)
+  const sub = label(d.sub)
+  const typeLabel = tax.typeLabel[d.type]
   const tel = PhoneST.tel(d.phone)
   const wa = PhoneST.whatsapp(d.whatsapp || d.phone, d.title)
   const dir = directionsUrl(d.geo?.lat, d.geo?.lng)
@@ -55,13 +55,13 @@ export default async function ListingPage({ params }: Props) {
   return (
     <>
       <EditTargetMarker {...target} label={d.title} />
-      <PageHero image={d.cover} title={d.title} locale={locale} crumb={{ href: `/${locale}/explore/${SEG[d.type]}`, label: TYPE_LABEL[d.type][locale] }} />
+      <PageHero image={d.cover} title={d.title} locale={locale} crumb={{ href: `/${locale}/explore/${EXPLORE_SEGMENT[d.type]}`, label: typeLabel }} />
       <section className="band" style={{ paddingTop: 48 }}>
         <div className="in detail">
           <div>
             <p className="kick">
-              {TYPE_LABEL[d.type][locale]}
-              {sub ? ` · ${SUB_LABEL[d.type][sub]?.[locale]}` : ''}
+              {typeLabel}
+              {sub ? ` · ${sub}` : ''}
               {d.isDemo ? ` · ${ui.demoBadge}` : ''}
             </p>
             <E as="p" className="lead" value={d.excerpt} path="excerpt" target={target} multiline style={{ fontSize: 21, lineHeight: 1.5 }} />
@@ -71,12 +71,14 @@ export default async function ListingPage({ params }: Props) {
               <>
                 <h3 style={{ margin: '28px 0 12px' }}>{ui.amenities}</h3>
                 <div className="tags">
-                  {d.stay.amenities.map((a) => (
-                    <span key={a}>
-                      <Icon n={AMENITY[a]?.[0]} s={14} />
-                      {AMENITY[a]?.[1][locale]}
-                    </span>
-                  ))}
+                  {d.stay.amenities.map(taxo).map((a) =>
+                    a ? (
+                      <span key={a.id}>
+                        <Icon n={a.icon} s={14} />
+                        {a.label}
+                      </span>
+                    ) : null,
+                  )}
                 </div>
               </>
             )}

@@ -3,12 +3,14 @@ import Link from 'next/link'
 import type { Event, Listing, Media as MediaDoc, Page, Partner, Post } from '@/payload-types'
 import type { Locale } from '@/i18n/locales'
 import { ContentSM } from '@/services/content/ContentSM'
-import { TYPE_LABEL } from '@/i18n/dict'
+import { LISTING_TYPE_VALUES } from '@/i18n/listingTypes'
+import { getTaxonomies } from '@/utilities/data'
 import { Btn, formatDate, hrefOf, Icon, Media, RichText } from '@/components/ui'
 import { Editable as E, BlockFrame } from '@/components/edit/Editable'
 import { ListingCard } from '@/components/ListingCard'
 import { Checklist, MapView, ProgramTabs, RequestForm, type ProgramDay } from '@/components/client'
 import { LightboxGallery, Rail } from '@/components/gallery'
+import { SubmissionForm } from '@/components/submission'
 import { docPath } from '@/utilities/preview'
 import type { EditTarget } from '@/services/content/ContentSM'
 import type { User } from '@/payload-types'
@@ -21,7 +23,7 @@ type P<T extends Block['blockType']> = { b: B<T>; p: string; c: Ctx }
 const BLOCK_LABEL: Record<string, string> = {
   hero: 'Hero', textImage: 'Texte + image', categoryGrid: 'Catégories', listings: 'Fiches', iconCards: 'Cartes',
   featuredEvent: 'Événement', program: 'Programme', news: 'Actualités', gallery: 'Galerie', editorialRows: 'Rangées',
-  guide: 'Guide', partners: 'Partenaires', map: 'Carte', cta: 'Appel à l’action', contactForm: 'Formulaire', richContent: 'Texte',
+  guide: 'Guide', partners: 'Partenaires', map: 'Carte', cta: 'Appel à l’action', contactForm: 'Formulaire', submissionForm: 'Proposer un établissement', richContent: 'Texte',
 }
 
 const th = (t?: string | null) => (t && t !== 'light' ? ` t-${t}` : '')
@@ -480,11 +482,12 @@ async function Partners({ b, p, c }: P<'partners'>) {
 /* ------------------------------------------------------------------ map */
 async function MapBlock({ b, p, c }: P<'map'>) {
   const items = await ContentSM.listings({ locale: c.locale, draft: c.draft, user: c.user, withGeo: true, limit: 500 })
-  const types = b.types?.length ? b.types : Object.keys(TYPE_LABEL)
+  const types: string[] = b.types?.length ? b.types : LISTING_TYPE_VALUES
+  const tax = await getTaxonomies(c.locale)
   const points = items
     .filter((d) => types.includes(d.type) && d.geo?.lat != null && d.geo?.lng != null)
     .map((d) => ({ id: d.id, lat: d.geo!.lat!, lng: d.geo!.lng!, title: d.title, type: d.type, excerpt: d.excerpt, href: docPath('listings', d.slug, c.locale) }))
-  const labels = Object.fromEntries(types.map((t) => [t, TYPE_LABEL[t][c.locale]]))
+  const labels = Object.fromEntries(types.map((t) => [t, tax.typeLabel[t as keyof typeof tax.typeLabel] ?? t]))
   return (
     <section className={`band${th(b.theme)}`}>
       <div className="in">
@@ -528,6 +531,20 @@ function ContactForm({ b, p, c }: P<'contactForm'>) {
   )
 }
 
+/* ------------------------------------------------------- submissionForm */
+async function SubmissionFormBlock({ b, p, c }: P<'submissionForm'>) {
+  const tax = await getTaxonomies(c.locale)
+  const types = LISTING_TYPE_VALUES.map((value) => ({ value, label: tax.typeLabel[value] }))
+  return (
+    <section className={`band${th(b.theme)}`} id="proposer">
+      <div className="in" style={{ maxWidth: 820 }}>
+        <Head b={b} p={p} c={c} />
+        <SubmissionForm locale={c.locale} ui={c.ui} types={types} rightsText={b.rightsText || ''} successMessage={b.successMessage || c.ui.formSuccess} />
+      </div>
+    </section>
+  )
+}
+
 /* ---------------------------------------------------------- richContent */
 function RichContent({ b }: P<'richContent'>) {
   return (
@@ -556,6 +573,7 @@ const REGISTRY: { [K in Block['blockType']]: (props: P<K>) => React.ReactNode | 
   map: MapBlock,
   cta: Cta,
   contactForm: ContactForm,
+  submissionForm: SubmissionFormBlock,
   richContent: RichContent,
 }
 

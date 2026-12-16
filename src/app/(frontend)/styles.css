@@ -242,3 +242,8 @@ a{text-decoration-thickness:1px}
 /* ---- M1 : Mon voyage ---- */
 .fav-btn.on svg{fill:currentColor;color:var(--t)}
 @media(max-width:380px){.hd .ib{width:42px;height:42px}.tools{gap:2px}}
+/* ---- M2 : formulaire « Proposer mon établissement » ---- */
+.frow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:560px){.frow{grid-template-columns:1fr}}
+.form .chkl{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14.5px}.form .chkl input{width:20px;height:20px;padding:0;margin-top:2px;flex:none}
+.form [aria-invalid="true"]{border-color:var(--tx);box-shadow:0 0 0 2px color-mix(in srgb,var(--tx) 25%,transparent)}
+.form input[type=file]{padding:10px}

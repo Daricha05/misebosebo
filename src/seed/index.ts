@@ -65,7 +65,7 @@ async function run() {
     process.exit(0)
   }
   if (force) {
-    for (const c of ['pages', 'posts', 'listings', 'events', 'categories', 'partners', 'media'] as const) {
+    for (const c of ['pages', 'posts', 'listings', 'submissions', 'taxonomies', 'events', 'categories', 'partners', 'media'] as const) {
       await payload.delete({ collection: c, where: { id: { exists: true } } })
     }
   }
@@ -114,6 +114,9 @@ async function run() {
       trip: 'Mon voyage', tripEmpty: 'Touchez le cœur d’une fiche pour l’enregistrer ici et construire votre voyage.',
       tripAdd: 'Ajouter à mon voyage', tripAdded: 'Ajouté à mon voyage', tripRemoved: 'Retiré de mon voyage', tripShare: 'Partager mon voyage',
       tripCopied: 'Lien copié', tripShared: 'Voyage partagé', tripSaveAll: 'Tout ajouter à mon voyage', tripMine: 'Voir mon voyage',
+      formType: 'Type d’établissement', formBizName: 'Nom de l’établissement', formTown: 'Commune', formAddress: 'Adresse',
+      formDescription: 'Présentation (20 caractères min.)', formPhone: 'Téléphone', formWebsite: 'Site web ou page Facebook',
+      formPhotos: 'Photos (4 max., JPG / PNG / WebP, 4 Mo chacune)', formRequired: '* champs obligatoires',
     },
     en: {
       search: 'Search places, restaurants, activities…', viewDetails: 'View details', seeAll: 'See all', all: 'All', results: '{n} results', demoBadge: 'Demo',
@@ -129,6 +132,9 @@ async function run() {
       trip: 'My trip', tripEmpty: 'Tap the heart on any listing to save it here and build your trip.',
       tripAdd: 'Save to my trip', tripAdded: 'Saved to my trip', tripRemoved: 'Removed from my trip', tripShare: 'Share my trip',
       tripCopied: 'Link copied', tripShared: 'Shared trip', tripSaveAll: 'Save all to my trip', tripMine: 'See my trip',
+      formType: 'Type of business', formBizName: 'Business name', formTown: 'Town', formAddress: 'Address',
+      formDescription: 'Description (at least 20 characters)', formPhone: 'Phone', formWebsite: 'Website or Facebook page',
+      formPhotos: 'Photos (max. 4, JPG / PNG / WebP, 4 MB each)', formRequired: '* required fields',
     },
     mg: {
       search: 'Hitady toerana, fisakafoana, hetsika…', viewDetails: 'Jereo ny antsipiriany', seeAll: 'Jereo daholo', all: 'Rehetra', results: '{n} vokatra', demoBadge: 'Demo',
@@ -144,6 +150,9 @@ async function run() {
       trip: 'Ny diako', tripEmpty: 'Tsindrio ny fo eo amin’ny lisitra iray mba hitahirizana azy eto sy hananganana ny dianao.',
       tripAdd: 'Ampidiro ao amin’ny diako', tripAdded: 'Voatahiry ao amin’ny diako', tripRemoved: 'Nesorina tao amin’ny diako', tripShare: 'Zarao ny diako',
       tripCopied: 'Voadika ny rohy', tripShared: 'Dia nozaraina', tripSaveAll: 'Ampidiro daholo ao amin’ny diako', tripMine: 'Jereo ny diako',
+      formType: 'Karazana orinasa', formBizName: 'Anaran’ny toerana', formTown: 'Kaominina', formAddress: 'Adiresy',
+      formDescription: 'Famelabelarana (litera 20 farafahakeliny)', formPhone: 'Finday', formWebsite: 'Tranonkala na pejy Facebook',
+      formPhotos: 'Sary (4 farafahabetsany, JPG / PNG / WebP, 4 Mo avy)', formRequired: '* tsy maintsy fenoina',
     },
   }
   for (const l of LANGS) await payload.updateGlobal({ slug: 'ui-labels', locale: l, data: ui[l] })
@@ -225,12 +234,25 @@ async function run() {
     for (const l of ['en', 'mg'] as const) await payload.update({ collection: 'posts', id: doc.id, locale: l, data: { title: p.t[l], excerpt: p.ex[l], content: para(p.ex[l]), _status: 'published' } })
   }
 
+  /* --- taxonomies : libellés des types, sous-catégories, équipements (éditables dans l'admin) --- */
+  const TAXO = read<{ kind: 'type' | 'sub' | 'amenity'; key: string; listingType?: string; icon?: string; label: L3 }[]>('taxonomies.json')
+  const taxId: Record<string, number> = {}
+  for (const [order, t] of TAXO.entries()) {
+    const doc = await payload.create({
+      collection: 'taxonomies',
+      locale: 'fr',
+      data: { kind: t.kind, key: t.key, label: t.label.fr, order, ...(t.listingType ? { listingType: t.listingType as never } : {}), ...(t.kind === 'amenity' && t.icon ? { icon: t.icon as never } : {}) },
+    })
+    for (const l of ['en', 'mg'] as const) await payload.update({ collection: 'taxonomies', id: doc.id, locale: l, data: { label: t.label[l] } })
+    taxId[`${t.kind}:${t.listingType ?? ''}:${t.key}`] = doc.id
+  }
+
   /* --- annuaire (fiches fictives) --- */
   const REL: Record<string, string[]> = { place: ['shore', 'river', 'hamlet'], restaurant: ['dishes', 'market', 'terrace'], stay: ['bungalow', 'resort', 'house'], activity: ['river', 'hike', 'race'], artisan: ['weave', 'shop', 'craft'] }
   for (const it of LISTINGS) {
     const extra = (l: Lang) => ({
       ...(it.type === 'restaurant' ? { restaurant: { hours: it.hours, priceRange: it.price as '1' | '2' | '3' } } : {}),
-      ...(it.type === 'stay' ? { stay: { amenities: it.amenities as never, currency: 'MGA' as const } } : {}),
+      ...(it.type === 'stay' ? { stay: { amenities: (it.amenities ?? []).map((a) => taxId[`amenity::${a}`]).filter(Boolean), currency: 'MGA' as const } } : {}),
       ...(it.type === 'activity' ? { activity: { duration: it.duration?.[l], provider: '' } } : {}),
     })
     const doc = await payload.create({
@@ -242,7 +264,7 @@ async function run() {
         generateSlug: false,
         excerpt: it.excerpt.fr,
         type: it.type as never,
-        [`${it.type}Sub`]: it.sub,
+        sub: taxId[`sub:${it.type}:${it.sub}`],
         cover: M(it.img),
         gallery: REL[it.type].filter((k) => k !== it.img).slice(0, 2).map(M),
         town: 'Fitovinagny',
@@ -325,6 +347,43 @@ async function run() {
     }
   })
 
+  const PROPOSE: Record<Lang, { t: string; p: string; k: string; ft: string; fi: string; rights: string; ok: string }> = {
+    fr: {
+      t: 'Proposer mon établissement',
+      p: 'Restaurant, hébergement, activité, artisan ou lieu à visiter : faites connaître votre adresse aux voyageurs qui découvrent Fitovinagny.',
+      k: 'Annuaire',
+      ft: 'Présentez votre établissement',
+      fi: 'L’équipe Misebosebo vérifie chaque proposition et vous recontacte avant toute publication. L’inscription est gratuite.',
+      rights: 'Je certifie détenir les droits sur ces photos et l’accord des personnes reconnaissables.',
+      ok: 'Merci ! Votre proposition a bien été reçue. Nous vous recontacterons avant toute publication.',
+    },
+    en: {
+      t: 'List my business',
+      p: 'Restaurant, accommodation, activity, artisan or place to visit: introduce your address to travellers discovering Fitovinagny.',
+      k: 'Directory',
+      ft: 'Tell us about your business',
+      fi: 'The Misebosebo team reviews every submission and contacts you before anything is published. Listing is free.',
+      rights: 'I confirm that I own the rights to these photos and have the consent of anyone recognisable.',
+      ok: 'Thank you! Your submission has been received. We will contact you before anything is published.',
+    },
+    mg: {
+      t: 'Hampiditra ny toerako',
+      p: 'Fisakafoana, fandriana, hetsika, mpanao asa tanana na toerana tsidihina: ampahafantaro ny mpandeha mitsidika an’i Fitovinagny ny toeranao.',
+      k: 'Lisitra',
+      ft: 'Ampahafantaro anay ny toeranao',
+      fi: 'Hamarinin’ny ekipan’i Misebosebo ny fangatahana tsirairay ary hifandray aminao izahay alohan’ny famoahana. Maimaim-poana.',
+      rights: 'Manamarina aho fa ahy ny zon’ireo sary ireo ary nanaiky ireo olona hita ao.',
+      ok: 'Misaotra! Voaray ny fangatahanao. Hifandray aminao izahay alohan’ny famoahana.',
+    },
+  }
+  const propose = await createPage('proposer', (l) => ({
+    title: PROPOSE[l].t,
+    layout: [
+      { blockType: 'hero', size: 'page', kicker: PROPOSE[l].k, title: PROPOSE[l].t, text: PROPOSE[l].p, image: M('shop') },
+      { blockType: 'submissionForm', title: PROPOSE[l].ft, intro: PROPOSE[l].fi, rightsText: PROPOSE[l].rights, successMessage: PROPOSE[l].ok },
+    ],
+  }))
+
   await createPage('home', (l) => {
     const h = T[l].home
     const catLink: Record<string, object> = {
@@ -377,7 +436,7 @@ async function run() {
     copyright: T[l].foot.copy,
     columns: [
       { title: T[l].foot.h[0], links: ['explore/places', 'explore/restaurants', 'explore/stays', 'explore/activities', 'explore/artisans'].map((r, i) => ({ link: route(r, [T[l].nav.places, T[l].nav.food, T[l].nav.stay, T[l].nav.activities, T[l].nav.crafts][i]) })) },
-      { title: T[l].foot.h[1], links: [{ link: pageLink(guide, T[l].nav.guide) }, { link: route('map', T[l].nav.map) }, { link: pageLink(festival, T[l].nav.festival) }, { link: route('news', ui[l].news) }] },
+      { title: T[l].foot.h[1], links: [{ link: pageLink(guide, T[l].nav.guide) }, { link: route('map', T[l].nav.map) }, { link: pageLink(festival, T[l].nav.festival) }, { link: route('news', ui[l].news) }, { link: pageLink(propose, PROPOSE[l].t) }] },
     ],
   })
   const footer = await payload.updateGlobal({ slug: 'footer', locale: 'fr', data: foot('fr') as never })

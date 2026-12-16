@@ -5,7 +5,7 @@
 import config from '@payload-config'
 import { getPayload, type CollectionSlug, type GlobalSlug, type Where } from 'payload'
 import type { Locale } from '@/i18n/locales'
-import type { Event, Listing, Page, Partner, Post, User } from '@/payload-types'
+import type { Event, Listing, Page, Partner, Post, Taxonomy, User } from '@/payload-types'
 
 export const getPayloadClient = () => getPayload({ config })
 
@@ -40,12 +40,12 @@ export const ContentSM = {
   },
 
   async listings(
-    o: Opts & { type?: Listing['type']; sub?: string; q?: string; featured?: boolean; ids?: number[]; limit?: number; withGeo?: boolean },
+    o: Opts & { type?: Listing['type']; subId?: number; q?: string; featured?: boolean; ids?: number[]; limit?: number; withGeo?: boolean },
   ): Promise<Listing[]> {
     const payload = await getPayloadClient()
     const and: Where[] = []
     if (o.type) and.push({ type: { equals: o.type } })
-    if (o.type && o.sub) and.push({ [`${o.type}Sub`]: { equals: o.sub } })
+    if (o.subId) and.push({ sub: { equals: o.subId } })
     if (o.featured) and.push({ featured: { equals: true } })
     if (o.ids?.length) and.push({ id: { in: o.ids } })
     if (o.withGeo) and.push({ 'geo.lat': { exists: true } }, { 'geo.lng': { exists: true } })
@@ -90,6 +90,12 @@ export const ContentSM = {
     const payload = await getPayloadClient()
     const r = await payload.find({ collection: 'events', where: { slug: { equals: slug } }, depth: 2, limit: 1, ...readOpts(o) })
     return r.docs[0] ?? null
+  },
+
+  /** Types (libellés), sous-catégories et équipements, triés par ordre. */
+  async taxonomies(locale: Locale): Promise<Taxonomy[]> {
+    const payload = await getPayloadClient()
+    return (await payload.find({ collection: 'taxonomies', locale, fallbackLocale: 'fr', sort: ['order', 'label'], limit: 500, depth: 0 })).docs
   },
 
   async partners(): Promise<Partner[]> {

@@ -1,5 +1,7 @@
 import * as migration_20261216_084613_initial from './20261216_084613_initial';
 import * as migration_20261216_102259_m1_search from './20261216_102259_m1_search';
+import * as migration_20261216_105214_m2_annuaire_ajouts from './20261216_105214_m2_annuaire_ajouts';
+import * as migration_20261216_105239_m2_annuaire_nettoyage from './20261216_105239_m2_annuaire_nettoyage';
 
 export const migrations = [
   {
@@ -10,6 +12,16 @@ export const migrations = [
   {
     up: migration_20261216_102259_m1_search.up,
     down: migration_20261216_102259_m1_search.down,
-    name: '20261216_102259_m1_search'
+    name: '20261216_102259_m1_search',
+  },
+  {
+    up: migration_20261216_105214_m2_annuaire_ajouts.up,
+    down: migration_20261216_105214_m2_annuaire_ajouts.down,
+    name: '20261216_105214_m2_annuaire_ajouts',
+  },
+  {
+    up: migration_20261216_105239_m2_annuaire_nettoyage.up,
+    down: migration_20261216_105239_m2_annuaire_nettoyage.down,
+    name: '20261216_105239_m2_annuaire_nettoyage'
   },
 ];

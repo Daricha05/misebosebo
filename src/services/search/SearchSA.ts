@@ -2,7 +2,7 @@
  * SearchSA — Service Applicatif : validation de la requête, mise en forme des résultats groupés.
  */
 import { isLocale } from '@/i18n/locales'
-import { TYPE_LABEL } from '@/i18n/dict'
+import { ContentSM } from '@/services/content/ContentSM'
 import type { Media } from '@/payload-types'
 import { docPath } from '@/utilities/preview'
 import { normalize } from '@/utilities/text'
@@ -22,7 +22,8 @@ export const SearchSA = {
     const term = normalize(String(q ?? '').slice(0, MAX))
     if (term.length < MIN) return []
     const words = [...new Set(term.split(' '))].slice(0, 6)
-    const docs = await SearchSM.find(words, locale, 40)
+    const [docs, taxonomies] = await Promise.all([SearchSM.find(words, locale, 40), ContentSM.taxonomies(locale)])
+    const typeLabel = (t: string) => taxonomies.find((x) => x.kind === 'type' && x.key === t)?.label ?? ''
 
     const groups = new Map<SearchKind, SearchHit[]>()
     for (const d of docs) {
@@ -34,7 +35,7 @@ export const SearchSA = {
         id: `${kind}-${typeof d.doc.value === 'object' ? d.doc.value.id : d.doc.value}`,
         title: d.title,
         href: docPath(kind, d.slug, locale),
-        meta: kind === 'listings' ? TYPE_LABEL[type]?.[locale] ?? '' : (d.excerpt ?? '').slice(0, 90),
+        meta: kind === 'listings' ? typeLabel(type) : (d.excerpt ?? '').slice(0, 90),
         img: cover?.sizes?.thumb?.url || cover?.url || null,
         isDemo: Boolean(d.isDemo),
       }

@@ -7,6 +7,10 @@ const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
+  experimental: {
+    // Formulaire « Proposer mon établissement » : 4 photos de 4 Mo max. (contrôlées par SubmissionSA) + marge multipart
+    serverActions: { bodySizeLimit: '17mb' },
+  },
   images: {
     localPatterns: [
       {

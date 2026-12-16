@@ -156,6 +156,16 @@ const ui: [string, string, string][] = [
   ['tripShared', 'Mon voyage : titre d’un voyage partagé', 'Voyage partagé'],
   ['tripSaveAll', 'Mon voyage : tout enregistrer (voyage partagé)', 'Tout ajouter à mon voyage'],
   ['tripMine', 'Mon voyage : revenir à ma liste', 'Voir mon voyage'],
+  // Proposer mon établissement
+  ['formType', 'Proposition : type d’établissement', 'Type d’établissement'],
+  ['formBizName', 'Proposition : nom de l’établissement', 'Nom de l’établissement'],
+  ['formTown', 'Proposition : commune', 'Commune'],
+  ['formAddress', 'Proposition : adresse', 'Adresse'],
+  ['formDescription', 'Proposition : description', 'Présentation (20 caractères min.)'],
+  ['formPhone', 'Proposition : téléphone', 'Téléphone'],
+  ['formWebsite', 'Proposition : site web', 'Site web ou page Facebook'],
+  ['formPhotos', 'Proposition : photos', 'Photos (4 max., JPG / PNG / WebP, 4 Mo chacune)'],
+  ['formRequired', 'Mention « champs obligatoires »', '* champs obligatoires'],
 ]
 
 export const UiLabels: GlobalConfig = {

@@ -1,0 +1,412 @@
+[
+ {
+  "kind": "type",
+  "key": "place",
+  "icon": "mountain",
+  "label": {
+   "fr": "Lieux",
+   "en": "Places",
+   "mg": "Toerana"
+  }
+ },
+ {
+  "kind": "type",
+  "key": "restaurant",
+  "icon": "utensils",
+  "label": {
+   "fr": "Restaurants",
+   "en": "Restaurants",
+   "mg": "Fisakafoana"
+  }
+ },
+ {
+  "kind": "type",
+  "key": "stay",
+  "icon": "bed",
+  "label": {
+   "fr": "Hébergements",
+   "en": "Stays",
+   "mg": "Fandriana"
+  }
+ },
+ {
+  "kind": "type",
+  "key": "activity",
+  "icon": "compass",
+  "label": {
+   "fr": "Activités",
+   "en": "Activities",
+   "mg": "Hetsika"
+  }
+ },
+ {
+  "kind": "type",
+  "key": "artisan",
+  "icon": "scissors",
+  "label": {
+   "fr": "Artisans",
+   "en": "Artisans",
+   "mg": "Mpanao asa tanana"
+  }
+ },
+ {
+  "kind": "sub",
+  "listingType": "place",
+  "key": "beach",
+  "label": {
+   "fr": "Plages",
+   "en": "Beaches",
+   "mg": "Morontsiraka"
+  }
+ },
+ {
+  "kind": "sub",
+  "listingType": "place",
+  "key": "water",
+  "label": {
+   "fr": "Voies d’eau",
+   "en": "Waterways",
+   "mg": "Lakandrano"
+  }
+ },
+ {
+  "kind": "sub",
+  "listingType": "place",
+  "key": "village",
+  "label": {
+   "fr": "Villages",
+   "en": "Villages",
+   "mg": "Tanàna"
+  }
+ },
+ {
+  "kind": "sub",
+  "listingType": "place",
+  "key": "nature",
+  "label": {
+   "fr": "Nature",
+   "en": "Nature",
+   "mg": "Natiora"
+  }
+ },
+ {
+  "kind": "sub",
+  "listingType": "place",
+  "key": "heritage",
+  "label": {
+   "fr": "Patrimoine",
+   "en": "Heritage",
+   "mg": "Lova"
+  }
+ },
+ {
+  "kind": "sub",
+  "listingType": "place",
+  "key": "view",
+  "label": {
+   "fr": "Points de vue",
+   "en": "Viewpoints",
+   "mg": "Fijerena"
+  }
+ },
+ {
+  "kind": "sub",
+  "listingType": "restaurant",
+  "key": "seafood",
+  "label": {
+   "fr": "Poissons & fruits de mer",
+   "en": "Fish & seafood",
+   "mg": "Hazandrano"
+  }
+ },
+ {
+  "kind": "sub",
+  "listingType": "restaurant",
+  "key": "malagasy",
+  "label": {
+   "fr": "Cuisine malgache",
+   "en": "Malagasy cuisine",
+   "mg": "Nahandro malagasy"
+  }
+ },
+ {
+  "kind": "sub",
+  "listingType": "restaurant",
+  "key": "street",
+  "label": {
+   "fr": "Gargotes",
+   "en": "Local eateries",
+   "mg": "Hotely madinika"
+  }
+ },
+ {
+  "kind": "sub",
+  "listingType": "restaurant",
+  "key": "cafe",
+  "label": {
+   "fr": "Cafés",
+   "en": "Cafés",
+   "mg": "Kafe"
+  }
+ },
+ {
+  "kind": "sub",
+  "listingType": "stay",
+  "key": "hotel",
+  "label": {
+   "fr": "Hôtels",
+   "en": "Hotels",
+   "mg": "Hotely"
+  }
+ },
+ {
+  "kind": "sub",
+  "listingType": "stay",
+  "key": "lodge",
+  "label": {
+   "fr": "Lodges",
+   "en": "Lodges",
+   "mg": "Lodge"
+  }
+ },
+ {
+  "kind": "sub",
+  "listingType": "stay",
+  "key": "guest",
+  "label": {
+   "fr": "Chambres d’hôtes",
+   "en": "Guesthouses",
+   "mg": "Trano fandraisam-bahiny"
+  }
+ },
+ {
+  "kind": "sub",
+  "listingType": "stay",
+  "key": "home",
+  "label": {
+   "fr": "Maisons d’accueil",
+   "en": "Homestays",
+   "mg": "Fandraisana an-tokantrano"
+  }
+ },
+ {
+  "kind": "sub",
+  "listingType": "stay",
+  "key": "unusual",
+  "label": {
+   "fr": "Insolites",
+   "en": "Unusual stays",
+   "mg": "Tsy mahazatra"
+  }
+ },
+ {
+  "kind": "sub",
+  "listingType": "activity",
+  "key": "excursion",
+  "label": {
+   "fr": "Excursions",
+   "en": "Excursions",
+   "mg": "Fitsangatsanganana"
+  }
+ },
+ {
+  "kind": "sub",
+  "listingType": "activity",
+  "key": "hike",
+  "label": {
+   "fr": "Randonnées",
+   "en": "Hikes",
+   "mg": "Dia an-tongotra"
+  }
+ },
+ {
+  "kind": "sub",
+  "listingType": "activity",
+  "key": "nature",
+  "label": {
+   "fr": "Découvertes nature",
+   "en": "Nature",
+   "mg": "Natiora"
+  }
+ },
+ {
+  "kind": "sub",
+  "listingType": "activity",
+  "key": "water",
+  "label": {
+   "fr": "Activités nautiques",
+   "en": "Water activities",
+   "mg": "An-drano"
+  }
+ },
+ {
+  "kind": "sub",
+  "listingType": "activity",
+  "key": "culture",
+  "label": {
+   "fr": "Découverte culturelle",
+   "en": "Culture",
+   "mg": "Kolontsaina"
+  }
+ },
+ {
+  "kind": "sub",
+  "listingType": "activity",
+  "key": "guided",
+  "label": {
+   "fr": "Visites guidées",
+   "en": "Guided tours",
+   "mg": "Fitsidihana voatarika"
+  }
+ },
+ {
+  "kind": "sub",
+  "listingType": "activity",
+  "key": "craft",
+  "label": {
+   "fr": "Expériences artisanales",
+   "en": "Craft experiences",
+   "mg": "Asa tanana"
+  }
+ },
+ {
+  "kind": "sub",
+  "listingType": "artisan",
+  "key": "weaving",
+  "label": {
+   "fr": "Tissage",
+   "en": "Weaving",
+   "mg": "Tenona"
+  }
+ },
+ {
+  "kind": "sub",
+  "listingType": "artisan",
+  "key": "paper",
+  "label": {
+   "fr": "Papier",
+   "en": "Paper",
+   "mg": "Taratasy"
+  }
+ },
+ {
+  "kind": "sub",
+  "listingType": "artisan",
+  "key": "basket",
+  "label": {
+   "fr": "Vannerie",
+   "en": "Basketry",
+   "mg": "Harona"
+  }
+ },
+ {
+  "kind": "sub",
+  "listingType": "artisan",
+  "key": "wood",
+  "label": {
+   "fr": "Bois",
+   "en": "Woodwork",
+   "mg": "Hazo"
+  }
+ },
+ {
+  "kind": "amenity",
+  "key": "wifi",
+  "icon": "wifi",
+  "label": {
+   "fr": "Wi-Fi",
+   "en": "Wi-Fi",
+   "mg": "Wi-Fi"
+  }
+ },
+ {
+  "kind": "amenity",
+  "key": "resto",
+  "icon": "utensils",
+  "label": {
+   "fr": "Restaurant",
+   "en": "Restaurant",
+   "mg": "Fisakafoana"
+  }
+ },
+ {
+  "kind": "amenity",
+  "key": "parking",
+  "icon": "car",
+  "label": {
+   "fr": "Parking",
+   "en": "Parking",
+   "mg": "Fijanonan’ny fiara"
+  }
+ },
+ {
+  "kind": "amenity",
+  "key": "garden",
+  "icon": "leaf",
+  "label": {
+   "fr": "Jardin",
+   "en": "Garden",
+   "mg": "Zaridaina"
+  }
+ },
+ {
+  "kind": "amenity",
+  "key": "beach",
+  "icon": "waves",
+  "label": {
+   "fr": "Accès plage",
+   "en": "Beach access",
+   "mg": "Akaiky ny morontsiraka"
+  }
+ },
+ {
+  "kind": "amenity",
+  "key": "shuttle",
+  "icon": "bus",
+  "label": {
+   "fr": "Navette",
+   "en": "Transfer",
+   "mg": "Fitaterana"
+  }
+ },
+ {
+  "kind": "amenity",
+  "key": "guide",
+  "icon": "compass",
+  "label": {
+   "fr": "Guide local",
+   "en": "Local guide",
+   "mg": "Mpitarika eto an-toerana"
+  }
+ },
+ {
+  "kind": "amenity",
+  "key": "view",
+  "icon": "sun",
+  "label": {
+   "fr": "Vue sur l’eau",
+   "en": "Water view",
+   "mg": "Mijery rano"
+  }
+ },
+ {
+  "kind": "amenity",
+  "key": "fan",
+  "icon": "sun",
+  "label": {
+   "fr": "Ventilateur",
+   "en": "Fan",
+   "mg": "Vantilatera"
+  }
+ },
+ {
+  "kind": "amenity",
+  "key": "ac",
+  "icon": "sun",
+  "label": {
+   "fr": "Climatisation",
+   "en": "Air conditioning",
+   "mg": "Fampangatsiahana"
+  }
+ }
+]

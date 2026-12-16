@@ -11,6 +11,8 @@ import { fileURLToPath } from 'url'
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Artists, Categories, Events, Listings, Pages, Partners, Posts, Requests } from './collections/content'
+import { Submissions } from './collections/Submissions'
+import { Taxonomies } from './collections/Taxonomies'
 import { Footer, Header, Settings, UiLabels } from './globals'
 import { DEFAULT_LOCALE, LOCALES } from './i18n/locales'
 import { migrations } from './migrations'
@@ -41,7 +43,7 @@ export default buildConfig({
     defaultLocale: DEFAULT_LOCALE,
     fallback: true,
   },
-  collections: [Pages, Posts, Categories, Listings, Events, Artists, Partners, Media, Requests, Users],
+  collections: [Pages, Posts, Categories, Listings, Taxonomies, Submissions, Events, Artists, Partners, Media, Requests, Users],
   globals: [Settings, Header, Footer, UiLabels],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

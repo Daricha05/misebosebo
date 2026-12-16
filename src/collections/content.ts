@@ -1,10 +1,11 @@
-import type { CollectionConfig, Field } from 'payload'
-import { slugField } from 'payload'
+import type { CollectionBeforeChangeHook, CollectionConfig, Field } from 'payload'
+import { slugField, ValidationError } from 'payload'
 import { anyone, editors, editorsOrOwnDocs, publishedOrStaff, staff } from '@/access/roles'
 import { ALL_BLOCKS } from '@/blocks/config'
 import { demoFlag } from '@/fields'
 import { contributorsSaveDrafts, setAuthor, setPublishedAt } from '@/hooks/contentHooks'
 import { previewUrl } from '@/utilities/preview'
+import { LISTING_TYPES } from '@/i18n/listingTypes'
 
 const seoFields: Field = {
   name: 'meta',
@@ -90,55 +91,23 @@ export const Posts: CollectionConfig = {
 }
 
 /* ------------------------------------------- Listings (annuaire / ACF-like) */
-export const LISTING_TYPES = [
-  { label: 'Lieu à découvrir', value: 'place' },
-  { label: 'Restaurant', value: 'restaurant' },
-  { label: 'Hébergement', value: 'stay' },
-  { label: 'Activité', value: 'activity' },
-  { label: 'Artisan', value: 'artisan' },
-] as const
-
-export const SUBTYPES: Record<string, { label: string; value: string }[]> = {
-  place: [
-    { label: 'Plage', value: 'beach' },
-    { label: 'Voie d’eau', value: 'water' },
-    { label: 'Village', value: 'village' },
-    { label: 'Nature', value: 'nature' },
-    { label: 'Patrimoine', value: 'heritage' },
-    { label: 'Point de vue', value: 'view' },
-  ],
-  restaurant: [
-    { label: 'Poissons & fruits de mer', value: 'seafood' },
-    { label: 'Cuisine malgache', value: 'malagasy' },
-    { label: 'Gargote / hotely', value: 'street' },
-    { label: 'Café', value: 'cafe' },
-  ],
-  stay: [
-    { label: 'Hôtel', value: 'hotel' },
-    { label: 'Lodge', value: 'lodge' },
-    { label: 'Chambre d’hôtes', value: 'guest' },
-    { label: 'Maison d’accueil', value: 'home' },
-    { label: 'Insolite', value: 'unusual' },
-  ],
-  activity: [
-    { label: 'Excursion', value: 'excursion' },
-    { label: 'Randonnée', value: 'hike' },
-    { label: 'Découverte nature', value: 'nature' },
-    { label: 'Activité nautique', value: 'water' },
-    { label: 'Découverte culturelle', value: 'culture' },
-    { label: 'Visite guidée', value: 'guided' },
-    { label: 'Expérience artisanale', value: 'craft' },
-  ],
-  artisan: [
-    { label: 'Tissage', value: 'weaving' },
-    { label: 'Papier', value: 'paper' },
-    { label: 'Vannerie', value: 'basket' },
-    { label: 'Bois', value: 'wood' },
-  ],
-}
-
-const when = (type: string) => (_: unknown, sibling: Record<string, unknown>) => sibling?.type === type
 const whenData = (type: string) => (data: Record<string, unknown>) => data?.type === type
+
+/** Le filtre de l'admin ne suffit pas (API, import, brouillons non validés) : la sous-catégorie doit appartenir au type. */
+const checkSubMatchesType: CollectionBeforeChangeHook = async ({ data, originalDoc, req }) => {
+  const sub = data.sub === undefined ? originalDoc?.sub : data.sub
+  const subId = sub && typeof sub === 'object' ? sub.id : sub
+  if (!subId) return data
+  const type = data.type ?? originalDoc?.type
+  const t = await req.payload.findByID({ collection: 'taxonomies', id: subId, depth: 0, req, disableErrors: true })
+  if (!t || t.kind !== 'sub' || t.listingType !== type) {
+    throw new ValidationError({
+      collection: 'listings',
+      errors: [{ path: 'sub', message: 'Cette sous-catégorie n’appartient pas au type de la fiche.' }],
+    })
+  }
+  return data
+}
 
 export const Listings: CollectionConfig = {
   slug: 'listings',
@@ -153,7 +122,7 @@ export const Listings: CollectionConfig = {
   },
   access: { read: publishedOrStaff, create: staff, update: editorsOrOwnDocs, delete: editors },
   versions: drafts,
-  hooks: { beforeChange: [setAuthor, contributorsSaveDrafts] },
+  hooks: { beforeChange: [checkSubMatchesType, setAuthor, contributorsSaveDrafts] },
   fields: [
     { name: 'title', type: 'text', localized: true, required: true },
     slugField({ useAsSlug: 'title' }),
@@ -161,16 +130,18 @@ export const Listings: CollectionConfig = {
       type: 'row',
       fields: [
         { name: 'type', type: 'select', required: true, options: [...LISTING_TYPES], admin: { width: '50%' } },
-        // Sous-catégorie conditionnelle selon le type (comme les « conditional logic » d'ACF)
-        ...Object.entries(SUBTYPES).map(
-          ([type, options]): Field => ({
-            name: `${type}Sub`,
-            label: 'Sous-catégorie',
-            type: 'select',
-            options,
-            admin: { width: '50%', condition: when(type) },
+        // Sous-catégorie : seules celles du type choisi sont proposées (collection « Taxonomies »)
+        {
+          name: 'sub',
+          label: 'Sous-catégorie',
+          type: 'relationship',
+          relationTo: 'taxonomies',
+          filterOptions: ({ siblingData }) => ({
+            kind: { equals: 'sub' },
+            ...((siblingData as { type?: string })?.type ? { listingType: { equals: (siblingData as { type: string }).type } } : {}),
           }),
-        ),
+          admin: { width: '50%', condition: (_, sibling) => Boolean(sibling?.type) },
+        },
       ],
     },
     {
@@ -193,7 +164,7 @@ export const Listings: CollectionConfig = {
             {
               name: 'geo',
               type: 'group',
-              admin: { description: 'Coordonnées réelles uniquement (compatibles Mapbox).' },
+              admin: { description: 'Coordonnées réelles et vérifiées uniquement : cliquez sur la carte ou saisissez-les.' },
               fields: [
                 {
                   type: 'row',
@@ -201,6 +172,11 @@ export const Listings: CollectionConfig = {
                     { name: 'lat', type: 'number', min: -90, max: 90 },
                     { name: 'lng', type: 'number', min: -180, max: 180 },
                   ],
+                },
+                {
+                  name: 'picker',
+                  type: 'ui',
+                  admin: { components: { Field: '/components/admin/GeoPickerField#GeoPickerField' } },
                 },
               ],
             },
@@ -253,20 +229,10 @@ export const Listings: CollectionConfig = {
                 {
                   name: 'amenities',
                   label: 'Équipements',
-                  type: 'select',
+                  type: 'relationship',
+                  relationTo: 'taxonomies',
                   hasMany: true,
-                  options: [
-                    { label: 'Wi-Fi', value: 'wifi' },
-                    { label: 'Restaurant', value: 'resto' },
-                    { label: 'Parking', value: 'parking' },
-                    { label: 'Jardin', value: 'garden' },
-                    { label: 'Accès plage', value: 'beach' },
-                    { label: 'Navette', value: 'shuttle' },
-                    { label: 'Guide local', value: 'guide' },
-                    { label: 'Vue sur l’eau', value: 'view' },
-                    { label: 'Ventilateur', value: 'fan' },
-                    { label: 'Climatisation', value: 'ac' },
-                  ],
+                  filterOptions: { kind: { equals: 'amenity' } },
                 },
                 {
                   type: 'row',

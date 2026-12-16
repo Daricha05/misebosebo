@@ -346,6 +346,23 @@ export const ContactFormBlock: Block = {
   ],
 }
 
+export const SubmissionFormBlock: Block = {
+  slug: 'submissionForm',
+  labels: { singular: 'Formulaire « Proposer mon établissement »', plural: 'Formulaires « Proposer mon établissement »' },
+  fields: [
+    themeField,
+    ...sectionHeading(),
+    {
+      name: 'rightsText',
+      label: 'Texte de la case « droits sur les photos »',
+      type: 'text',
+      localized: true,
+      defaultValue: 'Je certifie détenir les droits sur ces photos et l’accord des personnes reconnaissables.',
+    },
+    { name: 'successMessage', label: 'Message après envoi', type: 'text', localized: true },
+  ],
+}
+
 export const RichContentBlock: Block = {
   slug: 'richContent',
   labels: { singular: 'Texte libre', plural: 'Textes libres' },
@@ -368,5 +385,6 @@ export const ALL_BLOCKS: Block[] = [
   MapBlock,
   CtaBlock,
   ContactFormBlock,
+  SubmissionFormBlock,
   RichContentBlock,
 ]

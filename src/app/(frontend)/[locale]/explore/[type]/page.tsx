@@ -3,8 +3,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { isLocale, type Locale } from '@/i18n/locales'
 import { ContentSM } from '@/services/content/ContentSM'
-import { getGlobals, getReadContext } from '@/utilities/data'
-import { EXPLORE, SUB_LABEL, TYPE_LABEL } from '@/i18n/dict'
+import { getGlobals, getReadContext, getTaxonomies } from '@/utilities/data'
+import { EXPLORE } from '@/i18n/listingTypes'
 import { ListingCard } from '@/components/ListingCard'
 import { Icon } from '@/components/ui'
 import type { Listing } from '@/payload-types'
@@ -14,7 +14,7 @@ type Props = { params: Promise<{ locale: string; type: string }>; searchParams: 
 
 export async function generateMetadata({ params }: Props) {
   const { locale, type } = await params
-  return isLocale(locale) && EXPLORE[type] ? { title: TYPE_LABEL[EXPLORE[type]][locale] } : {}
+  return isLocale(locale) && EXPLORE[type] ? { title: (await getTaxonomies(locale)).typeLabel[EXPLORE[type]] } : {}
 }
 
 /** Annuaire filtrable (rendu serveur : fonctionne sans JavaScript, idéal sur mobile et réseau lent). */
@@ -24,9 +24,11 @@ export default async function Explore({ params, searchParams }: Props) {
   if (!isLocale(raw) || !type) notFound()
   const locale = raw as Locale
   const { sub, q } = await searchParams
-  const [{ uiMap }, { user, draft }] = await Promise.all([getGlobals(locale), getReadContext()])
-  const validSub = sub && SUB_LABEL[type][sub] ? sub : undefined
-  const items = await ContentSM.listings({ locale, user, draft, type, sub: validSub, q: q?.slice(0, 80) })
+  const [{ uiMap }, { user, draft }, tax] = await Promise.all([getGlobals(locale), getReadContext(), getTaxonomies(locale)])
+  const subs = tax.subs[type]
+  const current = sub ? subs.find((s) => s.key === sub) : undefined
+  const validSub = current?.key
+  const items = await ContentSM.listings({ locale, user, draft, type, subId: current?.id, q: q?.slice(0, 80) })
   const all = await ContentSM.listings({ locale, user, draft, type, limit: 1 })
   const cover = items[0]?.cover ?? all[0]?.cover
   const base = `/${locale}/explore/${seg}`
@@ -39,7 +41,7 @@ export default async function Explore({ params, searchParams }: Props) {
   }
   return (
     <>
-      <PageHero image={cover} title={TYPE_LABEL[type][locale]} locale={locale} />
+      <PageHero image={cover} title={tax.typeLabel[type]} locale={locale} />
       <section className="band" style={{ paddingTop: 40 }}>
         <div className="in">
           <form className="tbar" action={base}>
@@ -54,9 +56,9 @@ export default async function Explore({ params, searchParams }: Props) {
           </form>
           <div className="chips">
             <Link className={`chip${!validSub ? ' on' : ''}`} href={qs()}>{uiMap.all}</Link>
-            {Object.entries(SUB_LABEL[type]).map(([k, l]) => (
-              <Link key={k} className={`chip${validSub === k ? ' on' : ''}`} href={qs(k)} style={{ textDecoration: 'none' }}>
-                {l[locale]}
+            {subs.map((s) => (
+              <Link key={s.id} className={`chip${validSub === s.key ? ' on' : ''}`} href={qs(s.key)} style={{ textDecoration: 'none' }}>
+                {s.label}
               </Link>
             ))}
           </div>

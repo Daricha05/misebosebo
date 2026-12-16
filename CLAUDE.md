@@ -21,6 +21,7 @@ npm run generate:types   # après TOUTE modification de collection / bloc / glob
 npm run generate:importmap  # après ajout d'un composant admin personnalisé
 npm run typecheck
 npm run migrate:create <nom> && npm run migrate   # production (le push auto n'est actif qu'en dev)
+npx payload run src/scripts/import-listings.ts fiches.csv [dry-run]   # import CSV → fiches brouillon (modèle : docs/import-listings-template.csv)
 ```
 Pas de suite de tests ni de linter : la vérification = `npm run typecheck` + `npx payload run src/scripts/check-roles.ts` (droits d'édition en ligne par rôle) + contrôle manuel FR / EN / MG.
 Premier lancement : `cp .env.example .env` (renseigner `PAYLOAD_SECRET`, `PREVIEW_SECRET`, `SEED_ADMIN_*`), puis seed.
@@ -31,7 +32,7 @@ Postgres : installation locale native (pas de Docker), PostgreSQL 17 sous Window
 src/
   payload.config.ts           config Payload (collections, globals, localisation, db)
   access/roles.ts             rôles admin / editor / contributor + règles d'accès
-  collections/                Users, Media, content.ts (Pages, Posts, Categories, Listings, Events, Artists, Partners, Requests)
+  collections/                Users, Media, content.ts (Pages, Posts, Categories, Listings, Events, Artists, Partners, Requests), Taxonomies, Submissions
   globals/index.ts            Settings, Header, Footer, UiLabels (tous les petits textes du site)
   blocks/config.ts            définition des blocs (≈ ACF Flexible Content)
   blocks/RenderBlocks.tsx     rendu front de chaque bloc + chemins d'édition en ligne
@@ -40,7 +41,7 @@ src/
   components/                 ui.tsx (serveur), client.tsx (client), edit/ (édition en ligne)
   app/(frontend)/[locale]/    routes publiques par langue
   app/(frontend)/actions.ts   server actions (contrôleurs minces)
-  i18n/                       locales + vocabulaire structurel (types/sous-catégories)
+  i18n/                       locales + listingTypes.ts (les 5 types de fiches, figés dans le code)
   seed/                       données de départ (JSON + images)
 docs/                         ARCHITECTURE.md, prototype/ (maquettes HTML de référence)
 PROMPTS/                      prompts Claude Code par jalon (voir ROADMAP.md)
@@ -52,7 +53,7 @@ PROMPTS/                      prompts Claude Code par jalon (voir ROADMAP.md)
   - `XxxSM` — Service Métier : accès aux données (Local API Payload). Appelé par les SA (et en lecture par les pages).
   - `XxxST` — Service Technique : appels externes et outils (e-mail, téléphone, Mapbox, Brevo…).
   - Les pages et actions **n'appellent jamais** `payload.update/create` directement : toujours via SA → SM.
-- **Textes** : chaque texte visible vient de Payload (bloc, collection ou global `ui-labels`). Seul `src/i18n/dict.ts` contient du vocabulaire structurel (types de fiches, équipements) — à migrer en collection si l'équipe veut l'éditer.
+- **Textes** : chaque texte visible vient de Payload (bloc, collection ou global `ui-labels`). Les libellés des types, sous-catégories et équipements sont dans la collection `taxonomies` ; seules les *valeurs* des 5 types (`src/i18n/listingTypes.ts`) sont figées dans le code.
 - **Localisation** : tout champ textuel affiché est `localized: true`. Les structures (tableaux de blocs, relations, images) ne le sont pas.
 - **Édition en ligne** : tout texte simple rendu dans un bloc passe par `<Editable path="layout.{i}.champ" target={…} />`. Le chemin doit correspondre exactement au champ Payload.
 - **Données** : ne jamais inventer d'établissements, coordonnées GPS, tarifs, horaires ou événements. Le contenu d'exemple est marqué `isDemo: true` (badge « Démo »).
@@ -83,6 +84,14 @@ PROMPTS/                      prompts Claude Code par jalon (voir ROADMAP.md)
 ## Points d'attention
 - **Next.js 16** : API et conventions différentes de versions antérieures — lire le guide concerné dans `node_modules/next/dist/docs/` avant d'écrire du code Next (voir `AGENTS.md`, régénéré par `next dev` : ne pas le supprimer).
 - **Recherche** : `@payloadcms/plugin-search` alimente la collection `search` (une entrée par document publié et par langue) ; `searchBeforeSync` (`src/hooks/searchSync.ts`) y copie un texte normalisé sans accents (`searchText`) interrogé par `SearchSA`. Après import de contenus existants (ex. en production après migration), utiliser le bouton « Reindex » de la collection dans l'admin.
+- **Annuaire réel (M2)** :
+  - Les propositions publiques (bloc `submissionForm`, page « proposer ») passent par `SubmissionSA.submit`.
+    La collection `submissions` est fermée à l'API publique (`create: () => false`).
+    Les photos arrivent en médiathèque avec `consent: false`.
+  - Sur une proposition « Acceptée », le bouton « Créer la fiche » (endpoint `/api/submissions/:id/create-listing`) crée une fiche **brouillon** `isDemo: false`.
+  - `listings.geo` se saisit avec `GeoPickerField` (clic sur la carte Mapbox, jamais pré-rempli).
+  - Le hook `checkSubMatchesType` refuse une sous-catégorie d'un autre type.
+- **Migrations et renommages** : `migrate:create` (drizzle) pose des questions interactives quand une colonne ou un enum disparaît. Dans ce cas, générer d'abord une migration d'ajouts en gardant temporairement les anciens champs, puis une migration de nettoyage (voir `20261216_*_m2_annuaire_*`).
 - **Mon voyage** : favoris en `localStorage` (`fito-trip`, `src/components/trip.tsx`), aucun stockage serveur ; `/[locale]/trip?ids=…` affiche un voyage partagé.
 - Jalons et prompts prêts à l'emploi : `ROADMAP.md` + `PROMPTS/`. Maquettes de référence : `docs/prototype/`.
 - `payload run` attend la fin du module : les scripts utilisent un `await` de premier niveau.

@@ -9,6 +9,7 @@ import { InlineEditSA, type InlineEditInput } from '@/services/inline-edit/Inlin
 import { RequestSA, type RequestInput } from '@/services/requests/RequestSA'
 import { SearchSA, type SearchGroup } from '@/services/search/SearchSA'
 import { TripSA } from '@/services/trip/TripSA'
+import { SubmissionSA } from '@/services/submissions/SubmissionSA'
 import type { User } from '@/payload-types'
 
 export async function currentUser(): Promise<User | null> {
@@ -29,6 +30,11 @@ export async function saveInline(input: InlineEditInput): Promise<{ ok: true; pu
 
 export async function submitRequest(input: RequestInput) {
   return RequestSA.submit(input)
+}
+
+/** Formulaire « Proposer mon établissement » (multipart : textes + photos). */
+export async function submitListing(form: FormData) {
+  return SubmissionSA.submit(form)
 }
 
 export async function search(q: string, locale: string): Promise<SearchGroup[]> {

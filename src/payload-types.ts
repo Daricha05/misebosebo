@@ -71,6 +71,8 @@ export interface Config {
     posts: Post;
     categories: Category;
     listings: Listing;
+    taxonomies: Taxonomy;
+    submissions: Submission;
     events: Event;
     artists: Artist;
     partners: Partner;
@@ -89,6 +91,8 @@ export interface Config {
     posts: PostsSelect<false> | PostsSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     listings: ListingsSelect<false> | ListingsSelect<true>;
+    taxonomies: TaxonomiesSelect<false> | TaxonomiesSelect<true>;
+    submissions: SubmissionsSelect<false> | SubmissionsSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
     artists: ArtistsSelect<false> | ArtistsSelect<true>;
     partners: PartnersSelect<false> | PartnersSelect<true>;
@@ -859,6 +863,17 @@ export interface Page {
           }
         | {
             theme?: ('light' | 'sand' | 'terracotta' | 'green' | 'dark') | null;
+            kicker?: string | null;
+            title?: string | null;
+            intro?: string | null;
+            rightsText?: string | null;
+            successMessage?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'submissionForm';
+          }
+        | {
+            theme?: ('light' | 'sand' | 'terracotta' | 'green' | 'dark') | null;
             content: {
               root: {
                 type: string;
@@ -953,11 +968,7 @@ export interface Listing {
   generateSlug?: boolean | null;
   slug: string;
   type: 'place' | 'restaurant' | 'stay' | 'activity' | 'artisan';
-  placeSub?: ('beach' | 'water' | 'village' | 'nature' | 'heritage' | 'view') | null;
-  restaurantSub?: ('seafood' | 'malagasy' | 'street' | 'cafe') | null;
-  staySub?: ('hotel' | 'lodge' | 'guest' | 'home' | 'unusual') | null;
-  activitySub?: ('excursion' | 'hike' | 'nature' | 'water' | 'culture' | 'guided' | 'craft') | null;
-  artisanSub?: ('weaving' | 'paper' | 'basket' | 'wood') | null;
+  sub?: (number | null) | Taxonomy;
   excerpt: string;
   description?: {
     root: {
@@ -979,7 +990,7 @@ export interface Listing {
   address?: string | null;
   town?: string | null;
   /**
-   * Coordonnées réelles uniquement (compatibles Mapbox).
+   * Coordonnées réelles et vérifiées uniquement : cliquez sur la carte ou saisissez-les.
    */
   geo?: {
     lat?: number | null;
@@ -996,8 +1007,7 @@ export interface Listing {
     specialties?: string | null;
   };
   stay?: {
-    amenities?:
-      ('wifi' | 'resto' | 'parking' | 'garden' | 'beach' | 'shuttle' | 'guide' | 'view' | 'fan' | 'ac')[] | null;
+    amenities?: (number | Taxonomy)[] | null;
     rateFrom?: number | null;
     currency?: ('MGA' | 'EUR' | 'USD') | null;
     bookingUrl?: string | null;
@@ -1025,6 +1035,86 @@ export interface Listing {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * Libellés des types de fiches, sous-catégories (filtres de l’annuaire) et équipements, en FR / EN / MG.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "taxonomies".
+ */
+export interface Taxonomy {
+  id: number;
+  kind: 'type' | 'sub' | 'amenity';
+  listingType?: ('place' | 'restaurant' | 'stay' | 'activity' | 'artisan') | null;
+  label: string;
+  /**
+   * Identifiant stable utilisé dans les URL et l’import CSV (ex. « seafood »).
+   */
+  key: string;
+  icon?:
+    | (
+        | 'menu'
+        | 'x'
+        | 'arrow'
+        | 'up'
+        | 'left'
+        | 'right'
+        | 'pin'
+        | 'cal'
+        | 'clock'
+        | 'globe'
+        | 'users'
+        | 'music'
+        | 'mic'
+        | 'sparkles'
+        | 'utensils'
+        | 'scissors'
+        | 'store'
+        | 'activity'
+        | 'leaf'
+        | 'compass'
+        | 'mountain'
+        | 'waves'
+        | 'home'
+        | 'plane'
+        | 'repeat'
+        | 'link'
+        | 'heart'
+        | 'zoom'
+        | 'mail'
+        | 'check'
+        | 'fb'
+        | 'ig'
+        | 'tt'
+        | 'yt'
+        | 'search'
+        | 'phone'
+        | 'chat'
+        | 'nav'
+        | 'map'
+        | 'bed'
+        | 'grid'
+        | 'plus'
+        | 'minus'
+        | 'target'
+        | 'wifi'
+        | 'car'
+        | 'info'
+        | 'bus'
+        | 'train'
+        | 'cash'
+        | 'alert'
+        | 'camera'
+        | 'sun'
+        | 'cross'
+        | 'lang'
+        | 'ticket'
+        | 'calendar'
+      )
+    | null;
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1193,6 +1283,36 @@ export interface Post {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Passez une proposition en « Acceptée » puis utilisez « Créer la fiche » : une fiche brouillon est créée à partir des informations reçues.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "submissions".
+ */
+export interface Submission {
+  id: number;
+  status: 'new' | 'accepted' | 'rejected';
+  listing?: (number | null) | Listing;
+  type: 'place' | 'restaurant' | 'stay' | 'activity' | 'artisan';
+  name: string;
+  town?: string | null;
+  address?: string | null;
+  description: string;
+  contactName: string;
+  email: string;
+  phone?: string | null;
+  whatsapp?: string | null;
+  website?: string | null;
+  /**
+   * Images enregistrées dans la médiathèque avec « Droits vérifiés » décoché : à contrôler avant publication.
+   */
+  photos?: (number | Media)[] | null;
+  rightsDeclared?: boolean | null;
+  locale?: string | null;
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "partners".
  */
@@ -1304,6 +1424,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'listings';
         value: number | Listing;
+      } | null)
+    | ({
+        relationTo: 'taxonomies';
+        value: number | Taxonomy;
+      } | null)
+    | ({
+        relationTo: 'submissions';
+        value: number | Submission;
       } | null)
     | ({
         relationTo: 'events';
@@ -1754,6 +1882,18 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        submissionForm?:
+          | T
+          | {
+              theme?: T;
+              kicker?: T;
+              title?: T;
+              intro?: T;
+              rightsText?: T;
+              successMessage?: T;
+              id?: T;
+              blockName?: T;
+            };
         richContent?:
           | T
           | {
@@ -1820,11 +1960,7 @@ export interface ListingsSelect<T extends boolean = true> {
   generateSlug?: T;
   slug?: T;
   type?: T;
-  placeSub?: T;
-  restaurantSub?: T;
-  staySub?: T;
-  activitySub?: T;
-  artisanSub?: T;
+  sub?: T;
   excerpt?: T;
   description?: T;
   cover?: T;
@@ -1883,6 +2019,44 @@ export interface ListingsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "taxonomies_select".
+ */
+export interface TaxonomiesSelect<T extends boolean = true> {
+  kind?: T;
+  listingType?: T;
+  label?: T;
+  key?: T;
+  icon?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "submissions_select".
+ */
+export interface SubmissionsSelect<T extends boolean = true> {
+  status?: T;
+  listing?: T;
+  type?: T;
+  name?: T;
+  town?: T;
+  address?: T;
+  description?: T;
+  contactName?: T;
+  email?: T;
+  phone?: T;
+  whatsapp?: T;
+  website?: T;
+  photos?: T;
+  rightsDeclared?: T;
+  locale?: T;
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2295,6 +2469,15 @@ export interface UiLabel {
   tripShared?: string | null;
   tripSaveAll?: string | null;
   tripMine?: string | null;
+  formType?: string | null;
+  formBizName?: string | null;
+  formTown?: string | null;
+  formAddress?: string | null;
+  formDescription?: string | null;
+  formPhone?: string | null;
+  formWebsite?: string | null;
+  formPhotos?: string | null;
+  formRequired?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2457,6 +2640,15 @@ export interface UiLabelsSelect<T extends boolean = true> {
   tripShared?: T;
   tripSaveAll?: T;
   tripMine?: T;
+  formType?: T;
+  formBizName?: T;
+  formTown?: T;
+  formAddress?: T;
+  formDescription?: T;
+  formPhone?: T;
+  formWebsite?: T;
+  formPhotos?: T;
+  formRequired?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
