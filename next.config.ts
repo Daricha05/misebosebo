@@ -11,6 +11,19 @@ const nextConfig: NextConfig = {
     // Formulaire « Proposer mon établissement » : 4 photos de 4 Mo max. (contrôlées par SubmissionSA) + marge multipart
     serverActions: { bodySizeLimit: '17mb' },
   },
+  // Service worker (mode hors ligne, M3) : jamais mis en cache par le navigateur, pour que les mises à jour arrivent.
+  async headers() {
+    return [
+      {
+        source: '/sw.js',
+        headers: [
+          { key: 'Content-Type', value: 'application/javascript; charset=utf-8' },
+          { key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' },
+          { key: 'Content-Security-Policy', value: "default-src 'self'; script-src 'self'" },
+        ],
+      },
+    ]
+  },
   images: {
     localPatterns: [
       {

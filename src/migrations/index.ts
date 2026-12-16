@@ -2,6 +2,7 @@ import * as migration_20261216_084613_initial from './20261216_084613_initial';
 import * as migration_20261216_102259_m1_search from './20261216_102259_m1_search';
 import * as migration_20261216_105214_m2_annuaire_ajouts from './20261216_105214_m2_annuaire_ajouts';
 import * as migration_20261216_105239_m2_annuaire_nettoyage from './20261216_105239_m2_annuaire_nettoyage';
+import * as migration_20261216_112415_m3_carte from './20261216_112415_m3_carte';
 
 export const migrations = [
   {
@@ -22,6 +23,11 @@ export const migrations = [
   {
     up: migration_20261216_105239_m2_annuaire_nettoyage.up,
     down: migration_20261216_105239_m2_annuaire_nettoyage.down,
-    name: '20261216_105239_m2_annuaire_nettoyage'
+    name: '20261216_105239_m2_annuaire_nettoyage',
+  },
+  {
+    up: migration_20261216_112415_m3_carte.up,
+    down: migration_20261216_112415_m3_carte.down,
+    name: '20261216_112415_m3_carte'
   },
 ];

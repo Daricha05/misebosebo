@@ -2478,6 +2478,14 @@ export interface UiLabel {
   formWebsite?: string | null;
   formPhotos?: string | null;
   formRequired?: string | null;
+  mapArea?: string | null;
+  mapAreaReset?: string | null;
+  mapEmpty?: string | null;
+  offline?: string | null;
+  offlineLink?: string | null;
+  offlineTitle?: string | null;
+  offlineText?: string | null;
+  offlineNone?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2649,6 +2657,14 @@ export interface UiLabelsSelect<T extends boolean = true> {
   formWebsite?: T;
   formPhotos?: T;
   formRequired?: T;
+  mapArea?: T;
+  mapAreaReset?: T;
+  mapEmpty?: T;
+  offline?: T;
+  offlineLink?: T;
+  offlineTitle?: T;
+  offlineText?: T;
+  offlineNone?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

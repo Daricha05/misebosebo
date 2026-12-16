@@ -92,6 +92,15 @@ PROMPTS/                      prompts Claude Code par jalon (voir ROADMAP.md)
   - `listings.geo` se saisit avec `GeoPickerField` (clic sur la carte Mapbox, jamais pré-rempli).
   - Le hook `checkSubMatchesType` refuse une sous-catégorie d'un autre type.
 - **Migrations et renommages** : `migrate:create` (drizzle) pose des questions interactives quand une colonne ou un enum disparaît. Dans ce cas, générer d'abord une migration d'ajouts en gardant temporairement les anciens champs, puis une migration de nettoyage (voir `20261216_*_m2_annuaire_*`).
+- **Carte (M3)** :
+  - `src/components/map.tsx` regroupe les points (source GeoJSON `cluster: true`). Il gère aussi les filtres par type, partagés avec la liste et l'URL (`?types=`), et la « Recherche dans cette zone ».
+  - Les points et le lien « Itinéraire » sont préparés côté serveur par `src/utilities/map.ts`.
+  - Le bloc « Carte » affiche la carte seule ; la page `/[locale]/map` ajoute la liste (`list`).
+- **Hors ligne (M3)** :
+  - `public/sw.js` (service worker écrit à la main) garde les pages consultées (60) et les médias.
+  - Sans réseau, il sert `/[locale]/offline`, qui liste les fiches gardées.
+  - `OfflineSupport` (`src/components/offline.tsx`) ne l'enregistre que pour les visiteurs non connectés. Pour un utilisateur connecté, il le retire et vide les caches `fito-*`.
+  - Inactif en dev sauf `NEXT_PUBLIC_OFFLINE_DEV=1`. Changer `VERSION` dans `sw.js` invalide les copies.
 - **Mon voyage** : favoris en `localStorage` (`fito-trip`, `src/components/trip.tsx`), aucun stockage serveur ; `/[locale]/trip?ids=…` affiche un voyage partagé.
 - Jalons et prompts prêts à l'emploi : `ROADMAP.md` + `PROMPTS/`. Maquettes de référence : `docs/prototype/`.
 - `payload run` attend la fin du module : les scripts utilisent un `await` de premier niveau.

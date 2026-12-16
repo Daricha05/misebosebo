@@ -8,7 +8,9 @@ import { getTaxonomies } from '@/utilities/data'
 import { Btn, formatDate, hrefOf, Icon, Media, RichText } from '@/components/ui'
 import { Editable as E, BlockFrame } from '@/components/edit/Editable'
 import { ListingCard } from '@/components/ListingCard'
-import { Checklist, MapView, ProgramTabs, RequestForm, type ProgramDay } from '@/components/client'
+import { Checklist, ProgramTabs, RequestForm, type ProgramDay } from '@/components/client'
+import { MapView } from '@/components/map'
+import { mapLabels, mapPoints } from '@/utilities/map'
 import { LightboxGallery, Rail } from '@/components/gallery'
 import { SubmissionForm } from '@/components/submission'
 import { docPath } from '@/utilities/preview'
@@ -484,15 +486,13 @@ async function MapBlock({ b, p, c }: P<'map'>) {
   const items = await ContentSM.listings({ locale: c.locale, draft: c.draft, user: c.user, withGeo: true, limit: 500 })
   const types: string[] = b.types?.length ? b.types : LISTING_TYPE_VALUES
   const tax = await getTaxonomies(c.locale)
-  const points = items
-    .filter((d) => types.includes(d.type) && d.geo?.lat != null && d.geo?.lng != null)
-    .map((d) => ({ id: d.id, lat: d.geo!.lat!, lng: d.geo!.lng!, title: d.title, type: d.type, excerpt: d.excerpt, href: docPath('listings', d.slug, c.locale) }))
+  const points = mapPoints(items.filter((d) => types.includes(d.type)), c.locale)
   const labels = Object.fromEntries(types.map((t) => [t, tax.typeLabel[t as keyof typeof tax.typeLabel] ?? t]))
   return (
     <section className={`band${th(b.theme)}`}>
       <div className="in">
         <Head b={b} p={p} c={c} />
-        <MapView points={points} token={process.env.NEXT_PUBLIC_MAPBOX_TOKEN} typeLabels={labels} note={c.ui.mapNote} />
+        <MapView points={points} token={process.env.NEXT_PUBLIC_MAPBOX_TOKEN} typeLabels={labels} labels={mapLabels(c.ui)} note={c.ui.mapNote} />
       </div>
     </section>
   )

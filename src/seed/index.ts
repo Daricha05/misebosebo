@@ -117,6 +117,10 @@ async function run() {
       formType: 'Type d’établissement', formBizName: 'Nom de l’établissement', formTown: 'Commune', formAddress: 'Adresse',
       formDescription: 'Présentation (20 caractères min.)', formPhone: 'Téléphone', formWebsite: 'Site web ou page Facebook',
       formPhotos: 'Photos (4 max., JPG / PNG / WebP, 4 Mo chacune)', formRequired: '* champs obligatoires',
+      mapArea: 'Rechercher dans cette zone', mapAreaReset: 'Toute la région', mapEmpty: 'Aucun lieu ne correspond à ces filtres dans cette zone.',
+      offline: 'Vous êtes hors ligne : les fiches déjà consultées restent disponibles.', offlineLink: 'Voir les fiches enregistrées', offlineTitle: 'Hors ligne',
+      offlineText: 'Cette page n’a pas encore été consultée sur cet appareil. Voici les fiches disponibles sans connexion :',
+      offlineNone: 'Aucune fiche enregistrée pour l’instant. Consultez des fiches quand vous avez du réseau : elles resteront disponibles ici.',
     },
     en: {
       search: 'Search places, restaurants, activities…', viewDetails: 'View details', seeAll: 'See all', all: 'All', results: '{n} results', demoBadge: 'Demo',
@@ -135,6 +139,10 @@ async function run() {
       formType: 'Type of business', formBizName: 'Business name', formTown: 'Town', formAddress: 'Address',
       formDescription: 'Description (at least 20 characters)', formPhone: 'Phone', formWebsite: 'Website or Facebook page',
       formPhotos: 'Photos (max. 4, JPG / PNG / WebP, 4 MB each)', formRequired: '* required fields',
+      mapArea: 'Search this area', mapAreaReset: 'Whole region', mapEmpty: 'No place matches these filters in this area.',
+      offline: 'You are offline: listings you have already viewed are still available.', offlineLink: 'See saved listings', offlineTitle: 'Offline',
+      offlineText: 'This page has not been viewed on this device yet. Here are the listings available without a connection:',
+      offlineNone: 'No saved listings yet. View listings while you have a connection: they will stay available here.',
     },
     mg: {
       search: 'Hitady toerana, fisakafoana, hetsika…', viewDetails: 'Jereo ny antsipiriany', seeAll: 'Jereo daholo', all: 'Rehetra', results: '{n} vokatra', demoBadge: 'Demo',
@@ -153,6 +161,10 @@ async function run() {
       formType: 'Karazana orinasa', formBizName: 'Anaran’ny toerana', formTown: 'Kaominina', formAddress: 'Adiresy',
       formDescription: 'Famelabelarana (litera 20 farafahakeliny)', formPhone: 'Finday', formWebsite: 'Tranonkala na pejy Facebook',
       formPhotos: 'Sary (4 farafahabetsany, JPG / PNG / WebP, 4 Mo avy)', formRequired: '* tsy maintsy fenoina',
+      mapArea: 'Hikaroka amin’ity faritra ity', mapAreaReset: 'Ny faritra manontolo', mapEmpty: 'Tsy misy toerana mifanaraka amin’ireo sivana ireo eto amin’ity faritra ity.',
+      offline: 'Tsy misy tambajotra ianao: mbola azo jerena ireo lisitra efa nojerenao.', offlineLink: 'Jereo ireo lisitra voatahiry', offlineTitle: 'Tsy misy tambajotra',
+      offlineText: 'Mbola tsy nojerena tamin’ity fitaovana ity ity pejy ity. Ireto ny lisitra azo jerena na tsy misy tambajotra aza:',
+      offlineNone: 'Mbola tsy misy lisitra voatahiry. Jereo ireo lisitra rehefa misy tambajotra: hijanona ho azo jerena eto izy ireo.',
     },
   }
   for (const l of LANGS) await payload.updateGlobal({ slug: 'ui-labels', locale: l, data: ui[l] })

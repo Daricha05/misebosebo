@@ -166,6 +166,16 @@ const ui: [string, string, string][] = [
   ['formWebsite', 'Proposition : site web', 'Site web ou page Facebook'],
   ['formPhotos', 'Proposition : photos', 'Photos (4 max., JPG / PNG / WebP, 4 Mo chacune)'],
   ['formRequired', 'Mention « champs obligatoires »', '* champs obligatoires'],
+  // Carte
+  ['mapArea', 'Carte : rechercher dans la zone visible', 'Rechercher dans cette zone'],
+  ['mapAreaReset', 'Carte : revenir à toute la région', 'Toute la région'],
+  ['mapEmpty', 'Carte : aucun lieu dans la zone / les filtres', 'Aucun lieu ne correspond à ces filtres dans cette zone.'],
+  // Hors ligne
+  ['offline', 'Hors ligne : bandeau', 'Vous êtes hors ligne : les fiches déjà consultées restent disponibles.'],
+  ['offlineLink', 'Hors ligne : lien vers les fiches enregistrées', 'Voir les fiches enregistrées'],
+  ['offlineTitle', 'Hors ligne : titre de la page', 'Hors ligne'],
+  ['offlineText', 'Hors ligne : texte de la page', 'Cette page n’a pas encore été consultée sur cet appareil. Voici les fiches disponibles sans connexion :'],
+  ['offlineNone', 'Hors ligne : aucune fiche enregistrée', 'Aucune fiche enregistrée pour l’instant. Consultez des fiches quand vous avez du réseau : elles resteront disponibles ici.'],
 ]
 
 export const UiLabels: GlobalConfig = {

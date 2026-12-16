@@ -9,7 +9,6 @@ import { submitRequest } from '@/app/(frontend)/actions'
 import { LOCALES } from '@/i18n/locales'
 import { SearchButton, type SearchLabels } from './search'
 import { TripLink } from './trip'
-import 'mapbox-gl/dist/mapbox-gl.css'
 
 /* ---------------------------------------------------------- Live preview */
 export function LivePreviewListener({ serverURL }: { serverURL: string }) {
@@ -206,76 +205,6 @@ export function RequestForm({
     </form>
   )
 }
-
-/* ------------------------------------------------------ Carte (Mapbox) */
-export type MapPoint = { id: number; lat: number; lng: number; title: string; type: string; href: string; excerpt?: string | null }
-const COLORS: Record<string, string> = { place: '#245B46', restaurant: '#B94E35', stay: '#171916', activity: '#d98a26', artisan: '#8a5a36' }
-
-export function MapView({ points, token, typeLabels, note }: { points: MapPoint[]; token?: string; typeLabels: Record<string, string>; note?: string | null }) {
-  const box = useRef<HTMLDivElement>(null)
-  const [on, setOn] = useState<string[]>(Object.keys(typeLabels))
-  const markers = useRef<{ type: string; el: HTMLElement }[]>([])
-
-  useEffect(() => {
-    if (!token || !box.current) return
-    let map: { remove: () => void } | null = null
-    let cancelled = false
-    ;(async () => {
-      const mapboxgl = (await import('mapbox-gl')).default
-      if (cancelled || !box.current) return
-      mapboxgl.accessToken = token
-      // Centre par défaut : Manakara (22°09′S, 48°00′E)
-      const m = new mapboxgl.Map({ container: box.current, style: 'mapbox://styles/mapbox/outdoors-v12', center: [48.0, -22.15], zoom: 9 })
-      map = m
-      m.addControl(new mapboxgl.NavigationControl(), 'top-right')
-      const bounds = new mapboxgl.LngLatBounds()
-      markers.current = points.map((p) => {
-        const popup = new mapboxgl.Popup({ offset: 18 }).setHTML(
-          `<b>${escapeHtml(p.title)}</b>${p.excerpt ? `<span>${escapeHtml(p.excerpt)}</span><br/>` : ''}<a href="${p.href}">→</a>`,
-        )
-        const mk = new mapboxgl.Marker({ color: COLORS[p.type] || '#245B46' }).setLngLat([p.lng, p.lat]).setPopup(popup).addTo(m)
-        bounds.extend([p.lng, p.lat])
-        return { type: p.type, el: mk.getElement() }
-      })
-      if (points.length > 1) m.fitBounds(bounds, { padding: 60, maxZoom: 13 })
-    })()
-    return () => {
-      cancelled = true
-      map?.remove()
-    }
-  }, [points, token])
-
-  useEffect(() => {
-    markers.current.forEach((m) => (m.el.style.display = on.includes(m.type) ? '' : 'none'))
-  }, [on, points])
-
-  return (
-    <div>
-      <div className="chips" style={{ marginBottom: 16 }}>
-        {Object.entries(typeLabels).map(([k, l]) => (
-          <button key={k} className={`chip${on.includes(k) ? ' on' : ''}`} aria-pressed={on.includes(k)} onClick={() => setOn(on.includes(k) ? on.filter((x) => x !== k) : [...on, k])}>
-            <i style={{ background: COLORS[k] }} />
-            {l}
-          </button>
-        ))}
-      </div>
-      <div className="mapbox" ref={box}>
-        {!token && (
-          <div className="fallback">
-            <p>
-              Carte Mapbox : ajoutez <code>NEXT_PUBLIC_MAPBOX_TOKEN</code> dans <code>.env</code>.
-              <br />
-              {points.length} point(s) avec coordonnées vérifiées.
-            </p>
-          </div>
-        )}
-      </div>
-      {note && <p className="note">{note}</p>}
-    </div>
-  )
-}
-
-const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
 
 /* ----------------------------------------------------- Programme (onglets) */
 export type ProgramDay = { date: string; weekday: string; day: string; month: string; title?: string | null; sessions: { period?: string | null; time?: string | null; title?: string | null; venue?: string | null; description?: string | null }[] }

@@ -11,6 +11,7 @@ import { LivePreviewListener, MobileNav, SiteHeader } from '@/components/client'
 import { SiteFooter } from '@/components/SiteFooter'
 import { hrefOf } from '@/components/ui'
 import { Toaster } from '@/components/trip'
+import { OfflineSupport } from '@/components/offline'
 import type { SearchLabels } from '@/components/search'
 
 /** Seuls les libellés utiles à l'en-tête sont envoyés au client. */
@@ -67,6 +68,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           <SiteFooter locale={locale} settings={settings} footer={footer} />
           <MobileNav items={mobile} />
           <Toaster />
+          <OfflineSupport visitor={!user && !draft.isEnabled} locale={locale} labels={{ offline: ui.offline ?? '', offlineLink: ui.offlineLink ?? '' }} />
           {user && <AdminBar name={user.name} role={user.role} />}
           {draft.isEnabled && <LivePreviewListener serverURL={process.env.NEXT_PUBLIC_SERVER_URL || ''} />}
         </EditProvider>

@@ -247,3 +247,30 @@ a{text-decoration-thickness:1px}
 .form .chkl{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14.5px}.form .chkl input{width:20px;height:20px;padding:0;margin-top:2px;flex:none}
 .form [aria-invalid="true"]{border-color:var(--tx);box-shadow:0 0 0 2px color-mix(in srgb,var(--tx) 25%,transparent)}
 .form input[type=file]{padding:10px}
+
+/* ---------- M3 : carte avancée (clusters, liste synchronisée, zone) ---------- */
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.mapwrap{position:relative}
+.maparea{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:2}
+.maparea .btn{min-height:42px;padding:0 18px;font-size:14.5px;box-shadow:0 6px 18px rgba(23,25,22,.18)}.maparea .btn.ghost{background:#FCFAF5;color:var(--ink);box-shadow:0 6px 18px rgba(23,25,22,.18)}
+.maplist{background:var(--sand);border-radius:8px;padding:14px 12px;max-height:min(72svh,680px);display:flex;flex-direction:column}
+.maplist .count{font-weight:700;margin:2px 6px 10px}.maplist .empty{margin:6px;color:var(--mute)}
+.maplist ul{list-style:none;margin:0;padding:0;overflow:auto;display:grid;gap:6px}
+.maplist li{background:#FCFAF5;border-radius:8px;padding:10px 12px;box-shadow:inset 0 0 0 1.5px transparent;transition:box-shadow .15s}
+.maplist li.on{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.maplist li button{display:flex;gap:10px;align-items:flex-start;width:100%;border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.maplist li button:disabled{cursor:default}
+.maplist li i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px}
+.maplist li b{display:block;font-family:var(--serif);font-size:16.5px;line-height:1.25}.maplist li small{color:var(--mute);font-size:13px}
+.ml-acts{display:flex;gap:14px;margin:6px 0 0 20px;font-size:13.5px;font-weight:500}.ml-acts a{text-decoration:underline;text-underline-offset:3px}
+.mapboxgl-popup-content small{display:block;color:var(--mute);font-size:12.5px;margin:-2px 0 6px}.mapboxgl-popup-content span{display:block}
+.mapboxgl-popup-content .pl{display:flex;gap:14px;margin-top:8px;font-weight:500}.mapboxgl-popup-content .pl a{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:900px){.mapgrid{grid-template-columns:1fr}.maplist{max-height:none}.maplist ul{max-height:60svh}.maparea{top:auto;bottom:16px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:92%}}
+
+/* ---------- M3 : hors ligne ---------- */
+.offbar{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;max-width:min(92vw,620px);padding:10px 18px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.offbar a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media (min-width:901px){.offbar{bottom:24px}}
+.offpage{max-width:760px}.offpage .lead{font-size:clamp(17px,1.5vw,20px)}
+.offlist{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:8px}
+.offlist a{display:block;padding:14px 18px;border-radius:8px;background:var(--sand);font-family:var(--serif);font-size:18px}
