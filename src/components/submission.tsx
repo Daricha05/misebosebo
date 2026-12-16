@@ -9,6 +9,43 @@ type Field = 'type' | 'name' | 'town' | 'address' | 'description' | 'contactName
 
 const ACCEPT = SUBMISSION_LIMITS.types.join(',')
 
+/**
+ * Réduit une photo dans le navigateur (côté le plus long ≤ maxSide, JPEG) pour rester sous la limite de taille
+ * des requêtes (4,5 Mo sur Vercel). Une photo déjà assez petite est envoyée telle quelle ; si le navigateur ne sait
+ * pas la décoder, l'original est gardé et le contrôle de taille décide.
+ */
+async function shrinkPhoto(file: File): Promise<File> {
+  const { maxSide, photoBytes } = SUBMISSION_LIMITS
+  try {
+    const bitmap = await createImageBitmap(file)
+    const big = Math.max(bitmap.width, bitmap.height)
+    if (big <= maxSide && file.size <= photoBytes) {
+      bitmap.close()
+      return file
+    }
+    for (const [side, quality] of [[maxSide, 0.82], [1280, 0.72], [1024, 0.65]] as const) {
+      const scale = Math.min(1, side / big)
+      const canvas = document.createElement('canvas')
+      canvas.width = Math.round(bitmap.width * scale)
+      canvas.height = Math.round(bitmap.height * scale)
+      const ctx = canvas.getContext('2d')
+      if (!ctx) break
+      ctx.fillStyle = '#fff' // PNG transparent → fond blanc en JPEG
+      ctx.fillRect(0, 0, canvas.width, canvas.height)
+      ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+      const blob = await new Promise<Blob | null>((ok) => canvas.toBlob(ok, 'image/jpeg', quality))
+      if (blob && blob.size <= photoBytes) {
+        bitmap.close()
+        return new File([blob], file.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' })
+      }
+    }
+    bitmap.close()
+  } catch {
+    /* format non décodable : on garde l'original */
+  }
+  return file
+}
+
 export function SubmissionForm({
   locale,
   ui,
@@ -30,13 +67,21 @@ export function SubmissionForm({
     e.preventDefault()
     const form = e.currentTarget
     const data = new FormData(form)
-    const files = data.getAll('photos').filter((f): f is File => f instanceof File && f.size > 0)
-    // Contrôle immédiat (le serveur revérifie)
-    if (files.length > SUBMISSION_LIMITS.photos || files.some((f) => f.size > SUBMISSION_LIMITS.photoBytes)) {
+    const originals = data.getAll('photos').filter((f): f is File => f instanceof File && f.size > 0)
+    if (originals.length > SUBMISSION_LIMITS.photos || originals.some((f) => f.size > SUBMISSION_LIMITS.sourceBytes)) {
       setErrors(['photos'])
       return
     }
     setState('sending')
+    // Photos réduites avant l'envoi ; contrôle immédiat (le serveur revérifie)
+    const files = await Promise.all(originals.map(shrinkPhoto))
+    if (files.some((f) => f.size > SUBMISSION_LIMITS.photoBytes)) {
+      setErrors(['photos'])
+      setState('idle')
+      return
+    }
+    data.delete('photos')
+    for (const f of files) data.append('photos', f)
     try {
       const r = await submitListing(data)
       if (r.ok) setState('ok')

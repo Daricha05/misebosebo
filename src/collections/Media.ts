@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 import { anyone, editors, staff } from '@/access/roles'
+import { mediaFileURL } from '@/utilities/mediaUrl'
 
 export const Media: CollectionConfig = {
   slug: 'media',
@@ -15,7 +16,12 @@ export const Media: CollectionConfig = {
       { name: 'card', width: 900 },
       { name: 'hero', width: 1920 },
     ],
-    adminThumbnail: 'thumb',
+    // Vignette de l'admin : même adresse que les fichiers (bucket Supabase en production) ; rien pour les vidéos.
+    adminThumbnail: ({ doc }) => {
+      const thumb = (doc.sizes as { thumb?: { filename?: string | null } } | undefined)?.thumb?.filename
+      const folder = [doc.prefix, doc._objectKey].filter(Boolean).join('/')
+      return thumb ? mediaFileURL({ filename: thumb, prefix: folder }) : null
+    },
   },
   fields: [
     { name: 'alt', label: 'Texte alternatif', type: 'text', localized: true, required: true },

@@ -71,6 +71,7 @@ Vérification automatisée : `npx payload run src/scripts/check-roles.ts`.
 - Vocabulaire structurel (types, sous-catégories, équipements) : `src/i18n/dict.ts` (à migrer en collection au jalon M2).
 
 ## Production
-- `push` du schéma actif seulement en développement ; en production, migrations versionnées (`src/migrations`) exécutées au démarrage (`prodMigrations`).
-- Variables : `DATABASE_URL`, `PAYLOAD_SECRET`, `PREVIEW_SECRET`, `NEXT_PUBLIC_SERVER_URL`, `NEXT_PUBLIC_MAPBOX_TOKEN`.
-- À ajouter (M6) : stockage S3/R2 des médias, adaptateur e-mail, sauvegardes.
+- Hébergement : Vercel (site, admin, API) + Supabase (PostgreSQL via pooler, Storage S3 pour les médias) + Brevo (e-mails). Procédure : `docs/DEPLOIEMENT.md`.
+- `push` du schéma actif seulement en développement ; en production, migrations versionnées (`src/migrations`) appliquées par le build Vercel de production (`scripts/vercel-build.mjs`, via `DATABASE_URL_MIGRATE`).
+- Variables : voir `.env.example` (base, S3_*, SMTP_*, BREVO_*, `NEXT_PUBLIC_SERVER_URL`, `NEXT_PUBLIC_MAPBOX_TOKEN`).
+- Sauvegardes : `npm run db:backup` (pg_dump) ; médias dans le bucket Supabase.

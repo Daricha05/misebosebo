@@ -49,6 +49,7 @@ Les prompts Claude Code correspondants sont dans `PROMPTS/`.
 - Migrations Payload versionnées, stockage des médias S3 / R2 (`@payloadcms/storage-s3`)
 - E-mails transactionnels (`@payloadcms/email-nodemailer` ou Resend)
 - Hébergement Docker (VPS) ou Vercel + Postgres managé, sauvegardes quotidiennes, monitoring
+  → retenu : Vercel + Supabase (Postgres + Storage), voir `docs/DEPLOIEMENT.md`
 - Cache : passer les pages publiques en ISR avec revalidation sur publication
 
 ## M7 — Qualité & passation

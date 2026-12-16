@@ -171,7 +171,7 @@ const ui: [string, string, string][] = [
   ['formDescription', 'Proposition : description', 'Présentation (20 caractères min.)'],
   ['formPhone', 'Proposition : téléphone', 'Téléphone'],
   ['formWebsite', 'Proposition : site web', 'Site web ou page Facebook'],
-  ['formPhotos', 'Proposition : photos', 'Photos (4 max., JPG / PNG / WebP, 4 Mo chacune)'],
+  ['formPhotos', 'Proposition : photos', 'Photos (4 max., JPG / PNG / WebP)'],
   ['formRequired', 'Mention « champs obligatoires »', '* champs obligatoires'],
   // Carte
   ['mapArea', 'Carte : rechercher dans la zone visible', 'Rechercher dans cette zone'],

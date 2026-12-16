@@ -18,12 +18,15 @@ Portail touristique et culturel de la région Fitovinagny (Sud-Est de Madagascar
 npm run dev              # http://localhost:3000 (front) — /admin (back-office)
 npm run seed             # données de départ (SEED_FORCE=1 pour tout réimporter)
 npm run generate:types   # après TOUTE modification de collection / bloc / global
-npm run generate:importmap  # après ajout d'un composant admin personnalisé
+npm run generate:importmap  # après ajout d'un composant admin personnalisé (force S3_BUCKET pour garder le composant d'envoi direct S3)
 npm run typecheck
 npm run migrate:create <nom> && npm run migrate   # production (le push auto n'est actif qu'en dev)
 npx payload run src/scripts/import-listings.ts fiches.csv [dry-run]   # import CSV → fiches brouillon (modèle : docs/import-listings-template.csv)
 npx payload run src/scripts/test-brevo.ts adresse@exemple.com [fr|en|mg]   # test Brevo en sandbox (aucun envoi)
 npx payload run src/scripts/sync-newsletter.ts   # renvoie à Brevo les abonnés confirmés non synchronisés
+npm run migrate:prod     # migrations via DATABASE_URL_MIGRATE (pooler Supabase « session »)
+npm run db:backup        # pg_dump → backups/ (BACKUP_DATABASE_URL, sinon DATABASE_URL_MIGRATE / DATABASE_URL)
+npx payload run src/scripts/upload-media.ts [dry-run]   # copie media/ local vers le bucket Supabase
 ```
 Pas de suite de tests ni de linter : la vérification = `npm run typecheck` + `npx payload run src/scripts/check-roles.ts` (droits d'édition en ligne par rôle) + contrôle manuel FR / EN / MG.
 Premier lancement : `cp .env.example .env` (renseigner `PAYLOAD_SECRET`, `PREVIEW_SECRET`, `SEED_ADMIN_*`), puis seed.
@@ -81,7 +84,7 @@ PROMPTS/                      prompts Claude Code par jalon (voir ROADMAP.md)
 - **Écriture** : `actions.ts` → `XxxSA` → `XxxSM`. L'édition en ligne passe par `InlineEditSA.save()`, qui vérifie la langue, le chemin et le type de champ, puis reconstruit la racine du champ (ex. tout `layout` de la langue) avant d'écrire.
 - **Hooks** (`src/hooks/contentHooks.ts`) : `setAuthor`, `contributorsSaveDrafts` (un contributeur ne publie jamais), `setPublishedAt` ; `src/utilities/revalidate.ts` invalide le cache Next après chaque modification.
 - **Langue** : `src/app/(frontend)/route.ts` redirige `/` selon `Accept-Language` (`pickLocale`, repli visiteur = `en`) ; le repli des *contenus* reste `fr`.
-- **Schéma** : `push` automatique en dev uniquement ; en prod, migrations versionnées dans `src/migrations` exécutées au démarrage (`prodMigrations`).
+- **Schéma** : `push` automatique en dev uniquement ; en prod, migrations versionnées dans `src/migrations` exécutées pendant le build Vercel de production (`scripts/vercel-build.mjs`), jamais au démarrage.
 
 ## Points d'attention
 - **Next.js 16** : API et conventions différentes de versions antérieures — lire le guide concerné dans `node_modules/next/dist/docs/` avant d'écrire du code Next (voir `AGENTS.md`, régénéré par `next dev` : ne pas le supprimer).
@@ -117,6 +120,13 @@ PROMPTS/                      prompts Claude Code par jalon (voir ROADMAP.md)
   - Pages `/[locale]/artists/[slug]` : la page liste les séances où l'artiste joue. Bloc `artists` : line-up d'un événement ou sélection manuelle.
   - La page événement affiche le programme, le line-up et le JSON-LD schema.org `Event` (`eventJsonLd`). Il ne contient que des données saisies : jamais de tarif, et les artistes de démo sont exclus.
   - Les catégories de partenaires sont des libellés `ui-labels`. Le nombre d'emplacements « à venir » se règle dans le bloc (`emptySlots`, 0 = catégories vides masquées).
+- **Production (M6) : Vercel + Supabase** (guide complet : `docs/DEPLOIEMENT.md`) :
+  - Base : `DATABASE_URL` = pooler Supabase « transaction » (6543) pour le site ; `DATABASE_URL_MIGRATE` = pooler « session » (5432), choisi quand `MIGRATE_DB=1`. SSL par `DATABASE_SSL=1` ou `DATABASE_CA_CERT`, jamais `sslmode` dans l'URL.
+  - `vercel-build` migre uniquement en production (`VERCEL_ENV=production` ou `MIGRATE_ON_BUILD=1`). Les previews lisent la base de prod sans migrer et sont en noindex (`robots.ts`).
+  - Médias : `@payloadcms/storage-s3` activé par `S3_BUCKET`. Envoi direct depuis l'admin (`clientUploads`), fichiers servis par l'URL publique du bucket (`src/utilities/mediaUrl.ts`, aussi pour les vignettes admin). `alwaysInsertFields` garde les colonnes `prefix` / `_objectKey` même sans S3 : un seul schéma.
+  - E-mails : `@payloadcms/email-nodemailer` (SMTP Brevo) si `SMTP_HOST`, sinon console. `MailST` reste l'unique point d'envoi.
+  - Limite Vercel de 4,5 Mo par requête : le formulaire public réduit les photos dans le navigateur (`SUBMISSION_LIMITS` : 1600 px, 1 Mo), `bodySizeLimit` = 4 Mo.
+  - Sous Windows, `next build` (Turbopack) peut échouer sur la création de jonctions dans `.next/node_modules` (« Le fichier existe » / « Accès refusé »). Pour vérifier un build en local : `npx next build --webpack`. Vercel (Linux) n'est pas concerné.
 - **Mon voyage** : favoris en `localStorage` (`fito-trip`, `src/components/trip.tsx`), aucun stockage serveur ; `/[locale]/trip?ids=…` affiche un voyage partagé.
 - Jalons et prompts prêts à l'emploi : `ROADMAP.md` + `PROMPTS/`. Maquettes de référence : `docs/prototype/`.
 - `payload run` attend la fin du module : les scripts utilisent un `await` de premier niveau.

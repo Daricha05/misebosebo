@@ -6,8 +6,12 @@ import type { Metadata } from 'next'
 import { LOCALE_CODES, type Locale } from '@/i18n/locales'
 import type { Media } from '@/payload-types'
 
-/** Adresse publique du site (sans « / » final). */
-export const siteUrl = () => (process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000').replace(/\/$/, '')
+/** URL publique du site : NEXT_PUBLIC_SERVER_URL, sinon domaine de production Vercel, sinon poste local. */
+export const siteUrl = () =>
+  (
+    process.env.NEXT_PUBLIC_SERVER_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000')
+  ).replace(/\/$/, '')
 export const absoluteUrl = (path: string) => (/^https?:\/\//.test(path) ? path : `${siteUrl()}${path.startsWith('/') ? '' : '/'}${path}`)
 
 /** Langue de la balise `x-default` : la racine « / » redirige les visiteurs selon leur navigateur, avec l'anglais en repli. */

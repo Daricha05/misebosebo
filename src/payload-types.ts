@@ -977,6 +977,8 @@ export interface Media {
    * Droit d’usage de l’image et accord des personnes reconnaissables.
    */
   consent?: boolean | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -2348,6 +2350,8 @@ export interface MediaSelect<T extends boolean = true> {
   caption?: T;
   credit?: T;
   consent?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

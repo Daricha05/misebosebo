@@ -6,6 +6,7 @@ import * as migration_20261216_112415_m3_carte from './20261216_112415_m3_carte'
 import * as migration_20261216_120607_m4_seo_newsletter from './20261216_120607_m4_seo_newsletter';
 import * as migration_20261216_123335_m5_festival from './20261216_123335_m5_festival';
 import * as migration_20261216_125552_festival_video from './20261216_125552_festival_video';
+import * as migration_20261216_132026_m6_storage from './20261216_132026_m6_storage';
 
 export const migrations = [
   {
@@ -46,6 +47,11 @@ export const migrations = [
   {
     up: migration_20261216_125552_festival_video.up,
     down: migration_20261216_125552_festival_video.down,
-    name: '20261216_125552_festival_video'
+    name: '20261216_125552_festival_video',
+  },
+  {
+    up: migration_20261216_132026_m6_storage.up,
+    down: migration_20261216_132026_m6_storage.down,
+    name: '20261216_132026_m6_storage'
   },
 ];
