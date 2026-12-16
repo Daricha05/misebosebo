@@ -7,7 +7,8 @@ export const Media: CollectionConfig = {
   admin: { group: 'Contenus', defaultColumns: ['filename', 'alt', 'credit', 'consent'] },
   access: { read: anyone, create: staff, update: staff, delete: editors },
   upload: {
-    mimeTypes: ['image/*'],
+    // Vidéos courtes acceptées (bloc « Vidéo ») ; pour les vidéos longues, préférer YouTube / Vimeo (réseau mobile).
+    mimeTypes: ['image/*', 'video/mp4', 'video/webm'],
     focalPoint: true,
     imageSizes: [
       { name: 'thumb', width: 400 },

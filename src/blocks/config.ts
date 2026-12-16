@@ -372,6 +372,63 @@ export const SubmissionFormBlock: Block = {
   ],
 }
 
+export const VideoBlock: Block = {
+  slug: 'video',
+  labels: { singular: 'Vidéo', plural: 'Vidéos' },
+  fields: [
+    themeField,
+    ...sectionHeading(),
+    {
+      name: 'source',
+      type: 'radio',
+      defaultValue: 'embed',
+      options: [
+        { label: 'YouTube ou Vimeo (recommandé : léger sur réseau mobile)', value: 'embed' },
+        { label: 'Fichier de la médiathèque (MP4 / WebM, vidéo courte)', value: 'file' },
+      ],
+    },
+    {
+      name: 'url',
+      label: 'Lien de la vidéo',
+      type: 'text',
+      admin: {
+        condition: (_, s) => s?.source !== 'file',
+        description: 'Ex. https://www.youtube.com/watch?v=… , https://youtu.be/… ou https://vimeo.com/…',
+      },
+      validate: (v: string | null | undefined) => {
+        if (!v) return true
+        return /^(https?:\/\/)?((www|m)\.)?(youtube\.com|youtu\.be|youtube-nocookie\.com|vimeo\.com|player\.vimeo\.com)\//i.test(v.trim())
+          ? true
+          : 'Lien YouTube ou Vimeo attendu.'
+      },
+    },
+    {
+      name: 'file',
+      label: 'Fichier vidéo',
+      type: 'upload',
+      relationTo: 'media',
+      filterOptions: { mimeType: { contains: 'video' } },
+      admin: { condition: (_, s) => s?.source === 'file' },
+    },
+    {
+      name: 'poster',
+      label: 'Image d’aperçu',
+      type: 'upload',
+      relationTo: 'media',
+      filterOptions: { mimeType: { contains: 'image' } },
+      admin: { description: 'Affichée avant la lecture. Facultative pour YouTube (miniature de la vidéo utilisée).' },
+    },
+    { name: 'caption', label: 'Légende', type: 'text', localized: true },
+    {
+      name: 'emptyText',
+      label: 'Texte tant qu’aucune vidéo n’est renseignée',
+      type: 'text',
+      localized: true,
+      defaultValue: 'La vidéo sera bientôt en ligne.',
+    },
+  ],
+}
+
 export const ArtistsBlock: Block = {
   slug: 'artists',
   labels: { singular: 'Artistes (line-up)', plural: 'Artistes (line-up)' },
@@ -439,6 +496,7 @@ export const ALL_BLOCKS: Block[] = [
   CtaBlock,
   ContactFormBlock,
   SubmissionFormBlock,
+  VideoBlock,
   ArtistsBlock,
   NewsletterBlock,
   RichContentBlock,

@@ -883,6 +883,27 @@ export interface Page {
             kicker?: string | null;
             title?: string | null;
             intro?: string | null;
+            source?: ('embed' | 'file') | null;
+            /**
+             * Ex. https://www.youtube.com/watch?v=… , https://youtu.be/… ou https://vimeo.com/…
+             */
+            url?: string | null;
+            file?: (number | null) | Media;
+            /**
+             * Affichée avant la lecture. Facultative pour YouTube (miniature de la vidéo utilisée).
+             */
+            poster?: (number | null) | Media;
+            caption?: string | null;
+            emptyText?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'video';
+          }
+        | {
+            theme?: ('light' | 'sand' | 'terracotta' | 'green' | 'dark') | null;
+            kicker?: string | null;
+            title?: string | null;
+            intro?: string | null;
             source?: ('event' | 'manual') | null;
             event?: (number | null) | Event;
             artists?: (number | Artist)[] | null;
@@ -2019,6 +2040,22 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        video?:
+          | T
+          | {
+              theme?: T;
+              kicker?: T;
+              title?: T;
+              intro?: T;
+              source?: T;
+              url?: T;
+              file?: T;
+              poster?: T;
+              caption?: T;
+              emptyText?: T;
+              id?: T;
+              blockName?: T;
+            };
         artists?:
           | T
           | {
@@ -2693,6 +2730,7 @@ export interface UiLabel {
   artistsSoon?: string | null;
   artistOnStage?: string | null;
   artistLinks?: string | null;
+  videoPlay?: string | null;
   newsletterSubmit?: string | null;
   newsletterSent?: string | null;
   newsletterError?: string | null;
@@ -2893,6 +2931,7 @@ export interface UiLabelsSelect<T extends boolean = true> {
   artistsSoon?: T;
   artistOnStage?: T;
   artistLinks?: T;
+  videoPlay?: T;
   newsletterSubmit?: T;
   newsletterSent?: T;
   newsletterError?: T;

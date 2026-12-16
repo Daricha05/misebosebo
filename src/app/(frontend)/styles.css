@@ -303,3 +303,16 @@ h3.sub{font-family:var(--serif);font-size:24px;margin:36px 0 14px}
 .astage ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
 .astage .when{display:block;font-size:13.5px;font-weight:700;color:var(--mute);text-transform:capitalize}
 .plogo{position:relative}.plogo .img{object-fit:contain;padding:14px}
+
+/* ---------- Bloc vidéo ---------- */
+.vwrap{max-width:1080px}
+.vfig{margin:0}.vfig figcaption{margin-top:12px;font-size:14px;color:var(--mute)}.t-dark .vfig figcaption{color:inherit;opacity:.75}
+.vframe{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#171916;border:0;padding:0}
+.vframe iframe,.vframe video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.vposter{cursor:pointer;color:#fff}.vposter img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}.vposter:hover img{transform:scale(1.03)}
+.vposter::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.45))}
+.vplay{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#B94E35;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .2s}
+.vposter:hover .vplay,.vposter:focus-visible .vplay{transform:translate(-50%,-50%) scale(1.08)}.vplay svg{margin-left:4px}
+.vempty{display:grid;place-items:center;text-align:center;color:#FCFAF5}
+.vempty .media{position:absolute;inset:0}.vempty .media .img{width:100%;height:100%;object-fit:cover;filter:brightness(.45)}
+.vempty p{position:relative;z-index:1;margin:0;padding:0 24px;font-family:var(--serif);font-size:clamp(18px,2.2vw,26px)}

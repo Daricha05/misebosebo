@@ -121,6 +121,7 @@ async function run() {
       offline: 'Vous êtes hors ligne : les fiches déjà consultées restent disponibles.', offlineLink: 'Voir les fiches enregistrées', offlineTitle: 'Hors ligne',
       offlineText: 'Cette page n’a pas encore été consultée sur cet appareil. Voici les fiches disponibles sans connexion :',
       partnersInstitutional: 'Partenaires institutionnels', partnersSponsor: 'Sponsors officiels', partnersMedia: 'Partenaires médias', partnersTourism: 'Partenaires touristiques',
+      videoPlay: 'Lire la vidéo',
       eventProgram: 'Programme', programWith: 'Avec', artistsSoon: 'La programmation sera annoncée prochainement.', artistOnStage: 'Au programme', artistLinks: 'Écouter et suivre',
       newsletterSubmit: 'Je m’inscris', newsletterSent: 'Merci ! Confirmez votre inscription grâce au lien que nous venons de vous envoyer par e-mail.',
       newsletterError: 'Merci d’indiquer une adresse e-mail valide.', newsletterEmailSubject: 'Confirmez votre inscription à la newsletter',
@@ -152,6 +153,7 @@ async function run() {
       offline: 'You are offline: listings you have already viewed are still available.', offlineLink: 'See saved listings', offlineTitle: 'Offline',
       offlineText: 'This page has not been viewed on this device yet. Here are the listings available without a connection:',
       partnersInstitutional: 'Institutional partners', partnersSponsor: 'Official sponsors', partnersMedia: 'Media partners', partnersTourism: 'Tourism partners',
+      videoPlay: 'Play the video',
       eventProgram: 'Programme', programWith: 'With', artistsSoon: 'The line-up will be announced soon.', artistOnStage: 'On stage', artistLinks: 'Listen and follow',
       newsletterSubmit: 'Subscribe', newsletterSent: 'Thank you! Please confirm your subscription using the link we have just emailed you.',
       newsletterError: 'Please enter a valid email address.', newsletterEmailSubject: 'Please confirm your newsletter subscription',
@@ -183,6 +185,7 @@ async function run() {
       offline: 'Tsy misy tambajotra ianao: mbola azo jerena ireo lisitra efa nojerenao.', offlineLink: 'Jereo ireo lisitra voatahiry', offlineTitle: 'Tsy misy tambajotra',
       offlineText: 'Mbola tsy nojerena tamin’ity fitaovana ity ity pejy ity. Ireto ny lisitra azo jerena na tsy misy tambajotra aza:',
       partnersInstitutional: 'Mpiara-miasa ara-panjakana', partnersSponsor: 'Mpanohana ofisialy', partnersMedia: 'Haino aman-jery', partnersTourism: 'Fizahan-tany',
+      videoPlay: 'Alefaso ny horonan-tsary',
       eventProgram: 'Fandaharana', programWith: 'Miaraka amin’i', artistsSoon: 'Ho ambara tsy ho ela ny mpanakanto.', artistOnStage: 'Ao amin’ny fandaharana', artistLinks: 'Henoy sy araho',
       newsletterSubmit: 'Hisoratra anarana', newsletterSent: 'Misaotra! Hamafiso ny fisoratanao amin’ny alalan’ny rohy vao nalefanay tamin’ny mailakao.',
       newsletterError: 'Ampidiro adiresy mailaka marina azafady.', newsletterEmailSubject: 'Hamafiso ny fisoratanao amin’ny gazetiboky',
@@ -344,6 +347,11 @@ async function run() {
     }
   })
 
+  const VIDEO: Record<Lang, { t: string; e: string }> = {
+    fr: { t: 'Le festival en vidéo', e: 'La vidéo du festival sera bientôt en ligne.' },
+    en: { t: 'The festival on video', e: 'The festival video will be online soon.' },
+    mg: { t: 'Ny festival amin’ny horonan-tsary', e: 'Ho hita eto tsy ho ela ny horonan-tsarin’ny festival.' },
+  }
   const ARTISTS_TITLE: Record<Lang, string> = { fr: 'Les artistes', en: 'The artists', mg: 'Ireo mpanakanto' }
   const festival = await createPage('festival', (l) => {
     const x = f(l)
@@ -352,6 +360,7 @@ async function run() {
       layout: [
         { blockType: 'hero', size: 'page', kicker: T[l].home.fk, title: x.t, text: x.p, image: M('troupe') },
         { blockType: 'textImage', kicker: x.k, title: x.h, lead: x.d, image: M('fete'), highlight: { word: 'Mirehareha', label: x.tl, text: x.tt } },
+        { blockType: 'video', theme: 'dark', kicker: x.k, title: VIDEO[l].t, source: 'embed', poster: M('troupe'), emptyText: VIDEO[l].e },
         { blockType: 'categoryGrid', theme: 'green', title: x.xh, items: x.items.map(([title, img]: string[]) => ({ title, text: '', image: M(img) })) },
         { blockType: 'program', kicker: x.pk, title: x.ph, intro: x.pp, event: fest.id },
         { blockType: 'artists', theme: 'sand', kicker: x.pk, title: ARTISTS_TITLE[l], source: 'event', event: fest.id },

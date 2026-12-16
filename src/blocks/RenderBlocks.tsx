@@ -12,6 +12,8 @@ import { Checklist, ProgramTabs, RequestForm, type ProgramDay } from '@/componen
 import { MapView } from '@/components/map'
 import { NewsletterForm } from '@/components/newsletter'
 import { eventArtistIds, programDays } from '@/utilities/program'
+import { parseVideoUrl } from '@/utilities/video'
+import { VideoPlayer } from '@/components/video'
 import { mapLabels, mapPoints } from '@/utilities/map'
 import { LightboxGallery, Rail } from '@/components/gallery'
 import { SubmissionForm } from '@/components/submission'
@@ -27,7 +29,7 @@ type P<T extends Block['blockType']> = { b: B<T>; p: string; c: Ctx }
 const BLOCK_LABEL: Record<string, string> = {
   hero: 'Hero', textImage: 'Texte + image', categoryGrid: 'Catégories', listings: 'Fiches', iconCards: 'Cartes',
   featuredEvent: 'Événement', program: 'Programme', news: 'Actualités', gallery: 'Galerie', editorialRows: 'Rangées',
-  guide: 'Guide', partners: 'Partenaires', map: 'Carte', cta: 'Appel à l’action', contactForm: 'Formulaire', submissionForm: 'Proposer un établissement', artists: 'Artistes', newsletter: 'Newsletter', richContent: 'Texte',
+  guide: 'Guide', partners: 'Partenaires', map: 'Carte', cta: 'Appel à l’action', contactForm: 'Formulaire', submissionForm: 'Proposer un établissement', video: 'Vidéo', artists: 'Artistes', newsletter: 'Newsletter', richContent: 'Texte',
 }
 
 const th = (t?: string | null) => (t && t !== 'light' ? ` t-${t}` : '')
@@ -300,6 +302,41 @@ function Program({ b, p, c }: P<'program'>) {
       <div className="in">
         <Head b={b} p={p} c={c} />
         <ProgramTabs days={programDays(ev, c.locale)} emptyText={b.intro || ''} withLabel={c.ui.programWith} />
+      </div>
+    </section>
+  )
+}
+
+/* ---------------------------------------------------------------- video */
+function VideoBlock({ b, p, c }: P<'video'>) {
+  const embed = b.source !== 'file' ? parseVideoUrl(b.url) : null
+  const file = b.source === 'file' && b.file && typeof b.file === 'object' ? (b.file as MediaDoc) : null
+  const posterDoc = b.poster && typeof b.poster === 'object' ? (b.poster as MediaDoc) : null
+  const poster = posterDoc?.sizes?.hero?.url || posterDoc?.url || embed?.thumbnail || null
+  const ready = Boolean(embed || file?.url)
+  return (
+    <section className={`band${th(b.theme)}`} id="video">
+      <div className="in vwrap">
+        <Head b={b} p={p} c={c} />
+        {ready ? (
+          <figure className="vfig">
+            <VideoPlayer
+              embedSrc={embed?.src}
+              fileSrc={file?.url}
+              fileType={file?.mimeType}
+              poster={poster}
+              title={b.title || b.caption || c.ui.videoPlay}
+              playLabel={c.ui.videoPlay}
+            />
+            <E as="figcaption" value={b.caption} path={`${p}.caption`} target={c.target} />
+          </figure>
+        ) : (
+          // Pas encore de vidéo : on l'annonce, sans lecteur factice
+          <div className={`vframe vempty${posterDoc ? ' has-img' : ''}`}>
+            {posterDoc && <Media m={posterDoc} size="hero" className="media" />}
+            <E as="p" value={b.emptyText} path={`${p}.emptyText`} target={c.target} />
+          </div>
+        )}
       </div>
     </section>
   )
@@ -629,6 +666,7 @@ const REGISTRY: { [K in Block['blockType']]: (props: P<K>) => React.ReactNode | 
   cta: Cta,
   contactForm: ContactForm,
   submissionForm: SubmissionFormBlock,
+  video: VideoBlock,
   artists: ArtistsBlock,
   newsletter: NewsletterBlock,
   richContent: RichContent,

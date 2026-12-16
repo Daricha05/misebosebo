@@ -192,6 +192,7 @@ const ui: [string, string, string][] = [
   ['artistsSoon', 'Artistes : programmation pas encore annoncée', 'La programmation sera annoncée prochainement.'],
   ['artistOnStage', 'Artiste : titre « au programme »', 'Au programme'],
   ['artistLinks', 'Artiste : titre des liens', 'Écouter et suivre'],
+  ['videoPlay', 'Vidéo : bouton lecture (lecteurs d’écran)', 'Lire la vidéo'],
   // Newsletter (double opt-in)
   ['newsletterSubmit', 'Newsletter : bouton d’inscription', 'Je m’inscris'],
   ['newsletterSent', 'Newsletter : message après inscription', 'Merci ! Confirmez votre inscription grâce au lien que nous venons de vous envoyer par e-mail.'],
