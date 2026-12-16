@@ -11,7 +11,7 @@ Visiteur ──► Supabase Storage : images et vidéos servies directement (buc
 Build Vercel ──► migrations : pooler « session », port 5432 (DATABASE_URL_MIGRATE)
 ```
 
-Régions conseillées : Supabase **Paris (eu-west-3)** et Vercel **cdg1** (déjà réglé dans `vercel.json`). La base et
+Régions : Supabase **Irlande (eu-west-1)** et Vercel **dub1** (Dublin, réglé dans `vercel.json`). La base et
 les fonctions doivent être dans la même région.
 
 ---
