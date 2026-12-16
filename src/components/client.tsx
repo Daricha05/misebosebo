@@ -207,9 +207,19 @@ export function RequestForm({
 }
 
 /* ----------------------------------------------------- Programme (onglets) */
-export type ProgramDay = { date: string; weekday: string; day: string; month: string; title?: string | null; sessions: { period?: string | null; time?: string | null; title?: string | null; venue?: string | null; description?: string | null }[] }
+export type ProgramSession = {
+  period?: string | null
+  time?: string | null
+  title?: string | null
+  venue?: string | null
+  /** Fiche de l'annuaire reliée à la séance */
+  venueHref?: string | null
+  description?: string | null
+  artists?: { name: string; href: string }[]
+}
+export type ProgramDay = { date: string; weekday: string; day: string; month: string; title?: string | null; sessions: ProgramSession[] }
 
-export function ProgramTabs({ days, emptyText }: { days: ProgramDay[]; emptyText: string }) {
+export function ProgramTabs({ days, emptyText, withLabel = '' }: { days: ProgramDay[]; emptyText: string; withLabel?: string }) {
   const [d, setD] = useState(0)
   if (!days.length) return <p className="note">{emptyText}</p>
   const cur = days[d]
@@ -236,7 +246,21 @@ export function ProgramTabs({ days, emptyText }: { days: ProgramDay[]; emptyText
                 <dl>
                   {s.title && (<><dt>•</dt><dd style={{ fontStyle: 'normal', color: 'inherit' }}>{s.title}</dd></>)}
                   {s.time && (<><dt>⏱</dt><dd>{s.time}</dd></>)}
-                  {s.venue && (<><dt>⌖</dt><dd>{s.venue}</dd></>)}
+                  {s.venue && (<><dt>⌖</dt><dd>{s.venueHref ? <Link href={s.venueHref}>{s.venue}</Link> : s.venue}</dd></>)}
+                  {!!s.artists?.length && (
+                    <>
+                      <dt>♪</dt>
+                      <dd className="with">
+                        {withLabel && <span>{withLabel} </span>}
+                        {s.artists.map((a, j) => (
+                          <React.Fragment key={a.href}>
+                            {j > 0 && ', '}
+                            <Link href={a.href}>{a.name}</Link>
+                          </React.Fragment>
+                        ))}
+                      </dd>
+                    </>
+                  )}
                   {s.description && (<><dt>…</dt><dd>{s.description}</dd></>)}
                 </dl>
               </div>

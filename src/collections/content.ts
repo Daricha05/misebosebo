@@ -327,6 +327,14 @@ export const Events: CollectionConfig = {
             },
             { name: 'title', label: 'Activité', type: 'text', localized: true },
             { name: 'venue', label: 'Lieu', type: 'text', localized: true },
+            {
+              name: 'place',
+              label: 'Lieu (fiche de l’annuaire)',
+              type: 'relationship',
+              relationTo: 'listings',
+              admin: { description: 'Facultatif : relie la séance à une fiche (lien et itinéraire sur le site).' },
+            },
+            { name: 'artists', label: 'Artistes', type: 'relationship', relationTo: 'artists', hasMany: true },
             { name: 'description', type: 'textarea', localized: true },
           ],
         },
@@ -343,14 +351,49 @@ export const Events: CollectionConfig = {
 export const Artists: CollectionConfig = {
   slug: 'artists',
   labels: { singular: 'Artiste', plural: 'Artistes' },
-  admin: { group: 'Agenda', useAsTitle: 'name' },
+  admin: {
+    group: 'Agenda',
+    useAsTitle: 'name',
+    defaultColumns: ['name', 'discipline', 'origin', 'isDemo'],
+    description: 'Uniquement des artistes confirmés par les organisateurs. Reliez-les aux séances du programme (Événements → Programme).',
+    livePreview: { url: ({ data, locale }) => previewUrl('artists', data?.slug, locale?.code) },
+    preview: (data, { locale }) => previewUrl('artists', data?.slug as string, locale),
+  },
   access: { read: anyone, create: editors, update: editors, delete: editors },
   fields: [
-    { name: 'name', type: 'text', required: true },
+    { name: 'name', label: 'Nom', type: 'text', required: true },
+    slugField({ useAsSlug: 'name' }),
     { name: 'photo', type: 'upload', relationTo: 'media' },
-    { name: 'origin', type: 'text', localized: true },
-    { name: 'bio', type: 'textarea', localized: true },
-    { name: 'link', type: 'text' },
+    {
+      type: 'row',
+      fields: [
+        { name: 'discipline', label: 'Discipline (ex. Chant traditionnel, Danse)', type: 'text', localized: true },
+        { name: 'origin', label: 'Origine', type: 'text', localized: true },
+      ],
+    },
+    { name: 'bio', label: 'Présentation', type: 'textarea', localized: true },
+    {
+      name: 'links',
+      label: 'Liens (écouter, suivre)',
+      type: 'array',
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'network',
+              type: 'select',
+              required: true,
+              options: ['facebook', 'instagram', 'youtube', 'tiktok', 'spotify', 'soundcloud', 'website'],
+            },
+            { name: 'url', type: 'text', required: true },
+          ],
+        },
+      ],
+    },
+    { name: 'link', label: 'Ancien lien (remplacé par « Liens »)', type: 'text', admin: { hidden: true } },
+    seoFields,
+    demoFlag,
   ],
 }
 
@@ -362,7 +405,7 @@ export const Partners: CollectionConfig = {
   access: { read: anyone, create: editors, update: editors, delete: editors },
   fields: [
     { name: 'name', type: 'text', required: true },
-    { name: 'logo', type: 'upload', relationTo: 'media' },
+    { name: 'logo', type: 'upload', relationTo: 'media', admin: { description: 'Logo sur fond transparent ou blanc (PNG / SVG converti). Sans logo, le nom est affiché.' } },
     {
       name: 'category',
       type: 'select',

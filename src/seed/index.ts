@@ -65,7 +65,7 @@ async function run() {
     process.exit(0)
   }
   if (force) {
-    for (const c of ['pages', 'posts', 'listings', 'submissions', 'taxonomies', 'events', 'categories', 'partners', 'media'] as const) {
+    for (const c of ['pages', 'posts', 'listings', 'submissions', 'taxonomies', 'events', 'artists', 'categories', 'partners', 'media'] as const) {
       await payload.delete({ collection: c, where: { id: { exists: true } } })
     }
   }
@@ -120,6 +120,8 @@ async function run() {
       mapArea: 'Rechercher dans cette zone', mapAreaReset: 'Toute la région', mapEmpty: 'Aucun lieu ne correspond à ces filtres dans cette zone.',
       offline: 'Vous êtes hors ligne : les fiches déjà consultées restent disponibles.', offlineLink: 'Voir les fiches enregistrées', offlineTitle: 'Hors ligne',
       offlineText: 'Cette page n’a pas encore été consultée sur cet appareil. Voici les fiches disponibles sans connexion :',
+      partnersInstitutional: 'Partenaires institutionnels', partnersSponsor: 'Sponsors officiels', partnersMedia: 'Partenaires médias', partnersTourism: 'Partenaires touristiques',
+      eventProgram: 'Programme', programWith: 'Avec', artistsSoon: 'La programmation sera annoncée prochainement.', artistOnStage: 'Au programme', artistLinks: 'Écouter et suivre',
       newsletterSubmit: 'Je m’inscris', newsletterSent: 'Merci ! Confirmez votre inscription grâce au lien que nous venons de vous envoyer par e-mail.',
       newsletterError: 'Merci d’indiquer une adresse e-mail valide.', newsletterEmailSubject: 'Confirmez votre inscription à la newsletter',
       newsletterEmailText: 'Bonjour, vous avez demandé à recevoir les actualités de Discover Fitovinagny. Confirmez votre inscription en ouvrant ce lien (valable 48 heures) :',
@@ -149,6 +151,8 @@ async function run() {
       mapArea: 'Search this area', mapAreaReset: 'Whole region', mapEmpty: 'No place matches these filters in this area.',
       offline: 'You are offline: listings you have already viewed are still available.', offlineLink: 'See saved listings', offlineTitle: 'Offline',
       offlineText: 'This page has not been viewed on this device yet. Here are the listings available without a connection:',
+      partnersInstitutional: 'Institutional partners', partnersSponsor: 'Official sponsors', partnersMedia: 'Media partners', partnersTourism: 'Tourism partners',
+      eventProgram: 'Programme', programWith: 'With', artistsSoon: 'The line-up will be announced soon.', artistOnStage: 'On stage', artistLinks: 'Listen and follow',
       newsletterSubmit: 'Subscribe', newsletterSent: 'Thank you! Please confirm your subscription using the link we have just emailed you.',
       newsletterError: 'Please enter a valid email address.', newsletterEmailSubject: 'Please confirm your newsletter subscription',
       newsletterEmailText: 'Hello, you asked to receive news from Discover Fitovinagny. Please confirm your subscription by opening this link (valid for 48 hours):',
@@ -178,6 +182,8 @@ async function run() {
       mapArea: 'Hikaroka amin’ity faritra ity', mapAreaReset: 'Ny faritra manontolo', mapEmpty: 'Tsy misy toerana mifanaraka amin’ireo sivana ireo eto amin’ity faritra ity.',
       offline: 'Tsy misy tambajotra ianao: mbola azo jerena ireo lisitra efa nojerenao.', offlineLink: 'Jereo ireo lisitra voatahiry', offlineTitle: 'Tsy misy tambajotra',
       offlineText: 'Mbola tsy nojerena tamin’ity fitaovana ity ity pejy ity. Ireto ny lisitra azo jerena na tsy misy tambajotra aza:',
+      partnersInstitutional: 'Mpiara-miasa ara-panjakana', partnersSponsor: 'Mpanohana ofisialy', partnersMedia: 'Haino aman-jery', partnersTourism: 'Fizahan-tany',
+      eventProgram: 'Fandaharana', programWith: 'Miaraka amin’i', artistsSoon: 'Ho ambara tsy ho ela ny mpanakanto.', artistOnStage: 'Ao amin’ny fandaharana', artistLinks: 'Henoy sy araho',
       newsletterSubmit: 'Hisoratra anarana', newsletterSent: 'Misaotra! Hamafiso ny fisoratanao amin’ny alalan’ny rohy vao nalefanay tamin’ny mailakao.',
       newsletterError: 'Ampidiro adiresy mailaka marina azafady.', newsletterEmailSubject: 'Hamafiso ny fisoratanao amin’ny gazetiboky',
       newsletterEmailText: 'Salama, nangataka ny handray ny vaovaon’i Discover Fitovinagny ianao. Hamafiso ny fisoratanao amin’ny fanokafana ity rohy ity (manan-kery 48 ora):',
@@ -338,6 +344,7 @@ async function run() {
     }
   })
 
+  const ARTISTS_TITLE: Record<Lang, string> = { fr: 'Les artistes', en: 'The artists', mg: 'Ireo mpanakanto' }
   const festival = await createPage('festival', (l) => {
     const x = f(l)
     return {
@@ -347,7 +354,8 @@ async function run() {
         { blockType: 'textImage', kicker: x.k, title: x.h, lead: x.d, image: M('fete'), highlight: { word: 'Mirehareha', label: x.tl, text: x.tt } },
         { blockType: 'categoryGrid', theme: 'green', title: x.xh, items: x.items.map(([title, img]: string[]) => ({ title, text: '', image: M(img) })) },
         { blockType: 'program', kicker: x.pk, title: x.ph, intro: x.pp, event: fest.id },
-        { blockType: 'partners', theme: 'sand', kicker: x.ck, title: T[l].fest.ch, intro: '', emptySlotLabel: T[l].ui.tba, ctaText: x.ch, ctaLabel: x.b1 },
+        { blockType: 'artists', theme: 'sand', kicker: x.pk, title: ARTISTS_TITLE[l], source: 'event', event: fest.id },
+        { blockType: 'partners', theme: 'sand', kicker: x.ck, title: T[l].fest.ch, intro: '', emptySlotLabel: T[l].ui.tba, emptySlots: 4, ctaText: x.ch, ctaLabel: x.b1 },
         { blockType: 'contactForm', kind: 'partner', kicker: x.ck, title: x.b2, intro: '' },
       ],
     }

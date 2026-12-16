@@ -39,11 +39,14 @@ export const Media = ({
   size = 'card',
   className = 'media',
   priority,
+  alt,
 }: {
   m: MediaRef
   size?: 'thumb' | 'card' | 'hero'
   className?: string
   priority?: boolean
+  /** Remplace le texte alternatif de la médiathèque (ex. nom du partenaire pour son logo). */
+  alt?: string
 }) => {
   if (!isMedia(m) || !m.url) return <div className={className} />
   const src = m.sizes?.[size]?.url || m.url
@@ -53,7 +56,7 @@ export const Media = ({
       <img
         className="img"
         src={src}
-        alt={m.alt || ''}
+        alt={alt ?? m.alt ?? ''}
         loading={priority ? 'eager' : 'lazy'}
         decoding="async"
         style={{ objectPosition: focal }}

@@ -2,7 +2,12 @@ import React from 'react'
 import { notFound } from 'next/navigation'
 import { isLocale, type Locale } from '@/i18n/locales'
 import { ContentSM } from '@/services/content/ContentSM'
-import { getReadContext } from '@/utilities/data'
+import { getGlobals, getReadContext } from '@/utilities/data'
+import { ProgramTabs } from '@/components/client'
+import { ArtistGrid } from '@/blocks/RenderBlocks'
+import { eventArtistIds, programDays } from '@/utilities/program'
+import { docPath } from '@/utilities/preview'
+import { eventJsonLd, jsonLdHtml } from '@/utilities/seo'
 import { RichText } from '@/components/ui'
 import { Editable as E } from '@/components/edit/Editable'
 import { EditTargetMarker } from '@/components/edit/EditProvider'
@@ -30,13 +35,28 @@ export default async function EventPage({ params }: Props) {
   const { locale: raw, slug } = await params
   if (!isLocale(raw)) notFound()
   const locale = raw as Locale
-  const { user, draft } = await getReadContext()
+  const [{ uiMap: ui, settings }, { user, draft }] = await Promise.all([getGlobals(locale), getReadContext()])
   const ev = await ContentSM.event(slug, { locale, user, draft })
   if (!ev) notFound()
   const target = { collection: 'events' as const, id: ev.id }
+  const days = programDays(ev, locale)
+  const artists = await ContentSM.artistsByIds(eventArtistIds(ev), { locale, user, draft })
+  const ld = eventJsonLd({
+    name: ev.title,
+    url: docPath('events', ev.slug, locale),
+    startDate: ev.startDate,
+    endDate: ev.endDate,
+    description: ev.excerpt,
+    image: ev.cover,
+    venue: ev.venue,
+    performers: artists.filter((a) => !a.isDemo).map((a) => ({ name: a.name, url: docPath('artists', a.slug, locale) })),
+    organizer: settings.siteName,
+    inLanguage: locale,
+  })
   return (
     <>
       <EditTargetMarker {...target} label={ev.title} />
+      {!ev.isDemo && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(ld)} />}
       <PageHero image={ev.cover} title={ev.title} text={[ev.dateLabel, ev.venue].filter(Boolean).join(' · ')} locale={locale} />
       <section className="band">
         <div className="in" style={{ maxWidth: 820 }}>
@@ -44,6 +64,25 @@ export default async function EventPage({ params }: Props) {
           <RichText data={ev.description} />
         </div>
       </section>
+      {days.length > 0 && (
+        <section className="band t-sand" id="programme">
+          <div className="in">
+            <div className="head">
+              <div>
+                <h2>{ui.eventProgram}</h2>
+              </div>
+            </div>
+            <ProgramTabs days={days} emptyText="" withLabel={ui.programWith} />
+          </div>
+        </section>
+      )}
+      {artists.length > 0 && (
+        <section className="band" id="artistes">
+          <div className="in">
+            <ArtistGrid artists={artists} c={{ locale, ui }} />
+          </div>
+        </section>
+      )}
     </>
   )
 }

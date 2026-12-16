@@ -13,6 +13,8 @@ export const docPath = (collection: string, slug?: string | null, locale?: strin
       return `/${l}/listing/${slug}`
     case 'events':
       return `/${l}/events/${slug}`
+    case 'artists':
+      return `/${l}/artists/${slug}`
     default:
       return `/${l}`
   }

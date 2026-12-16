@@ -803,6 +803,10 @@ export interface Page {
             title?: string | null;
             intro?: string | null;
             emptySlotLabel?: string | null;
+            /**
+             * Complète chaque catégorie jusqu’à ce nombre. 0 : les catégories sans partenaire sont masquées.
+             */
+            emptySlots?: number | null;
             ctaText?: string | null;
             ctaLabel?: string | null;
             id?: string | null;
@@ -873,6 +877,22 @@ export interface Page {
             id?: string | null;
             blockName?: string | null;
             blockType: 'submissionForm';
+          }
+        | {
+            theme?: ('light' | 'sand' | 'terracotta' | 'green' | 'dark') | null;
+            kicker?: string | null;
+            title?: string | null;
+            intro?: string | null;
+            source?: ('event' | 'manual') | null;
+            event?: (number | null) | Event;
+            artists?: (number | Artist)[] | null;
+            /**
+             * Sinon le libellé « artistsSoon » est utilisé.
+             */
+            emptyText?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'artists';
           }
         | {
             theme?: ('light' | 'sand' | 'terracotta' | 'green' | 'dark') | null;
@@ -1216,6 +1236,11 @@ export interface Event {
               time?: string | null;
               title?: string | null;
               venue?: string | null;
+              /**
+               * Facultatif : relie la séance à une fiche (lien et itinéraire sur le site).
+               */
+              place?: (number | null) | Listing;
+              artists?: (number | Artist)[] | null;
               description?: string | null;
               id?: string | null;
             }[]
@@ -1245,16 +1270,46 @@ export interface Event {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Uniquement des artistes confirmés par les organisateurs. Reliez-les aux séances du programme (Événements → Programme).
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "artists".
  */
 export interface Artist {
   id: number;
   name: string;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
   photo?: (number | null) | Media;
+  discipline?: string | null;
   origin?: string | null;
   bio?: string | null;
+  links?:
+    | {
+        network: 'facebook' | 'instagram' | 'youtube' | 'tiktok' | 'spotify' | 'soundcloud' | 'website';
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
   link?: string | null;
+  /**
+   * Laisser vide pour utiliser automatiquement le titre, le résumé et l’image principale.
+   */
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+  };
+  /**
+   * Affiche un badge « Démo » sur le site. À décocher pour les vraies fiches.
+   */
+  isDemo?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1361,6 +1416,9 @@ export interface Submission {
 export interface Partner {
   id: number;
   name: string;
+  /**
+   * Logo sur fond transparent ou blanc (PNG / SVG converti). Sans logo, le nom est affiché.
+   */
   logo?: (number | null) | Media;
   category: 'institutional' | 'sponsor' | 'media' | 'tourism';
   url?: string | null;
@@ -1895,6 +1953,7 @@ export interface PagesSelect<T extends boolean = true> {
               title?: T;
               intro?: T;
               emptySlotLabel?: T;
+              emptySlots?: T;
               ctaText?: T;
               ctaLabel?: T;
               id?: T;
@@ -1957,6 +2016,20 @@ export interface PagesSelect<T extends boolean = true> {
               intro?: T;
               rightsText?: T;
               successMessage?: T;
+              id?: T;
+              blockName?: T;
+            };
+        artists?:
+          | T
+          | {
+              theme?: T;
+              kicker?: T;
+              title?: T;
+              intro?: T;
+              source?: T;
+              event?: T;
+              artists?: T;
+              emptyText?: T;
               id?: T;
               blockName?: T;
             };
@@ -2164,6 +2237,8 @@ export interface EventsSelect<T extends boolean = true> {
               time?: T;
               title?: T;
               venue?: T;
+              place?: T;
+              artists?: T;
               description?: T;
               id?: T;
             };
@@ -2189,10 +2264,28 @@ export interface EventsSelect<T extends boolean = true> {
  */
 export interface ArtistsSelect<T extends boolean = true> {
   name?: T;
+  generateSlug?: T;
+  slug?: T;
   photo?: T;
+  discipline?: T;
   origin?: T;
   bio?: T;
+  links?:
+    | T
+    | {
+        network?: T;
+        url?: T;
+        id?: T;
+      };
   link?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  isDemo?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -2591,6 +2684,15 @@ export interface UiLabel {
   offlineLink?: string | null;
   offlineTitle?: string | null;
   offlineText?: string | null;
+  partnersInstitutional?: string | null;
+  partnersSponsor?: string | null;
+  partnersMedia?: string | null;
+  partnersTourism?: string | null;
+  eventProgram?: string | null;
+  programWith?: string | null;
+  artistsSoon?: string | null;
+  artistOnStage?: string | null;
+  artistLinks?: string | null;
   newsletterSubmit?: string | null;
   newsletterSent?: string | null;
   newsletterError?: string | null;
@@ -2782,6 +2884,15 @@ export interface UiLabelsSelect<T extends boolean = true> {
   offlineLink?: T;
   offlineTitle?: T;
   offlineText?: T;
+  partnersInstitutional?: T;
+  partnersSponsor?: T;
+  partnersMedia?: T;
+  partnersTourism?: T;
+  eventProgram?: T;
+  programWith?: T;
+  artistsSoon?: T;
+  artistOnStage?: T;
+  artistLinks?: T;
   newsletterSubmit?: T;
   newsletterSent?: T;
   newsletterError?: T;

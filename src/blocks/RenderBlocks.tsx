@@ -1,6 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
-import type { Event, Listing, Media as MediaDoc, Page, Partner, Post } from '@/payload-types'
+import type { Artist, Event, Listing, Media as MediaDoc, Page, Partner, Post } from '@/payload-types'
 import type { Locale } from '@/i18n/locales'
 import { ContentSM } from '@/services/content/ContentSM'
 import { LISTING_TYPE_VALUES } from '@/i18n/listingTypes'
@@ -11,6 +11,7 @@ import { ListingCard } from '@/components/ListingCard'
 import { Checklist, ProgramTabs, RequestForm, type ProgramDay } from '@/components/client'
 import { MapView } from '@/components/map'
 import { NewsletterForm } from '@/components/newsletter'
+import { eventArtistIds, programDays } from '@/utilities/program'
 import { mapLabels, mapPoints } from '@/utilities/map'
 import { LightboxGallery, Rail } from '@/components/gallery'
 import { SubmissionForm } from '@/components/submission'
@@ -26,7 +27,7 @@ type P<T extends Block['blockType']> = { b: B<T>; p: string; c: Ctx }
 const BLOCK_LABEL: Record<string, string> = {
   hero: 'Hero', textImage: 'Texte + image', categoryGrid: 'Catégories', listings: 'Fiches', iconCards: 'Cartes',
   featuredEvent: 'Événement', program: 'Programme', news: 'Actualités', gallery: 'Galerie', editorialRows: 'Rangées',
-  guide: 'Guide', partners: 'Partenaires', map: 'Carte', cta: 'Appel à l’action', contactForm: 'Formulaire', submissionForm: 'Proposer un établissement', newsletter: 'Newsletter', richContent: 'Texte',
+  guide: 'Guide', partners: 'Partenaires', map: 'Carte', cta: 'Appel à l’action', contactForm: 'Formulaire', submissionForm: 'Proposer un établissement', artists: 'Artistes', newsletter: 'Newsletter', richContent: 'Texte',
 }
 
 const th = (t?: string | null) => (t && t !== 'light' ? ` t-${t}` : '')
@@ -292,30 +293,58 @@ function FeaturedEvent({ b, p, c }: P<'featuredEvent'>) {
 }
 
 /* -------------------------------------------------------------- program */
-const MG_DAYS = ['Alahady', 'Alatsinainy', 'Talata', 'Alarobia', 'Alakamisy', 'Zoma', 'Asabotsy']
-const MG_MONTHS = ['Janoary', 'Febroary', 'Martsa', 'Aprily', 'Mey', 'Jona', 'Jolay', 'Aogositra', 'Septambra', 'Oktobra', 'Novambra', 'Desambra']
-const dayParts = (iso: string, locale: Locale) => {
-  const d = new Date(iso)
-  if (locale === 'mg') return { weekday: MG_DAYS[d.getUTCDay()], day: String(d.getUTCDate()), month: `${MG_MONTHS[d.getUTCMonth()].slice(0, 3)}. ${d.getUTCFullYear()}` }
-  const f = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { ...o, timeZone: 'UTC' }).format(d)
-  return { weekday: f({ weekday: 'long' }), day: f({ day: 'numeric' }), month: `${f({ month: 'short' })} ${d.getUTCFullYear()}` }
-}
-
 function Program({ b, p, c }: P<'program'>) {
   const ev = typeof b.event === 'object' ? (b.event as Event) : null
-  const days: ProgramDay[] = (ev?.program ?? []).map((d) => ({
-    date: d.date,
-    ...dayParts(d.date, c.locale),
-    title: d.title,
-    sessions: (d.sessions ?? []).map((s) => ({ period: s.period, time: s.time, title: s.title, venue: s.venue, description: s.description })),
-  }))
   return (
     <section className={`band${th(b.theme)}`}>
       <div className="in">
         <Head b={b} p={p} c={c} />
-        <ProgramTabs days={days} emptyText={b.intro || ''} />
+        <ProgramTabs days={programDays(ev, c.locale)} emptyText={b.intro || ''} withLabel={c.ui.programWith} />
       </div>
     </section>
+  )
+}
+
+/* -------------------------------------------------------------- artists */
+async function ArtistsBlock({ b, p, c }: P<'artists'>) {
+  const ref = (v: unknown) => (v && typeof v === 'object' ? (v as { id: number }).id : (v as number))
+  let ids: number[]
+  if (b.source === 'manual') ids = (b.artists ?? []).map(ref)
+  else {
+    const evRef = b.event ? ref(b.event) : null
+    // Le bloc n'a l'événement qu'à la profondeur 1 : on relit l'événement pour ses séances
+    const ev = evRef ? await ContentSM.eventById(evRef, { locale: c.locale, draft: c.draft, user: c.user }) : null
+    ids = eventArtistIds(ev)
+  }
+  const artists = await ContentSM.artistsByIds(ids, { locale: c.locale, draft: c.draft, user: c.user })
+  return (
+    <section className={`band${th(b.theme)}`} id="artistes">
+      <div className="in">
+        <Head b={b} p={p} c={c} />
+        {artists.length ? (
+          <ArtistGrid artists={artists} c={c} />
+        ) : b.emptyText ? (
+          <E as="p" className="note" value={b.emptyText} path={`${p}.emptyText`} target={c.target} />
+        ) : (
+          <p className="note">{c.ui.artistsSoon}</p>
+        )}
+      </div>
+    </section>
+  )
+}
+
+export function ArtistGrid({ artists, c }: { artists: Artist[]; c: Pick<Ctx, 'locale' | 'ui'> }) {
+  return (
+    <div className="artists">
+      {artists.map((a) => (
+        <Link key={a.id} className="artist" href={docPath('artists', a.slug, c.locale)}>
+          <div className="ph">{a.photo ? <Media m={a.photo as MediaDoc} size="card" className="media" /> : <span aria-hidden="true">{a.name.slice(0, 1)}</span>}</div>
+          {a.isDemo && <span className="demo">{c.ui.demoBadge}</span>}
+          <b>{a.name}</b>
+          <small>{[a.discipline, a.origin].filter(Boolean).join(' · ')}</small>
+        </Link>
+      ))}
+    </div>
   )
 }
 
@@ -443,28 +472,37 @@ function Guide({ b, p, c }: P<'guide'>) {
 const PARTNER_CATS = ['institutional', 'sponsor', 'media', 'tourism'] as const
 async function Partners({ b, p, c }: P<'partners'>) {
   const all = await ContentSM.partners()
-  const catLabel: Record<string, Record<Locale, string>> = {
-    institutional: { fr: 'Partenaires institutionnels', en: 'Institutional partners', mg: 'Mpiara-miasa ara-panjakana' },
-    sponsor: { fr: 'Sponsors officiels', en: 'Official sponsors', mg: 'Mpanohana ofisialy' },
-    media: { fr: 'Partenaires médias', en: 'Media partners', mg: 'Haino aman-jery' },
-    tourism: { fr: 'Partenaires touristiques', en: 'Tourism partners', mg: 'Fizahan-tany' },
+  const catLabel: Record<string, string> = {
+    institutional: c.ui.partnersInstitutional,
+    sponsor: c.ui.partnersSponsor,
+    media: c.ui.partnersMedia,
+    tourism: c.ui.partnersTourism,
   }
+  const slots = b.emptySlots ?? 4
   return (
     <section className={`band${th(b.theme)}`}>
       <div className="in">
         <Head b={b} p={p} c={c} />
         {PARTNER_CATS.map((cat) => {
           const list: Partner[] = all.filter((x) => x.category === cat)
+          if (!list.length && !slots) return null
           return (
             <div className="prow" key={cat}>
-              <h3>{catLabel[cat][c.locale]}</h3>
+              <h3>{catLabel[cat]}</h3>
               <div className="slots">
-                {list.map((x) => (
-                  <a key={x.id} href={x.url || '#'} target="_blank" rel="noreferrer" title={x.name} style={{ position: 'relative' }}>
-                    {x.logo ? <Media m={x.logo} className="media" /> : x.name}
-                  </a>
-                ))}
-                {Array.from({ length: Math.max(0, 4 - list.length) }).map((_, k) => (
+                {list.map((x) => {
+                  const inner = x.logo ? <Media m={x.logo} className="media" alt={x.name} /> : x.name
+                  return x.url ? (
+                    <a key={x.id} href={x.url} target="_blank" rel="noreferrer" title={x.name} className="plogo">
+                      {inner}
+                    </a>
+                  ) : (
+                    <div key={x.id} title={x.name} className="plogo">
+                      {inner}
+                    </div>
+                  )
+                })}
+                {Array.from({ length: Math.max(0, slots - list.length) }).map((_, k) => (
                   <div key={k}>{b.emptySlotLabel}</div>
                 ))}
               </div>
@@ -591,6 +629,7 @@ const REGISTRY: { [K in Block['blockType']]: (props: P<K>) => React.ReactNode | 
   cta: Cta,
   contactForm: ContactForm,
   submissionForm: SubmissionFormBlock,
+  artists: ArtistsBlock,
   newsletter: NewsletterBlock,
   richContent: RichContent,
 }

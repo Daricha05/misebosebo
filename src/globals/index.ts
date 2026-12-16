@@ -182,6 +182,16 @@ const ui: [string, string, string][] = [
   ['offlineLink', 'Hors ligne : lien vers les fiches enregistrées', 'Voir les fiches enregistrées'],
   ['offlineTitle', 'Hors ligne : titre de la page', 'Hors ligne'],
   ['offlineText', 'Hors ligne : texte de la page', 'Cette page n’a pas encore été consultée sur cet appareil. Voici les fiches disponibles sans connexion :'],
+  // Festival
+  ['partnersInstitutional', 'Partenaires : catégorie institutionnelle', 'Partenaires institutionnels'],
+  ['partnersSponsor', 'Partenaires : catégorie sponsors', 'Sponsors officiels'],
+  ['partnersMedia', 'Partenaires : catégorie médias', 'Partenaires médias'],
+  ['partnersTourism', 'Partenaires : catégorie tourisme', 'Partenaires touristiques'],
+  ['eventProgram', 'Événement : titre du programme', 'Programme'],
+  ['programWith', 'Programme : « avec » (artistes d’une séance)', 'Avec'],
+  ['artistsSoon', 'Artistes : programmation pas encore annoncée', 'La programmation sera annoncée prochainement.'],
+  ['artistOnStage', 'Artiste : titre « au programme »', 'Au programme'],
+  ['artistLinks', 'Artiste : titre des liens', 'Écouter et suivre'],
   // Newsletter (double opt-in)
   ['newsletterSubmit', 'Newsletter : bouton d’inscription', 'Je m’inscris'],
   ['newsletterSent', 'Newsletter : message après inscription', 'Merci ! Confirmez votre inscription grâce au lien que nous venons de vous envoyer par e-mail.'],

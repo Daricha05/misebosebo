@@ -283,3 +283,23 @@ a{text-decoration-thickness:1px}
 .nlform input[aria-invalid=true]{border-color:var(--t)}
 .nlform .err{flex-basis:100%;margin:2px 0 0 12px;color:var(--t);font-size:14px}
 .nl .note{margin-top:14px}
+
+/* ---------- M5 : festival (artistes, programme, partenaires) ---------- */
+.artists{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px}
+.artist{position:relative;display:flex;flex-direction:column;gap:4px;color:inherit}
+.artist .ph{aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--sand);display:grid;place-items:center;margin-bottom:8px}
+.artist .ph .media,.artist .ph .img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.artist:hover .img{transform:scale(1.04)}
+.artist .ph span{font-family:var(--serif);font-size:64px;color:var(--mute)}
+.artist b{font-family:var(--serif);font-size:20px;line-height:1.2}.artist small{color:var(--mute);font-size:14px}
+.artist .demo{position:absolute;top:10px;left:10px}
+.t-sand .artist .ph{background:#FCFAF5}
+.pday .with span{color:var(--mute)}.pday .with a{text-decoration:underline;text-underline-offset:3px}
+.pday dd a{text-decoration:underline;text-underline-offset:3px}
+h3.sub{font-family:var(--serif);font-size:24px;margin:36px 0 14px}
+.alinks{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.alinks a{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:999px;background:var(--sand);font-weight:500}
+.astage{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.astage>li{padding:18px 20px;border-radius:8px;background:var(--sand)}.astage>li>a b{font-family:var(--serif);font-size:19px}
+.astage ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.astage .when{display:block;font-size:13.5px;font-weight:700;color:var(--mute);text-transform:capitalize}
+.plogo{position:relative}.plogo .img{object-fit:contain;padding:14px}

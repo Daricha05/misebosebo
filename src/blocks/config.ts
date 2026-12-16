@@ -289,6 +289,15 @@ export const PartnersBlock: Block = {
     themeField,
     ...sectionHeading(),
     { name: 'emptySlotLabel', label: 'Libellé des emplacements vides', type: 'text', localized: true },
+    {
+      name: 'emptySlots',
+      label: 'Emplacements « à venir » par catégorie',
+      type: 'number',
+      defaultValue: 4,
+      min: 0,
+      max: 8,
+      admin: { description: 'Complète chaque catégorie jusqu’à ce nombre. 0 : les catégories sans partenaire sont masquées.' },
+    },
     { name: 'ctaText', type: 'text', localized: true },
     { name: 'ctaLabel', type: 'text', localized: true },
   ],
@@ -363,6 +372,33 @@ export const SubmissionFormBlock: Block = {
   ],
 }
 
+export const ArtistsBlock: Block = {
+  slug: 'artists',
+  labels: { singular: 'Artistes (line-up)', plural: 'Artistes (line-up)' },
+  fields: [
+    themeField,
+    ...sectionHeading(),
+    {
+      name: 'source',
+      type: 'radio',
+      defaultValue: 'event',
+      options: [
+        { label: 'Artistes d’un événement (fiche + programme)', value: 'event' },
+        { label: 'Sélection manuelle', value: 'manual' },
+      ],
+    },
+    { name: 'event', type: 'relationship', relationTo: 'events', admin: { condition: (_, s) => s?.source !== 'manual' } },
+    { name: 'artists', type: 'relationship', relationTo: 'artists', hasMany: true, admin: { condition: (_, s) => s?.source === 'manual' } },
+    {
+      name: 'emptyText',
+      label: 'Texte si aucun artiste',
+      type: 'text',
+      localized: true,
+      admin: { description: 'Sinon le libellé « artistsSoon » est utilisé.' },
+    },
+  ],
+}
+
 export const NewsletterBlock: Block = {
   slug: 'newsletter',
   labels: { singular: 'Inscription newsletter', plural: 'Inscriptions newsletter' },
@@ -403,6 +439,7 @@ export const ALL_BLOCKS: Block[] = [
   CtaBlock,
   ContactFormBlock,
   SubmissionFormBlock,
+  ArtistsBlock,
   NewsletterBlock,
   RichContentBlock,
 ]

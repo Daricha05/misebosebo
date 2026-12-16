@@ -37,6 +37,49 @@ const ogImage = (m: unknown, fallbackAlt: string) => {
   return [{ url: absoluteUrl(pick.url), width: pick.width ?? undefined, height: pick.height ?? undefined, alt: media.alt || fallbackAlt }]
 }
 
+/**
+ * Données structurées schema.org « Event » (résultats enrichis Google). Uniquement des informations saisies dans le
+ * back-office : rien n'est ajouté si le champ est vide (pas de prix ni d'horaire inventés).
+ */
+export function eventJsonLd(o: {
+  name: string
+  url: string
+  startDate: string
+  endDate?: string | null
+  description?: string | null
+  image?: unknown
+  venue?: string | null
+  locality?: string
+  performers: { name: string; url: string }[]
+  organizer?: string | null
+  inLanguage: Locale
+}) {
+  const img = ogImage(o.image, o.name)?.[0]?.url
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: o.name,
+    url: absoluteUrl(o.url),
+    startDate: o.startDate.slice(0, 10),
+    ...(o.endDate ? { endDate: o.endDate.slice(0, 10) } : {}),
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    inLanguage: o.inLanguage,
+    ...(o.description ? { description: clip(o.description, 300) } : {}),
+    ...(img ? { image: [img] } : {}),
+    location: {
+      '@type': 'Place',
+      name: o.venue || o.locality || 'Fitovinagny',
+      address: { '@type': 'PostalAddress', addressRegion: 'Fitovinagny', addressCountry: 'MG', ...(o.locality ? { addressLocality: o.locality } : {}) },
+    },
+    ...(o.performers.length ? { performer: o.performers.map((p) => ({ '@type': 'PerformingGroup', name: p.name, url: absoluteUrl(p.url) })) } : {}),
+    ...(o.organizer ? { organizer: { '@type': 'Organization', name: o.organizer, url: siteUrl() } } : {}),
+  }
+}
+
+/** Balise <script type="application/ld+json"> sûre (« < » échappé). */
+export const jsonLdHtml = (data: unknown) => ({ __html: JSON.stringify(data).replace(/</g, '\\u003c') })
+
 export function buildMetadata(o: {
   locale: Locale
   /** Chemin sans préfixe de langue : '' (accueil), '/map', '/listing/slug'… */

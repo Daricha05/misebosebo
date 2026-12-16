@@ -112,6 +112,11 @@ PROMPTS/                      prompts Claude Code par jalon (voir ROADMAP.md)
   - Bloc `newsletter` → `NewsletterSA` → collection `subscribers` (fermée à l'API) → `BrevoST`.
   - Double opt-in : le lien de l'e-mail ouvre `/[locale]/newsletter?token=…`, et la confirmation se fait par un bouton (les antivirus de messagerie ouvrent les liens). Seule l'empreinte SHA-256 du jeton est stockée.
   - L'abonné n'est ajouté à la liste Brevo (`BREVO_LIST_ID`) qu'après confirmation. Sans `BREVO_API_KEY`, l'e-mail passe par l'adaptateur Payload (console en dev). `BREVO_SANDBOX=1` : aucun envoi réel.
+- **Festival (M5)** :
+  - Chaque séance du programme (`events.program.sessions`) peut être reliée à ses artistes et à une fiche de l'annuaire (`place`). `src/utilities/program.ts` prépare les jours pour `ProgramTabs`.
+  - Pages `/[locale]/artists/[slug]` : la page liste les séances où l'artiste joue. Bloc `artists` : line-up d'un événement ou sélection manuelle.
+  - La page événement affiche le programme, le line-up et le JSON-LD schema.org `Event` (`eventJsonLd`). Il ne contient que des données saisies : jamais de tarif, et les artistes de démo sont exclus.
+  - Les catégories de partenaires sont des libellés `ui-labels`. Le nombre d'emplacements « à venir » se règle dans le bloc (`emptySlots`, 0 = catégories vides masquées).
 - **Mon voyage** : favoris en `localStorage` (`fito-trip`, `src/components/trip.tsx`), aucun stockage serveur ; `/[locale]/trip?ids=…` affiche un voyage partagé.
 - Jalons et prompts prêts à l'emploi : `ROADMAP.md` + `PROMPTS/`. Maquettes de référence : `docs/prototype/`.
 - `payload run` attend la fin du module : les scripts utilisent un `await` de premier niveau.
