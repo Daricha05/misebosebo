@@ -10,6 +10,12 @@ import { AdminBar } from '@/components/edit/AdminBar'
 import { LivePreviewListener, MobileNav, SiteHeader } from '@/components/client'
 import { SiteFooter } from '@/components/SiteFooter'
 import { hrefOf } from '@/components/ui'
+import { Toaster } from '@/components/trip'
+import type { SearchLabels } from '@/components/search'
+
+/** Seuls les libellés utiles à l'en-tête sont envoyés au client. */
+const HEADER_KEYS = ['search', 'searchTitle', 'searchHint', 'searchPopular', 'searchNone', 'searchKeys', 'searchPages', 'searchListings', 'searchEvents', 'searchNews', 'demoBadge', 'close', 'trip'] as const
+const headerLabels = (ui: Record<string, string>) => Object.fromEntries(HEADER_KEYS.map((k) => [k, ui[k] ?? ''])) as SearchLabels & { trip: string }
 
 export const dynamic = 'force-dynamic'
 
@@ -28,7 +34,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const { locale: raw } = await params
   if (!isLocale(raw)) notFound()
   const locale = raw as Locale
-  const [{ settings, header, footer }, user, draft] = await Promise.all([getGlobals(locale), currentUser(), draftMode()])
+  const [{ settings, header, footer, uiMap: ui }, user, draft] = await Promise.all([getGlobals(locale), currentUser(), draftMode()])
 
   const nav = (header.nav ?? [])
     .map((n, i) => ({ href: hrefOf(n.link, locale) || '#', label: n.link?.label || '', path: `nav.${i}.link.label` }))
@@ -55,10 +61,12 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             tagline={settings.tagline || ''}
             nav={nav}
             banner={settings.bannerEnabled ? settings.bannerText : null}
+            ui={headerLabels(ui)}
           />
           <main>{children}</main>
           <SiteFooter locale={locale} settings={settings} footer={footer} />
           <MobileNav items={mobile} />
+          <Toaster />
           {user && <AdminBar name={user.name} role={user.role} />}
           {draft.isEnabled && <LivePreviewListener serverURL={process.env.NEXT_PUBLIC_SERVER_URL || ''} />}
         </EditProvider>

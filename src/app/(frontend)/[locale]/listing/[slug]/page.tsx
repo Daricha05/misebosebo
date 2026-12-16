@@ -5,7 +5,9 @@ import { isLocale, type Locale } from '@/i18n/locales'
 import { ContentSM } from '@/services/content/ContentSM'
 import { getGlobals, getReadContext } from '@/utilities/data'
 import { AMENITY, EXPLORE, SUB_LABEL, TYPE_LABEL, subOf } from '@/i18n/dict'
-import { Icon, Media, RichText } from '@/components/ui'
+import { Icon, RichText } from '@/components/ui'
+import { LightboxGallery } from '@/components/gallery'
+import { FavButton } from '@/components/trip'
 import { Editable as E } from '@/components/edit/Editable'
 import { EditTargetMarker } from '@/components/edit/EditProvider'
 import { RequestForm } from '@/components/client'
@@ -64,13 +66,7 @@ export default async function ListingPage({ params }: Props) {
             </p>
             <E as="p" className="lead" value={d.excerpt} path="excerpt" target={target} multiline style={{ fontSize: 21, lineHeight: 1.5 }} />
             <RichText data={d.description} />
-            {!!d.gallery?.length && (
-              <div className="gal">
-                {d.gallery.map((m, i) => (
-                  <Media key={i} m={m} />
-                ))}
-              </div>
-            )}
+            {!!d.gallery?.length && <LightboxGallery images={d.gallery} ui={{ close: ui.close, prev: ui.prev, next: ui.next }} />}
             {d.type === 'stay' && !!d.stay?.amenities?.length && (
               <>
                 <h3 style={{ margin: '28px 0 12px' }}>{ui.amenities}</h3>
@@ -97,6 +93,7 @@ export default async function ListingPage({ params }: Props) {
               </dl>
             )}
             <div className="acts">
+              <FavButton id={d.id} variant="button" ui={{ tripAdd: ui.tripAdd, tripAdded: ui.tripAdded, tripRemoved: ui.tripRemoved }} />
               {dir && <a className="btn green" href={dir} target="_blank" rel="noreferrer"><Icon n="nav" s={17} />{ui.directions}</a>}
               {wa && <a className="btn wa" href={wa} target="_blank" rel="noreferrer"><Icon n="chat" s={17} />{ui.whatsapp}</a>}
               {tel && <a className="btn soft" href={tel}><Icon n="phone" s={17} />{ui.call}</a>}

@@ -82,6 +82,8 @@ PROMPTS/                      prompts Claude Code par jalon (voir ROADMAP.md)
 
 ## Points d'attention
 - **Next.js 16** : API et conventions différentes de versions antérieures — lire le guide concerné dans `node_modules/next/dist/docs/` avant d'écrire du code Next (voir `AGENTS.md`, régénéré par `next dev` : ne pas le supprimer).
+- **Recherche** : `@payloadcms/plugin-search` alimente la collection `search` (une entrée par document publié et par langue) ; `searchBeforeSync` (`src/hooks/searchSync.ts`) y copie un texte normalisé sans accents (`searchText`) interrogé par `SearchSA`. Après import de contenus existants (ex. en production après migration), utiliser le bouton « Reindex » de la collection dans l'admin.
+- **Mon voyage** : favoris en `localStorage` (`fito-trip`, `src/components/trip.tsx`), aucun stockage serveur ; `/[locale]/trip?ids=…` affiche un voyage partagé.
 - Jalons et prompts prêts à l'emploi : `ROADMAP.md` + `PROMPTS/`. Maquettes de référence : `docs/prototype/`.
 - `payload run` attend la fin du module : les scripts utilisent un `await` de premier niveau.
 - Le front lit Payload en direct (rendu dynamique) ; la Live Preview passe par `/next/preview` (utilisateur connecté requis).

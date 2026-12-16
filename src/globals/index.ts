@@ -131,6 +131,31 @@ const ui: [string, string, string][] = [
   ['mapLink', 'Lien vers la carte', 'Carte'],
   ['contactTitle', 'Titre du bloc contact (fiche)', 'Contacter cet établissement'],
   ['mapNote', 'Note sous la carte', 'Les points sans coordonnées vérifiées ne sont pas affichés.'],
+  // Commun
+  ['close', 'Bouton fermer', 'Fermer'],
+  ['prev', 'Bouton précédent', 'Précédent'],
+  ['next', 'Bouton suivant', 'Suivant'],
+  // Recherche globale
+  ['searchTitle', 'Recherche : titre (bouton loupe)', 'Rechercher dans Fitovinagny'],
+  ['searchHint', 'Recherche : titre des suggestions', 'Recherches fréquentes'],
+  ['searchPopular', 'Recherche : suggestions (séparées par des virgules)', 'Plage, Pirogue, Café, Festival, Lodge'],
+  ['searchNone', 'Recherche : aucun résultat', 'Aucun résultat. Essayez « plage », « café » ou « pirogue ».'],
+  ['searchKeys', 'Recherche : aide clavier', '↑ ↓ pour naviguer · Entrée pour ouvrir · Échap pour fermer'],
+  ['searchPages', 'Recherche : groupe Pages', 'Pages'],
+  ['searchListings', 'Recherche : groupe Fiches', 'Fiches'],
+  ['searchEvents', 'Recherche : groupe Événements', 'Événements'],
+  ['searchNews', 'Recherche : groupe Actualités', 'Actualités'],
+  // Mon voyage
+  ['trip', 'Mon voyage : titre', 'Mon voyage'],
+  ['tripEmpty', 'Mon voyage : liste vide', 'Touchez le cœur d’une fiche pour l’enregistrer ici et construire votre voyage.'],
+  ['tripAdd', 'Mon voyage : ajouter', 'Ajouter à mon voyage'],
+  ['tripAdded', 'Mon voyage : ajouté', 'Ajouté à mon voyage'],
+  ['tripRemoved', 'Mon voyage : retiré', 'Retiré de mon voyage'],
+  ['tripShare', 'Mon voyage : partager', 'Partager mon voyage'],
+  ['tripCopied', 'Mon voyage : lien copié', 'Lien copié'],
+  ['tripShared', 'Mon voyage : titre d’un voyage partagé', 'Voyage partagé'],
+  ['tripSaveAll', 'Mon voyage : tout enregistrer (voyage partagé)', 'Tout ajouter à mon voyage'],
+  ['tripMine', 'Mon voyage : revenir à ma liste', 'Voir mon voyage'],
 ]
 
 export const UiLabels: GlobalConfig = {

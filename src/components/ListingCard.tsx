@@ -5,6 +5,7 @@ import type { Locale } from '@/i18n/locales'
 import { SUB_LABEL, AMENITY, subOf } from '@/i18n/dict'
 import { Icon, Media } from './ui'
 import { docPath } from '@/utilities/preview'
+import { FavButton } from './trip'
 
 const TYPE_ICON: Record<string, string> = { place: 'mountain', restaurant: 'utensils', stay: 'bed', activity: 'compass', artisan: 'scissors' }
 
@@ -30,6 +31,7 @@ export function ListingCard({ d, locale, ui }: { d: Listing; locale: Locale; ui:
           </span>
         )}
       </Link>
+      <FavButton id={d.id} title={d.title} ui={{ tripAdd: ui.tripAdd, tripAdded: ui.tripAdded, tripRemoved: ui.tripRemoved }} />
       <div className="bd">
         <h3>
           <Link href={href}>{d.title}</Link>

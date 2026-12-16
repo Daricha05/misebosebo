@@ -77,6 +77,7 @@ export interface Config {
     media: Media;
     requests: Request;
     users: User;
+    search: Search;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -94,6 +95,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     requests: RequestsSelect<false> | RequestsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    search: SearchSelect<false> | SearchSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -1225,6 +1227,45 @@ export interface Request {
   createdAt: string;
 }
 /**
+ * This is a collection of automatically created search results. These results are used by the global site search and will be updated automatically as documents in the CMS are created or updated.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "search".
+ */
+export interface Search {
+  id: number;
+  title?: string | null;
+  priority?: number | null;
+  doc:
+    | {
+        relationTo: 'pages';
+        value: number | Page;
+      }
+    | {
+        relationTo: 'listings';
+        value: number | Listing;
+      }
+    | {
+        relationTo: 'events';
+        value: number | Event;
+      }
+    | {
+        relationTo: 'posts';
+        value: number | Post;
+      };
+  excerpt?: string | null;
+  slug?: string | null;
+  listingType?: string | null;
+  isDemo?: boolean | null;
+  cover?: (number | null) | Media;
+  /**
+   * Texte normalisé (sans accents) utilisé par la recherche du site.
+   */
+  searchText?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -1287,6 +1328,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'users';
         value: number | User;
+      } | null)
+    | ({
+        relationTo: 'search';
+        value: number | Search;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -2006,6 +2051,23 @@ export interface UsersSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "search_select".
+ */
+export interface SearchSelect<T extends boolean = true> {
+  title?: T;
+  priority?: T;
+  doc?: T;
+  excerpt?: T;
+  slug?: T;
+  listingType?: T;
+  isDemo?: T;
+  cover?: T;
+  searchText?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -2211,6 +2273,28 @@ export interface UiLabel {
   mapLink?: string | null;
   contactTitle?: string | null;
   mapNote?: string | null;
+  close?: string | null;
+  prev?: string | null;
+  next?: string | null;
+  searchTitle?: string | null;
+  searchHint?: string | null;
+  searchPopular?: string | null;
+  searchNone?: string | null;
+  searchKeys?: string | null;
+  searchPages?: string | null;
+  searchListings?: string | null;
+  searchEvents?: string | null;
+  searchNews?: string | null;
+  trip?: string | null;
+  tripEmpty?: string | null;
+  tripAdd?: string | null;
+  tripAdded?: string | null;
+  tripRemoved?: string | null;
+  tripShare?: string | null;
+  tripCopied?: string | null;
+  tripShared?: string | null;
+  tripSaveAll?: string | null;
+  tripMine?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2351,6 +2435,28 @@ export interface UiLabelsSelect<T extends boolean = true> {
   mapLink?: T;
   contactTitle?: T;
   mapNote?: T;
+  close?: T;
+  prev?: T;
+  next?: T;
+  searchTitle?: T;
+  searchHint?: T;
+  searchPopular?: T;
+  searchNone?: T;
+  searchKeys?: T;
+  searchPages?: T;
+  searchListings?: T;
+  searchEvents?: T;
+  searchNews?: T;
+  trip?: T;
+  tripEmpty?: T;
+  tripAdd?: T;
+  tripAdded?: T;
+  tripRemoved?: T;
+  tripShare?: T;
+  tripCopied?: T;
+  tripShared?: T;
+  tripSaveAll?: T;
+  tripMine?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

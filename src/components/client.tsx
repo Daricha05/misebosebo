@@ -7,6 +7,8 @@ import { Icon, Logo } from './ui'
 import { Editable } from './edit/Editable'
 import { submitRequest } from '@/app/(frontend)/actions'
 import { LOCALES } from '@/i18n/locales'
+import { SearchButton, type SearchLabels } from './search'
+import { TripLink } from './trip'
 import 'mapbox-gl/dist/mapbox-gl.css'
 
 /* ---------------------------------------------------------- Live preview */
@@ -39,12 +41,14 @@ export function SiteHeader({
   tagline,
   nav,
   banner,
+  ui,
 }: {
   locale: string
   siteName: string
   tagline: string
   nav: NavItem[]
   banner?: string | null
+  ui: SearchLabels & { trip: string }
 }) {
   const [solid, setSolid] = useState(false)
   const [open, setOpen] = useState(false)
@@ -85,6 +89,8 @@ export function SiteHeader({
             ))}
           </nav>
           <div className="tools">
+            <SearchButton locale={locale} ui={ui} />
+            <TripLink locale={locale} label={ui.trip} />
             <Link className="ib tmap" href={`/${locale}/map`} aria-label="Carte">
               <Icon n="map" />
             </Link>

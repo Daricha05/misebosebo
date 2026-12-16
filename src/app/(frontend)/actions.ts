@@ -7,6 +7,8 @@ import { revalidatePath } from 'next/cache'
 import { getPayloadClient } from '@/services/content/ContentSM'
 import { InlineEditSA, type InlineEditInput } from '@/services/inline-edit/InlineEditSA'
 import { RequestSA, type RequestInput } from '@/services/requests/RequestSA'
+import { SearchSA, type SearchGroup } from '@/services/search/SearchSA'
+import { TripSA } from '@/services/trip/TripSA'
 import type { User } from '@/payload-types'
 
 export async function currentUser(): Promise<User | null> {
@@ -27,4 +29,12 @@ export async function saveInline(input: InlineEditInput): Promise<{ ok: true; pu
 
 export async function submitRequest(input: RequestInput) {
   return RequestSA.submit(input)
+}
+
+export async function search(q: string, locale: string): Promise<SearchGroup[]> {
+  return SearchSA.search(q, locale)
+}
+
+export async function tripListings(ids: number[], locale: string) {
+  return TripSA.listings(ids, locale)
 }

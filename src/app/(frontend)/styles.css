@@ -225,3 +225,20 @@ a{text-decoration-thickness:1px}
 .ph p.crumb{display:block}
 .final h2{color:#FCFAF5}
 .big{text-decoration:none}.fest .fdate{font-size:clamp(40px,5vw,72px)}
+/* ---- M1 : recherche globale ---- */
+.sres a{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;padding:8px;border-radius:6px;text-decoration:none;color:inherit}.sres a:hover,.sres a.on{background:var(--sand)}
+.sres .ph0{display:grid;place-items:center;background:var(--sand);color:var(--tx)}.sres .ph0 svg{position:static;width:20px;height:20px}
+.skeys{margin-top:28px}@media(hover:none){.skeys{display:none}}
+/* ---- M1 : lightbox ---- */
+.gal .gbtn{border:0;padding:0;background:none;display:block;border-radius:6px;overflow:hidden;cursor:zoom-in}.gal .gbtn .media{border-radius:0}.gal .gbtn:hover .img{transform:scale(1.03)}.gal .img{transition:transform .5s}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(14,13,12,.94);display:grid;place-items:center;padding:64px 16px 24px;animation:fade .2s;color:#F3EBDD}
+.lb figure{margin:0;max-width:min(1200px,100%);display:flex;flex-direction:column;gap:12px}.lb img{max-width:100%;max-height:calc(100vh - 160px);object-fit:contain;border-radius:4px;display:block;margin:0 auto}
+.lb figcaption{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:baseline;font-size:14.5px}.lb figcaption small{color:#bfb3a2}.lb .lbn{margin-left:auto;font-variant-numeric:tabular-nums;color:#bfb3a2}
+.lb .ib{position:absolute;background:rgba(252,250,245,.12);color:#FCFAF5}.lb .ib:hover{background:rgba(252,250,245,.24)}.lbx{top:14px;right:14px}.lbp,.lbnx{top:50%;transform:translateY(-50%)}.lbp{left:12px}.lbnx{right:12px}
+@media(max-width:600px){.lbp,.lbnx{top:auto;bottom:14px;transform:none}.lb{padding-bottom:76px}}
+/* ---- M1 : carrousels ---- */
+.railw .rnav{justify-content:flex-end;margin-bottom:12px}.rnav button{color:inherit;cursor:pointer}.rnav button:disabled{opacity:.35;cursor:default}.rnav button:disabled:hover{background:var(--sand);color:inherit}
+@media(hover:none) and (max-width:560px){.railw .rnav{display:none}}
+/* ---- M1 : Mon voyage ---- */
+.fav-btn.on svg{fill:currentColor;color:var(--t)}
+@media(max-width:380px){.hd .ib{width:42px;height:42px}.tools{gap:2px}}

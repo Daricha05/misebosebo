@@ -1,5 +1,6 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { searchPlugin } from '@payloadcms/plugin-search'
 import path from 'path'
 import { buildConfig } from 'payload'
 import { fr } from '@payloadcms/translations/languages/fr'
@@ -13,6 +14,7 @@ import { Artists, Categories, Events, Listings, Pages, Partners, Posts, Requests
 import { Footer, Header, Settings, UiLabels } from './globals'
 import { DEFAULT_LOCALE, LOCALES } from './i18n/locales'
 import { migrations } from './migrations'
+import { searchBeforeSync } from './hooks/searchSync'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -52,4 +54,26 @@ export default buildConfig({
     prodMigrations: migrations,
   }),
   sharp,
+  plugins: [
+    // Recherche globale : un index par document publié, synchronisé à chaque enregistrement (une entrée par langue).
+    searchPlugin({
+      collections: ['pages', 'listings', 'events', 'posts'],
+      localize: true,
+      defaultPriorities: { pages: 10, listings: 20, events: 30, posts: 40 },
+      beforeSync: searchBeforeSync,
+      searchOverrides: {
+        labels: { singular: 'Résultat de recherche', plural: 'Index de recherche' },
+        admin: { group: 'Administration', defaultColumns: ['title', 'listingType', 'priority'] },
+        fields: ({ defaultFields }) => [
+          ...defaultFields,
+          { name: 'excerpt', type: 'textarea', localized: true, admin: { readOnly: true } },
+          { name: 'slug', type: 'text', index: true, admin: { readOnly: true, position: 'sidebar' } },
+          { name: 'listingType', type: 'text', admin: { readOnly: true, position: 'sidebar' } },
+          { name: 'isDemo', type: 'checkbox', admin: { readOnly: true, position: 'sidebar' } },
+          { name: 'cover', type: 'upload', relationTo: 'media', admin: { readOnly: true, position: 'sidebar' } },
+          { name: 'searchText', type: 'textarea', localized: true, admin: { readOnly: true, description: 'Texte normalisé (sans accents) utilisé par la recherche du site.' } },
+        ],
+      },
+    }),
+  ],
 })

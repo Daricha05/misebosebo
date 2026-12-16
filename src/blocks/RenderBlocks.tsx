@@ -8,6 +8,7 @@ import { Btn, formatDate, hrefOf, Icon, Media, RichText } from '@/components/ui'
 import { Editable as E, BlockFrame } from '@/components/edit/Editable'
 import { ListingCard } from '@/components/ListingCard'
 import { Checklist, MapView, ProgramTabs, RequestForm, type ProgramDay } from '@/components/client'
+import { LightboxGallery, Rail } from '@/components/gallery'
 import { docPath } from '@/utilities/preview'
 import type { EditTarget } from '@/services/content/ContentSM'
 import type { User } from '@/payload-types'
@@ -174,7 +175,7 @@ async function Listings({ b, p, c }: P<'listings'>) {
   const cards = items.map((d) => <ListingCard key={d.id} d={d} locale={c.locale} ui={c.ui} />)
   const list =
     b.display === 'rail' ? (
-      <div className="rail">{cards}</div>
+      <Rail ui={{ prev: c.ui.prev, next: c.ui.next }}>{cards}</Rail>
     ) : b.display === 'mosaic' ? (
       <div className="xgrid">
         {items.slice(0, 5).map((d) => (
@@ -362,11 +363,7 @@ function Gallery({ b, p, c }: P<'gallery'>) {
     <section className={`band${th(b.theme)}`}>
       <div className="in">
         <Head b={b} p={p} c={c} />
-        <div className="gal">
-          {(b.images ?? []).map((m, j) => (
-            <Media key={j} m={m as MediaDoc} />
-          ))}
-        </div>
+        <LightboxGallery images={(b.images ?? []) as MediaDoc[]} ui={{ close: c.ui.close, prev: c.ui.prev, next: c.ui.next }} />
       </div>
     </section>
   )
