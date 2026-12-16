@@ -4,11 +4,11 @@ Portail touristique et culturel du Sud-Est de Madagascar, entièrement administr
 Next.js 16 + Payload CMS 3 (back-office intégré) + PostgreSQL. Contenus en français, anglais et malgache.
 
 ## Démarrage (Windows, macOS, Linux)
-Prérequis : Node.js 22.23.5+ (ou 24.22.3+), Docker Desktop (pour PostgreSQL).
+Prérequis : Node.js 22.23.5+ (ou 24.22.3+), PostgreSQL 16+ installé localement (service démarré, port 5432).
 
 ```bash
-cp .env.example .env            # puis renseigner PAYLOAD_SECRET, PREVIEW_SECRET, SEED_ADMIN_*
-docker compose up -d db         # PostgreSQL 16 sur le port 5432
+cp .env.example .env            # puis renseigner DATABASE_URL (mot de passe postgres local), PAYLOAD_SECRET, PREVIEW_SECRET, SEED_ADMIN_*
+createdb -U postgres misebosebo # crée la base (une seule fois)
 npm install
 npm run seed                    # pages, annuaire de démonstration, festival, navigation
 npm run dev

@@ -1,4 +1,8 @@
-# CLAUDE.md — MISEBOSEBO · Discover Fitovinagny
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## MISEBOSEBO · Discover Fitovinagny
 
 Portail touristique et culturel de la région Fitovinagny (Sud-Est de Madagascar), porté par le Festival Misebosebo.
 **Règle n° 1 : tout ce qui s'affiche sur le front est géré dans le back-office.** Aucun texte éditorial en dur dans le code.
@@ -18,7 +22,9 @@ npm run generate:importmap  # après ajout d'un composant admin personnalisé
 npm run typecheck
 npm run migrate:create <nom> && npm run migrate   # production (le push auto n'est actif qu'en dev)
 ```
-Postgres local : `docker compose up -d db`. Poste de dev sous **Windows** : utiliser PowerShell ou Git Bash ; les scripts passent par `cross-env`.
+Pas de suite de tests ni de linter : la vérification = `npm run typecheck` + `npx payload run src/scripts/check-roles.ts` (droits d'édition en ligne par rôle) + contrôle manuel FR / EN / MG.
+Premier lancement : `cp .env.example .env` (renseigner `PAYLOAD_SECRET`, `PREVIEW_SECRET`, `SEED_ADMIN_*`), puis seed.
+Postgres : installation locale native (pas de Docker), PostgreSQL 17 sous Windows, service `postgresql-x64-17`, base `misebosebo` sur le port 5432 (créer avec `createdb -U postgres misebosebo`). Poste de dev sous **Windows** : utiliser PowerShell ou Git Bash ; les scripts passent par `cross-env`.
 
 ## Arborescence
 ```
@@ -67,7 +73,16 @@ PROMPTS/                      prompts Claude Code par jalon (voir ROADMAP.md)
 | editor | tout | oui | non |
 | contributor | ses actualités / fiches / événements | non (brouillons) | non |
 
+## Flux de données (vue d'ensemble — détail dans `docs/ARCHITECTURE.md`)
+- **Lecture** : pages Server Components → `src/utilities/data.ts` (`getGlobals`, `getReadContext` mis en cache par requête avec `react.cache`) → `ContentSM` → Local API Payload. Pas d'appel HTTP vers l'API.
+- **Écriture** : `actions.ts` → `XxxSA` → `XxxSM`. L'édition en ligne passe par `InlineEditSA.save()`, qui vérifie la langue, le chemin et le type de champ, puis reconstruit la racine du champ (ex. tout `layout` de la langue) avant d'écrire.
+- **Hooks** (`src/hooks/contentHooks.ts`) : `setAuthor`, `contributorsSaveDrafts` (un contributeur ne publie jamais), `setPublishedAt` ; `src/utilities/revalidate.ts` invalide le cache Next après chaque modification.
+- **Langue** : `src/app/(frontend)/route.ts` redirige `/` selon `Accept-Language` (`pickLocale`, repli visiteur = `en`) ; le repli des *contenus* reste `fr`.
+- **Schéma** : `push` automatique en dev uniquement ; en prod, migrations versionnées dans `src/migrations` exécutées au démarrage (`prodMigrations`).
+
 ## Points d'attention
+- **Next.js 16** : API et conventions différentes de versions antérieures — lire le guide concerné dans `node_modules/next/dist/docs/` avant d'écrire du code Next (voir `AGENTS.md`, régénéré par `next dev` : ne pas le supprimer).
+- Jalons et prompts prêts à l'emploi : `ROADMAP.md` + `PROMPTS/`. Maquettes de référence : `docs/prototype/`.
 - `payload run` attend la fin du module : les scripts utilisent un `await` de premier niveau.
 - Le front lit Payload en direct (rendu dynamique) ; la Live Preview passe par `/next/preview` (utilisateur connecté requis).
 - Les numéros malgaches sont normalisés par `PhoneST` (+261…), les liens WhatsApp sont générés côté serveur.
