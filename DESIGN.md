@@ -255,8 +255,12 @@ Une photo en 4/3, puis un corps blanc aéré ; la photo zoome doucement au survo
 - **Anatomie** : image 4/3 avec voile bas, sous-catégorie en capitales crème posée sur l'image, badge Démo en haut à gauche ; corps à padding 18px 20px 20px, titre Playfair 23px, lieu et description en texte secondaire 14 à 15px, méta en mini-pilules sable 13px, pied de carte aligné en bas.
 - **Survol** : montée de 4px, ombre de survol, image à l'échelle 1.05 (1.4s, cubic-bezier(.2,.7,.2,1)).
 
-### Category Tiles
-Tuiles photo pleine hauteur (clamp(260px, 26vw, 360px)), rayon 6px, fond forêt profonde ; titre Playfair et sous-titre crème en bas, flèche ronde 46px qui passe au soleil et glisse de 4px au survol.
+### Category Tiles (« Explorer la région »)
+D'après la maquette : tuiles photo larges et basses (clamp(170px, 14.5vw, 210px) ; 150px sur mobile), rayon 8px, fond forêt profonde, en grille de 3 colonnes (2 sous 900px, 1 sous 560px). Voile sombre depuis le bas. Titre en DM Sans 700 (17 à 19px, crème), description sur une ligne (13.5px, coupée), flèche dans un cercle de 38px à contour crème qui se remplit de soleil et glisse de 4px au survol ; la photo zoome à 1.05.
+En-tête de section centré (`.headc`) : sur-titre, titre en vert forêt encadré de deux traits soleil (retirés sous 560px), introduction centrée.
+
+### Signature : Bienvenue (« Texte + image »)
+Collage de deux photos tirées comme des épreuves : la principale (4/3) avec un cadre papier de 8px, inclinée de -2° ; la secondaire (champ « Image secondaire », 46 % de large) posée en bas à droite, cadre de 6px, inclinée de +3°, avec l'ombre de carte au survol. Sur-titre en vert forêt précédé d'un trait soleil de 28px, en casse normale. Titre 30 à 46px. Repères (« facts ») séparés du texte par un filet : icône soleil de 26px (champ « Icône », facultatif), titre DM Sans 700 15.5px, texte secondaire 13.5px.
 
 ### Inputs
 Champs pleine largeur, 16px (pas de zoom iOS), padding 12px 14px, filet 1px, rayon 6px, fond carte. Recherche : pilule de 50px (58px dans l'overlay) avec icône à gauche.

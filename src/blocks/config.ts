@@ -47,6 +47,13 @@ export const TextImageBlock: Block = {
     { name: 'body', label: 'Texte', type: 'richText', localized: true },
     { name: 'image', type: 'upload', relationTo: 'media' },
     {
+      name: 'image2',
+      label: 'Image secondaire',
+      type: 'upload',
+      relationTo: 'media',
+      admin: { description: 'Facultative : petite photo posée en coin sur la principale (collage).' },
+    },
+    {
       name: 'imagePosition',
       type: 'select',
       defaultValue: 'left',
@@ -61,6 +68,7 @@ export const TextImageBlock: Block = {
       type: 'array',
       maxRows: 4,
       fields: [
+        { ...iconField('icon'), label: 'Icône', defaultValue: undefined, admin: { description: 'Facultative.' } },
         { name: 'title', type: 'text', localized: true, required: true },
         { name: 'text', type: 'text', localized: true },
       ],

@@ -114,8 +114,9 @@ function TextImage({ b, p, c }: P<'textImage'>) {
   return (
     <section className={`band welcome${th(b.theme)}`}>
       <div className="in grid">
-        <div className="wim" style={b.imagePosition === 'right' ? { order: 2 } : undefined}>
-          <Media m={b.image} className="scene" />
+        <div className={`wim${b.image2 ? ' duo' : ''}`} style={b.imagePosition === 'right' ? { order: 2 } : undefined}>
+          <Media m={b.image} className="scene c1" />
+          {b.image2 && <Media m={b.image2} className="scene c2" />}
         </div>
         <div>
           <E as="p" className="kick" value={b.kicker} path={`${p}.kicker`} target={c.target} />
@@ -126,8 +127,11 @@ function TextImage({ b, p, c }: P<'textImage'>) {
             <div className="facts">
               {b.facts.map((f, j) => (
                 <div key={j}>
-                  <E as="b" value={f.title} path={`${p}.facts.${j}.title`} target={c.target} />
-                  <E value={f.text} path={`${p}.facts.${j}.text`} target={c.target} />
+                  {f.icon && <Icon n={f.icon} s={26} />}
+                  <div>
+                    <E as="b" value={f.title} path={`${p}.facts.${j}.title`} target={c.target} />
+                    <E value={f.text} path={`${p}.facts.${j}.text`} target={c.target} />
+                  </div>
                 </div>
               ))}
             </div>
@@ -155,9 +159,15 @@ function TextImage({ b, p, c }: P<'textImage'>) {
 /* --------------------------------------------------------- categoryGrid */
 function CategoryGrid({ b, p, c }: P<'categoryGrid'>) {
   return (
-    <section className={`band${th(b.theme)}`}>
+    <section className={`band explore${th(b.theme)}`}>
       <div className="in">
-        <Head b={b} p={p} c={c} />
+        {(b.kicker || b.title || b.intro) && (
+          <div className="headc">
+            <E as="p" className="kick" value={b.kicker} path={`${p}.kicker`} target={c.target} />
+            <E as="h2" value={b.title} path={`${p}.title`} target={c.target} />
+            <E as="p" value={b.intro} path={`${p}.intro`} target={c.target} multiline />
+          </div>
+        )}
         <div className="cats">
           {b.items?.map((it, j) => (
             <Link key={j} className="cat" href={hrefOf(it.link, c.locale) || '#'}>
@@ -167,7 +177,7 @@ function CategoryGrid({ b, p, c }: P<'categoryGrid'>) {
                   <E as="h3" value={it.title} path={`${p}.items.${j}.title`} target={c.target} />
                   <E as="p" value={it.text} path={`${p}.items.${j}.text`} target={c.target} />
                 </div>
-                <span className="go"><Icon n="arrow" /></span>
+                <span className="go"><Icon n="arrow" s={18} /></span>
               </div>
             </Link>
           ))}

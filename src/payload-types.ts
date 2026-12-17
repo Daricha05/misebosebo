@@ -307,9 +307,77 @@ export interface Page {
               [k: string]: unknown;
             } | null;
             image?: (number | null) | Media;
+            /**
+             * Facultative : petite photo posée en coin sur la principale (collage).
+             */
+            image2?: (number | null) | Media;
             imagePosition?: ('left' | 'right') | null;
             facts?:
               | {
+                  /**
+                   * Facultative.
+                   */
+                  icon?:
+                    | (
+                        | 'menu'
+                        | 'x'
+                        | 'arrow'
+                        | 'up'
+                        | 'left'
+                        | 'right'
+                        | 'pin'
+                        | 'cal'
+                        | 'clock'
+                        | 'globe'
+                        | 'users'
+                        | 'music'
+                        | 'mic'
+                        | 'sparkles'
+                        | 'utensils'
+                        | 'scissors'
+                        | 'store'
+                        | 'activity'
+                        | 'leaf'
+                        | 'compass'
+                        | 'mountain'
+                        | 'waves'
+                        | 'home'
+                        | 'plane'
+                        | 'repeat'
+                        | 'link'
+                        | 'heart'
+                        | 'zoom'
+                        | 'mail'
+                        | 'check'
+                        | 'fb'
+                        | 'ig'
+                        | 'tt'
+                        | 'yt'
+                        | 'search'
+                        | 'phone'
+                        | 'chat'
+                        | 'nav'
+                        | 'map'
+                        | 'bed'
+                        | 'grid'
+                        | 'plus'
+                        | 'minus'
+                        | 'target'
+                        | 'wifi'
+                        | 'car'
+                        | 'info'
+                        | 'bus'
+                        | 'train'
+                        | 'cash'
+                        | 'alert'
+                        | 'camera'
+                        | 'sun'
+                        | 'cross'
+                        | 'lang'
+                        | 'ticket'
+                        | 'calendar'
+                      )
+                    | null;
                   title: string;
                   text?: string | null;
                   id?: string | null;
@@ -1714,10 +1782,12 @@ export interface PagesSelect<T extends boolean = true> {
               lead?: T;
               body?: T;
               image?: T;
+              image2?: T;
               imagePosition?: T;
               facts?:
                 | T
                 | {
+                    icon?: T;
                     title?: T;
                     text?: T;
                     id?: T;
