@@ -55,3 +55,7 @@ node_modules/
 
 # sauvegardes de la base (npm run db:backup)
 /backups/
+
+# skill Claude Code « impeccable » (outil local, hors projet)
+/.claude/skills/impeccable/
+/.claude/agents/impeccable-*.md

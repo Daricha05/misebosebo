@@ -38,6 +38,7 @@ export function SiteHeader({
   locale,
   siteName,
   tagline,
+  logo,
   nav,
   banner,
   ui,
@@ -45,6 +46,7 @@ export function SiteHeader({
   locale: string
   siteName: string
   tagline: string
+  logo?: string | null
   nav: NavItem[]
   banner?: string | null
   ui: SearchLabels & { trip: string }
@@ -74,7 +76,7 @@ export function SiteHeader({
         )}
         <div className="hrow">
           <Link className="logo" href={`/${locale}`} aria-label={siteName}>
-            <Logo />
+            <Logo src={logo} />
             <span>
               <b>{siteName}</b>
               <small>{tagline}</small>
@@ -103,7 +105,7 @@ export function SiteHeader({
       <div className={`mm${open ? ' open' : ''}`} aria-hidden={!open}>
         <div className="top">
           <span className="logo">
-            <Logo />
+            <Logo src={logo} />
             <span>
               <b>{siteName}</b>
             </span>

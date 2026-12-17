@@ -65,17 +65,23 @@ function Hero({ b, p, c }: P<'hero'>) {
   }
   return (
     <section className="hero">
-      <Media m={b.image} size="hero" className="scene" priority />
+      {/* Image d'ambiance derrière le texte : décorative pour les lecteurs d'écran. */}
+      <Media m={b.image} size="hero" className="scene" alt="" priority />
       <div className="ct">
         {b.kicker && (
-          <div className="loc rise">
-            <i />
+          <p className="loc rise">
+            <Icon n="pin" s={16} />
             <E value={b.kicker} path={`${p}.kicker`} target={c.target} />
-          </div>
+          </p>
         )}
-        <h1 className="rise" style={{ ['--d' as string]: '.1s' }}>
+        <h1 className="rise">
           <E value={b.title} path={`${p}.title`} target={c.target} />
-          {b.subtitle && <E as="em" value={b.subtitle} path={`${p}.subtitle`} target={c.target} />}
+          {b.subtitle && (
+            <>
+              {' '}
+              <E as="em" value={b.subtitle} path={`${p}.subtitle`} target={c.target} />
+            </>
+          )}
         </h1>
         <E as="p" className="sub rise" value={b.text} path={`${p}.text`} target={c.target} multiline />
         <div className="ctas rise">
@@ -85,20 +91,20 @@ function Hero({ b, p, c }: P<'hero'>) {
             </Btn>
           ))}
         </div>
-        {!!b.quickLinks?.length && (
-          <div className="qs rise">
-            {b.quickLinks.map((q, j) => {
-              const href = hrefOf(q.link, c.locale)
-              return href ? (
-                <Link key={j} href={href}>
-                  <Icon n={q.icon} s={17} />
-                  <E value={q.link?.label} path={`${p}.quickLinks.${j}.link.label`} target={c.target} />
-                </Link>
-              ) : null
-            })}
-          </div>
-        )}
       </div>
+      {!!b.quickLinks?.length && (
+        <div className="qs">
+          {b.quickLinks.map((q, j) => {
+            const href = hrefOf(q.link, c.locale)
+            return href ? (
+              <Link key={j} href={href}>
+                <Icon n={q.icon} s={19} />
+                <E value={q.link?.label} path={`${p}.quickLinks.${j}.link.label`} target={c.target} />
+              </Link>
+            ) : null
+          })}
+        </div>
+      )}
     </section>
   )
 }

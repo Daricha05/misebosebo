@@ -2,7 +2,7 @@ import React from 'react'
 import Link from 'next/link'
 import type { Footer, Setting } from '@/payload-types'
 import { Editable as E } from './edit/Editable'
-import { hrefOf, Icon, Logo } from './ui'
+import { hrefOf, Icon, Logo, logoSrc } from './ui'
 import { PhoneST } from '@/services/tech/PhoneST'
 
 const SOCIAL_ICON: Record<string, string> = { facebook: 'fb', instagram: 'ig', tiktok: 'tt', youtube: 'yt', linkedin: 'link' }
@@ -15,7 +15,7 @@ export function SiteFooter({ locale, settings, footer }: { locale: string; setti
         <div className="fgrid">
           <div>
             <Link className="logo" href={`/${locale}`}>
-              <Logo />
+              <Logo src={logoSrc(settings.logo)} />
               <span>
                 <b>{settings.siteName}</b>
                 <small>{settings.tagline}</small>

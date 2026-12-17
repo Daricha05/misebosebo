@@ -22,7 +22,11 @@ export const Icon = ({ n, s = 20 }: { n?: string | null; s?: number }) => (
   />
 )
 
-export const Logo = () => (
+/** Logo : image choisie dans Réglages › Identité › Logo, sinon le soleil dessiné. */
+export const Logo = ({ src }: { src?: string | null }) =>
+  src ? (
+    <img src={src} alt="" width={48} height={48} decoding="async" />
+  ) : (
   <svg viewBox="0 0 40 40" aria-hidden="true">
     <circle cx="20" cy="20" r="19" fill="#B94E35" />
     <path d="M8 25a12 12 0 0 1 24 0Z" fill="#E69A3A" />
@@ -33,6 +37,8 @@ export const Logo = () => (
 /* ------------------------------------------------------------ Médias */
 type MediaRef = number | MediaDoc | null | undefined
 export const isMedia = (m: MediaRef): m is MediaDoc => typeof m === 'object' && m !== null
+/** Adresse du logo choisi dans les réglages (null : soleil dessiné). */
+export const logoSrc = (m: MediaRef) => (isMedia(m) ? m.sizes?.thumb?.url || m.url || null : null)
 
 export const Media = ({
   m,

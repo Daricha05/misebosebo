@@ -1,0 +1,366 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T12:00:00Z",
+  "title": "Design System: MISEBOSEBO · Discover Fitovinagny",
+  "extensions": {
+    "colorMeta": {
+      "terracotta": {
+        "role": "primary",
+        "displayName": "Terre cuite",
+        "canonical": "#B94E35",
+        "tonalRamp": [
+          "#331e1a",
+          "#672b1e",
+          "#933e2a",
+          "#be5037",
+          "#d27660",
+          "#df9f90",
+          "#edc8c0",
+          "#f6f0ee"
+        ]
+      },
+      "terracotta-deep": {
+        "role": "primary",
+        "displayName": "Terre cuite profonde",
+        "canonical": "#A3412B"
+      },
+      "sun": {
+        "role": "secondary",
+        "displayName": "Soleil Misebosebo",
+        "canonical": "#E69A3A",
+        "tonalRamp": [
+          "#382814",
+          "#76480f",
+          "#a76715",
+          "#d9851c",
+          "#e8a24a",
+          "#efbe80",
+          "#f6dab7",
+          "#f8f3ec"
+        ]
+      },
+      "sun-bright": {
+        "role": "secondary",
+        "displayName": "Soleil vif",
+        "canonical": "#F0AA4F"
+      },
+      "sun-glow": {
+        "role": "secondary",
+        "displayName": "Or doux",
+        "canonical": "#F3C98B"
+      },
+      "forest": {
+        "role": "tertiary",
+        "displayName": "Vert forêt",
+        "canonical": "#245B46",
+        "tonalRamp": [
+          "#1c3029",
+          "#265f49",
+          "#358768",
+          "#45af87",
+          "#6dc5a3",
+          "#99d7bf",
+          "#c5e8da",
+          "#eff6f3"
+        ]
+      },
+      "forest-deep": {
+        "role": "tertiary",
+        "displayName": "Forêt profonde",
+        "canonical": "#173C30",
+        "tonalRamp": [
+          "#1c302a",
+          "#25604d",
+          "#34886d",
+          "#44b18e",
+          "#6cc6a9",
+          "#98d7c3",
+          "#c4e8dd",
+          "#eff6f3"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Encre",
+        "canonical": "#171916",
+        "tonalRamp": [
+          "#262825",
+          "#41473e",
+          "#5c6458",
+          "#788273",
+          "#97a092",
+          "#b6bcb3",
+          "#d5d9d4",
+          "#f2f3f2"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papier",
+        "canonical": "#FCFAF5",
+        "tonalRamp": [
+          "#332c1a",
+          "#66521f",
+          "#91742c",
+          "#bc9738",
+          "#d0b162",
+          "#dec891",
+          "#ece0c0",
+          "#f6f4ee"
+        ]
+      },
+      "sand": {
+        "role": "neutral",
+        "displayName": "Sable",
+        "canonical": "#F3EBDD",
+        "tonalRamp": [
+          "#31291b",
+          "#624b23",
+          "#8b6b31",
+          "#b58a40",
+          "#caa668",
+          "#dac195",
+          "#eadcc3",
+          "#f6f3ef"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Carte",
+        "canonical": "#FFFFFF"
+      },
+      "mute": {
+        "role": "neutral",
+        "displayName": "Texte secondaire",
+        "canonical": "#5E584F"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Filet",
+        "canonical": "#E4DACB"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Titre du hero de l'accueil, en un bloc avec la signature."
+      },
+      "display-accent": {
+        "displayName": "Display accent",
+        "purpose": "Signature du hero, droite et crème, à la ligne sous le titre."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Titres de section (h2)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Titres de cartes et de tuiles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texte courant."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Chapô du hero et des bandeaux."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Surtitres (.kick) et mentions de lieu en capitales."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Libellés de boutons en capitales espacées."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-rest",
+        "value": "0 1px 0 var(--line), 0 10px 30px -18px rgba(23,25,22,.35)",
+        "purpose": "Carte au repos : filet et ombre ambiante très diffuse."
+      },
+      {
+        "name": "card-hover",
+        "value": "0 1px 0 var(--line), 0 18px 40px -20px rgba(23,25,22,.45)",
+        "purpose": "Carte au survol, avec montée de 4px. Ombre maximale autorisée."
+      },
+      {
+        "name": "floating",
+        "value": "0 8px 24px rgba(23,25,22,.25)",
+        "purpose": "Bouton retour en haut, éléments flottants."
+      },
+      {
+        "name": "badge",
+        "value": "0 1px 3px rgba(0,0,0,.15)",
+        "purpose": "Badge Démo."
+      },
+      {
+        "name": "inset-outline",
+        "value": "inset 0 0 0 1.5px currentColor",
+        "purpose": "Bouton fantôme, contours sans décalage."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-rise",
+        "value": "cubic-bezier(.2,.7,.2,1)",
+        "purpose": "Apparitions (rise 1s) et zoom des photos au survol (1.4s)."
+      },
+      {
+        "name": "hover-fast",
+        "value": "0.25s",
+        "purpose": "Survol des boutons, puces et flèches."
+      },
+      {
+        "name": "card-hover",
+        "value": "0.3s",
+        "purpose": "Montée et ombre des cartes."
+      },
+      {
+        "name": "header",
+        "value": "0.35s",
+        "purpose": "Passage de l'en-tête transparent à l'en-tête papier."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "nav-burger",
+        "value": "1240px"
+      },
+      {
+        "name": "two-col",
+        "value": "900px"
+      },
+      {
+        "name": "mobile-nav",
+        "value": "760px"
+      },
+      {
+        "name": "one-col",
+        "value": "560px"
+      },
+      {
+        "name": "tiny",
+        "value": "380px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Bouton principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Action principale en terre cuite, pilule en capitales.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Explorer la région <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:0;background:#B94E35;color:#FCFAF5;font:700 14px/1 'DM Sans',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:transform .25s,background .25s}.ds-btn:hover{background:#A3412B;transform:translateY(-2px)}.ds-btn:focus-visible{outline:2px solid #E69A3A;outline-offset:3px}.ds-btn:active{transform:none}"
+    },
+    {
+      "name": "Bouton soleil",
+      "kind": "button",
+      "refersTo": "button-sun",
+      "description": "Appel principal posé sur une photo.",
+      "html": "<a class=\"ds-btn-sun\" href=\"#\">Explorer la région</a>",
+      "css": ".ds-btn-sun{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;background:#E69A3A;color:#171916;font:700 14px/1 'DM Sans',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:transform .25s,background .25s}.ds-btn-sun:hover{background:#F0AA4F;transform:translateY(-2px)}.ds-btn-sun:focus-visible{outline:2px solid #E69A3A;outline-offset:3px}.ds-btn-sun:active{transform:none}"
+    },
+    {
+      "name": "Bouton fantôme",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Action secondaire, contour intérieur de la couleur du texte.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Découvrir le festival</a>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;background:transparent;color:#171916;box-shadow:inset 0 0 0 1.5px currentColor;font:700 14px/1 'DM Sans',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:transform .25s,background .25s}.ds-btn-ghost:hover{background:color-mix(in srgb,currentColor 10%,transparent);transform:translateY(-2px)}.ds-btn-ghost:focus-visible{outline:2px solid #E69A3A;outline-offset:3px}.ds-btn-ghost:active{transform:none}"
+    },
+    {
+      "name": "Puce de filtre",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Filtres et raccourcis ; l'état actif passe en encre.",
+      "html": "<div style=\"display:flex;gap:8px\"><button class=\"ds-chip ds-on\">Tout</button><button class=\"ds-chip\">Restaurants</button><button class=\"ds-chip\">Hébergements</button></div>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:999px;border:0;background:#F3EBDD;color:#171916;font:500 14.5px/1 'DM Sans',system-ui,sans-serif;cursor:pointer;transition:background .25s}.ds-chip:hover{background:color-mix(in srgb,#E69A3A 25%,#F3EBDD)}.ds-chip:focus-visible{outline:2px solid #E69A3A;outline-offset:3px}.ds-chip:active{transform:scale(.98)}.ds-chip.ds-on{background:#171916;color:#FCFAF5}"
+    },
+    {
+      "name": "Carte de fiche",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Fiche de l'annuaire : photo 4/3, corps blanc, méta en mini-pilules.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-ph\"><span class=\"ds-demo\">Démo</span><span class=\"ds-sub\">Restaurant</span></div><div class=\"ds-bd\"><h3>Titre de la fiche</h3><p class=\"ds-where\">Manakara</p><p class=\"ds-ds\">Courte description de l'établissement.</p><div class=\"ds-meta\"><span>Cuisine locale</span><span>€€</span></div></div></article>",
+      "css": ".ds-card{display:flex;flex-direction:column;max-width:320px;background:#fff;color:#171916;border-radius:6px;overflow:hidden;box-shadow:0 1px 0 #E4DACB,0 10px 30px -18px rgba(23,25,22,.35);transition:transform .3s,box-shadow .3s;font-family:'DM Sans',system-ui,sans-serif}.ds-card:hover{transform:translateY(-4px);box-shadow:0 1px 0 #E4DACB,0 18px 40px -20px rgba(23,25,22,.45)}.ds-card:focus-within{outline:2px solid #E69A3A;outline-offset:3px}.ds-ph{position:relative;aspect-ratio:4/3;background:linear-gradient(0deg,rgba(23,25,22,.82),rgba(23,25,22,.08) 60%),#173C30}.ds-demo{position:absolute;top:12px;left:12px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#FCFAF5;color:#B94E35;padding:4px 9px;border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.15)}.ds-sub{position:absolute;left:14px;bottom:12px;color:#FCFAF5;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.ds-bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px}.ds-bd h3{margin:0;font:700 23px/1.06 'Playfair Display',Georgia,serif;letter-spacing:-.01em}.ds-where,.ds-ds{margin:0;color:#5E584F;font-size:14px}.ds-ds{font-size:15px;line-height:1.5}.ds-meta{display:flex;gap:6px}.ds-meta span{font-size:13px;background:#F3EBDD;padding:4px 10px;border-radius:999px}"
+    },
+    {
+      "name": "Tuile de catégorie",
+      "kind": "card",
+      "refersTo": "category-tile",
+      "description": "Tuile photo avec titre Playfair et flèche ronde qui passe au soleil.",
+      "html": "<a class=\"ds-cat\" href=\"#\"><span class=\"ds-tx\"><span><h3>Culture</h3><p>Traditions et savoir-faire</p></span><span class=\"ds-go\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></span></span></a>",
+      "css": ".ds-cat{position:relative;display:flex;align-items:flex-end;width:320px;min-height:300px;border-radius:6px;overflow:hidden;color:#FCFAF5;text-decoration:none;background:linear-gradient(0deg,rgba(23,25,22,.82),rgba(23,25,22,.08) 60%,rgba(23,25,22,0)),#173C30;font-family:'DM Sans',system-ui,sans-serif}.ds-cat:focus-visible{outline:2px solid #E69A3A;outline-offset:3px}.ds-tx{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;width:100%;padding:22px 24px}.ds-cat h3{margin:0;font:700 28px/1.06 'Playfair Display',Georgia,serif}.ds-cat p{margin:6px 0 0;font-size:15px;color:#ebe1cf}.ds-go{width:46px;height:46px;border-radius:50%;background:rgba(252,250,245,.18);display:grid;place-items:center;flex:none;transition:background .25s,transform .25s}.ds-cat:hover .ds-go{background:#E69A3A;color:#171916;transform:translateX(4px)}.ds-cat:active .ds-go{transform:none}"
+    },
+    {
+      "name": "Champ de saisie",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Champ de formulaire pleine largeur, 16px pour éviter le zoom iOS.",
+      "html": "<label class=\"ds-field\"><span>Nom de l'établissement</span><input placeholder=\"Ex. : restaurant du port\"></label>",
+      "css": ".ds-field{display:block;max-width:360px;font-family:'DM Sans',system-ui,sans-serif;color:#171916}.ds-field span{display:block;font-size:13px;font-weight:700;margin:0 0 6px}.ds-field input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #E4DACB;border-radius:6px;background:#fff;color:#171916}.ds-field input:hover{border-color:#5E584F}.ds-field input:focus-visible{outline:2px solid #E69A3A;outline-offset:3px}.ds-field input:active{border-color:#171916}"
+    },
+    {
+      "name": "Sélecteur de langue",
+      "kind": "nav",
+      "refersTo": "chip-active",
+      "description": "Pilule à contour intérieur ; la langue active passe au soleil.",
+      "html": "<div class=\"ds-lang\"><button class=\"ds-on\">FR</button><button>EN</button><button>MG</button></div>",
+      "css": ".ds-lang{display:inline-flex;gap:2px;border-radius:999px;padding:3px;color:#171916;box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 35%,transparent);font-family:'DM Sans',system-ui,sans-serif}.ds-lang button{background:none;border:0;font:700 12.5px/1 inherit;min-width:38px;height:38px;border-radius:999px;opacity:.78;cursor:pointer;color:inherit}.ds-lang button:hover{opacity:1}.ds-lang button:focus-visible{outline:2px solid #E69A3A;outline-offset:3px}.ds-lang button:active{transform:scale(.96)}.ds-lang button.ds-on{background:#E69A3A;color:#171916;opacity:1}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Le Carnet du Sud-Est",
+    "overview": "Le site se lit comme un carnet de voyage tenu par quelqu'un qui vit dans la région. La photographie occupe toute la largeur et donne le lieu ; un fondu vert forêt monte de la gauche et porte le texte. Les titres en Playfair Display parlent avec la voix d'un éditorial : grands, serrés, en un seul bloc. Le reste de la page s'efface sur un papier blanc cassé et des aplats de sable, pour que l'image et le texte gardent le premier plan. La référence visuelle est la maquette du client (`maquette/Misebosebo, l’âme de Fitovinagny.png`).\n\nLa palette vient de la région elle-même : vert de forêt (dominant dans les bandes, le hero et le pied de page), sable, terre cuite, et le soleil orange réservé aux actions. La côte, les cocotiers et l'océan font partie de l'identité ; c'est leur traitement qui reste sobre. Les surfaces sont posées, presque plates. La profondeur vient des photos et de leurs voiles, jamais d'effets d'interface. Le ton est chaleureux et accueillant, sans démonstration.\n\nCe que le site refuse : le look SaaS ou startup (dégradés violet-bleu, cartes dans des cartes, icônes dans des carrés arrondis, Inter partout), le luxe froid (noir et or, vide distant, ton de palace) et les typographies « tropicales » de fantaisie.",
+    "keyCharacteristics": [
+      "Photographie plein cadre avec fondu vert forêt depuis la gauche, texte crème posé dessus.",
+      "Titres serif éditoriaux en un seul bloc, sans accent italique.",
+      "Logo : le médaillon illustré du client (réglage « Logo » du back-office).",
+      "Palette terre / forêt / sable / soleil, pas de couleur hors de la région.",
+      "Surfaces tonales et ombres à peine visibles ; la photo porte la profondeur.",
+      "Boutons et puces en pilule, cartes et tuiles aux coins légèrement arrondis (6px).",
+      "Mode sombre natif via `light-dark()`, sur les mêmes rôles de couleur."
+    ],
+    "rules": [
+      {
+        "name": "The Matières locales Rule",
+        "body": "Toute couleur d'interface nouvelle doit venir de la forêt, de la terre, du sable ou du soleil. Le bleu de la mer et du ciel n'existe que dans les photos ; pas de violet, pas de dégradé décoratif.",
+        "section": "colors"
+      },
+      {
+        "name": "The Or sur nuit Rule",
+        "body": "L'or doux (#F3C98B) ne s'utilise que sur un fond sombre ou sur une photo voilée, jamais sur papier ou sable : il y perd tout contraste.",
+        "section": "colors"
+      },
+      {
+        "name": "The Une seule voix serif Rule",
+        "body": "Playfair porte les titres, DM Sans porte tout le reste. Pas de troisième famille, pas de serif dans les boutons ou les champs.",
+        "section": "typography"
+      },
+      {
+        "name": "The Photo porte la profondeur Rule",
+        "body": "Aucune ombre forte sur une surface d'interface. Si une section manque de relief, on ajoute une photo ou un changement de ton de fond, pas une ombre.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do poser le texte sur photo en crème (#FCFAF5) sur le fondu vert forêt du hero, et vérifier 4.5:1 sur les zones claires (sable, ciel) à chaque taille d'écran.",
+      "Do utiliser les thèmes de section existants (`t-sand`, `t-terracotta`, `t-green`, `t-dark`) pour rythmer une page, plutôt qu'une nouvelle couleur de fond.",
+      "Do garder 6px de rayon pour les contenus et la pilule pour les actions.",
+      "Do aligner le contenu des bandeaux sur la marge de l'en-tête (max(3vw, 16px)).",
+      "Do réserver Playfair aux titres et garder DM Sans pour tout le reste.",
+      "Do respecter `prefers-reduced-motion` : toutes les animations et transitions sont coupées.",
+      "Do penser réseau faible : graisses de police limitées, images dimensionnées, aucun effet qui exige une bibliothèque lourde."
+    ],
+    "donts": [
+      "Don't importer le look SaaS : dégradés violet-bleu, cartes dans des cartes, icônes dans des carrés arrondis, Inter partout.",
+      "Don't tomber dans le luxe froid : noir et or, grands vides distants, ton de palace.",
+      "Don't ajouter d'ombre plus forte que l'ombre de carte au survol (0 18px 40px -20px, 45 %).",
+      "Don't utiliser l'or doux sur papier ou sur sable.",
+      "Don't écrire de texte éditorial dans le code : tout texte visible vient du back-office."
+    ]
+  }
+}

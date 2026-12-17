@@ -9,7 +9,7 @@ import { EditProvider } from '@/components/edit/EditProvider'
 import { AdminBar } from '@/components/edit/AdminBar'
 import { LivePreviewListener, MobileNav, SiteHeader } from '@/components/client'
 import { SiteFooter } from '@/components/SiteFooter'
-import { hrefOf } from '@/components/ui'
+import { hrefOf, logoSrc } from '@/components/ui'
 import { Toaster } from '@/components/trip'
 import { OfflineSupport } from '@/components/offline'
 import { buildMetadata, siteUrl } from '@/utilities/seo'
@@ -68,6 +68,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             locale={locale}
             siteName={settings.siteName || 'MISEBOSEBO'}
             tagline={settings.tagline || ''}
+            logo={logoSrc(settings.logo)}
             nav={nav}
             banner={settings.bannerEnabled ? settings.bannerText : null}
             ui={headerLabels(ui)}
