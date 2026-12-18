@@ -614,18 +614,41 @@ function Gallery({ b, p, c }: P<'gallery'>) {
 
 /* -------------------------------------------------------- editorialRows */
 function EditorialRows({ b, p, c }: P<'editorialRows'>) {
+  const rows = b.rows ?? []
+  // Sommaire (à partir de 4 rangées) : ancres stables #chapitre-1, #chapitre-2…
+  const toc = rows.length >= 4
+  const num = (j: number) => String(j + 1).padStart(2, '0')
   return (
-    <section className={`band${th(b.theme)}`}>
+    <section className={`band edr${th(b.theme)}`}>
       <div className="in">
         <Head b={b} p={p} c={c} />
-        {b.rows?.map((r, j) => (
-          <div key={j} className={`row2${j % 2 ? ' rv' : ''}`}>
-            <div className="im"><Media m={r.image} className="scene" /></div>
-            <div>
+        {toc && (
+          <nav className="etoc">
+            <ol>
+              {rows.map((r, j) => (
+                <li key={j}>
+                  <a href={`#chapitre-${j + 1}`}>
+                    <span>{num(j)}</span>
+                    {r.title}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+        {rows.map((r, j) => (
+          <article key={j} id={`chapitre-${j + 1}`} className={`row2${j % 2 ? ' rv' : ''}${r.image ? '' : ' noim'}`}>
+            {r.image ? (
+              <div className="im">
+                <Media m={r.image} className="scene" />
+              </div>
+            ) : null}
+            <div className="tx">
+              <span className="num" aria-hidden="true">{num(j)}</span>
               <E as="h3" value={r.title} path={`${p}.rows.${j}.title`} target={c.target} />
               <E as="p" value={r.text} path={`${p}.rows.${j}.text`} target={c.target} multiline />
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </section>
