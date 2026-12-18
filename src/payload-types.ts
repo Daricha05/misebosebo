@@ -584,6 +584,112 @@ export interface Page {
           }
         | {
             theme?: ('light' | 'sand' | 'terracotta' | 'green' | 'dark') | null;
+            panels?:
+              | {
+                  title: string;
+                  text?: string | null;
+                  link?: {
+                    type?: ('page' | 'route' | 'url') | null;
+                    label?: string | null;
+                    page?: (number | null) | Page;
+                    route?:
+                      | (
+                          | 'home'
+                          | 'news'
+                          | 'map'
+                          | 'explore/places'
+                          | 'explore/restaurants'
+                          | 'explore/stays'
+                          | 'explore/activities'
+                          | 'explore/artisans'
+                        )
+                      | null;
+                    url?: string | null;
+                    style?: ('primary' | 'sun' | 'ghost' | 'soft') | null;
+                  };
+                  /**
+                   * Sans photo, une vignette couleur avec l’icône et le nom s’affiche en attendant.
+                   */
+                  items?:
+                    | {
+                        /**
+                         * Facultatif : légende sur la photo.
+                         */
+                        name?: string | null;
+                        image?: (number | null) | Media;
+                        icon?:
+                          | (
+                              | 'menu'
+                              | 'x'
+                              | 'arrow'
+                              | 'up'
+                              | 'left'
+                              | 'right'
+                              | 'pin'
+                              | 'cal'
+                              | 'clock'
+                              | 'globe'
+                              | 'users'
+                              | 'music'
+                              | 'mic'
+                              | 'sparkles'
+                              | 'utensils'
+                              | 'scissors'
+                              | 'store'
+                              | 'activity'
+                              | 'leaf'
+                              | 'compass'
+                              | 'mountain'
+                              | 'waves'
+                              | 'home'
+                              | 'plane'
+                              | 'repeat'
+                              | 'link'
+                              | 'heart'
+                              | 'zoom'
+                              | 'mail'
+                              | 'check'
+                              | 'fb'
+                              | 'ig'
+                              | 'tt'
+                              | 'yt'
+                              | 'search'
+                              | 'phone'
+                              | 'chat'
+                              | 'nav'
+                              | 'map'
+                              | 'bed'
+                              | 'grid'
+                              | 'plus'
+                              | 'minus'
+                              | 'target'
+                              | 'wifi'
+                              | 'car'
+                              | 'info'
+                              | 'bus'
+                              | 'train'
+                              | 'cash'
+                              | 'alert'
+                              | 'camera'
+                              | 'sun'
+                              | 'cross'
+                              | 'lang'
+                              | 'ticket'
+                              | 'calendar'
+                            )
+                          | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'duo';
+          }
+        | {
+            theme?: ('light' | 'sand' | 'terracotta' | 'green' | 'dark') | null;
             kicker?: string | null;
             title?: string | null;
             intro?: string | null;
@@ -681,6 +787,12 @@ export interface Page {
             theme?: ('light' | 'sand' | 'terracotta' | 'green' | 'dark') | null;
             kicker?: string | null;
             event: number | Event;
+            /**
+             * Jusqu’à la date de début de l’événement ; message « en cours » pendant l’événement, plus rien après la date de fin.
+             */
+            countdown?: boolean | null;
+            countdownTitle?: string | null;
+            countdownLive?: string | null;
             rows?:
               | {
                   label: string;
@@ -688,6 +800,9 @@ export interface Page {
                   id?: string | null;
                 }[]
               | null;
+            /**
+             * La première s’affiche en grand, en fondu à gauche ; les deux suivantes en vignettes.
+             */
             images?: (number | Media)[] | null;
             cta?: {
               type?: ('page' | 'route' | 'url') | null;
@@ -1980,6 +2095,38 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        duo?:
+          | T
+          | {
+              theme?: T;
+              panels?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    link?:
+                      | T
+                      | {
+                          type?: T;
+                          label?: T;
+                          page?: T;
+                          route?: T;
+                          url?: T;
+                          style?: T;
+                        };
+                    items?:
+                      | T
+                      | {
+                          name?: T;
+                          image?: T;
+                          icon?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
         iconCards?:
           | T
           | {
@@ -2013,6 +2160,9 @@ export interface PagesSelect<T extends boolean = true> {
               theme?: T;
               kicker?: T;
               event?: T;
+              countdown?: T;
+              countdownTitle?: T;
+              countdownLive?: T;
               rows?:
                 | T
                 | {
@@ -3057,6 +3207,10 @@ export interface UiLabel {
   partnersTourism?: string | null;
   eventProgram?: string | null;
   programWith?: string | null;
+  countdownDays?: string | null;
+  countdownHours?: string | null;
+  countdownMinutes?: string | null;
+  countdownSeconds?: string | null;
   artistsSoon?: string | null;
   artistOnStage?: string | null;
   artistLinks?: string | null;
@@ -3275,6 +3429,10 @@ export interface UiLabelsSelect<T extends boolean = true> {
   partnersTourism?: T;
   eventProgram?: T;
   programWith?: T;
+  countdownDays?: T;
+  countdownHours?: T;
+  countdownMinutes?: T;
+  countdownSeconds?: T;
   artistsSoon?: T;
   artistOnStage?: T;
   artistLinks?: T;

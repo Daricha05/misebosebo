@@ -226,6 +226,21 @@ export const FeaturedEventBlock: Block = {
     { name: 'kicker', type: 'text', localized: true },
     { name: 'event', type: 'relationship', relationTo: 'events', required: true },
     {
+      name: 'countdown',
+      label: 'Afficher le compte à rebours',
+      type: 'checkbox',
+      defaultValue: true,
+      admin: { description: 'Jusqu’à la date de début de l’événement ; message « en cours » pendant l’événement, plus rien après la date de fin.' },
+    },
+    {
+      type: 'row',
+      admin: { condition: (_, s) => Boolean(s?.countdown) },
+      fields: [
+        { name: 'countdownTitle', label: 'Compte à rebours : titre', type: 'text', localized: true },
+        { name: 'countdownLive', label: 'Message pendant l’événement', type: 'text', localized: true },
+      ],
+    },
+    {
       name: 'rows',
       label: 'Lignes d’information',
       type: 'array',
@@ -234,7 +249,14 @@ export const FeaturedEventBlock: Block = {
         { name: 'value', type: 'text', localized: true },
       ],
     },
-    { name: 'images', type: 'upload', relationTo: 'media', hasMany: true, maxRows: 3 },
+    {
+      name: 'images',
+      type: 'upload',
+      relationTo: 'media',
+      hasMany: true,
+      maxRows: 3,
+      admin: { description: 'La première s’affiche en grand, en fondu à gauche ; les deux suivantes en vignettes.' },
+    },
     linkGroup('cta'),
   ],
 }
@@ -349,6 +371,40 @@ export const MapBlock: Block = {
         { label: 'Hébergements', value: 'stay' },
         { label: 'Activités', value: 'activity' },
         { label: 'Artisans', value: 'artisan' },
+      ],
+    },
+  ],
+}
+
+/** Bandeau double (maquette « Goûtez la région » + « Où séjourner ? ») : texte court + frise de photos. */
+export const DuoBlock: Block = {
+  slug: 'duo',
+  labels: { singular: 'Bandeau double', plural: 'Bandeaux doubles' },
+  fields: [
+    themeField,
+    {
+      name: 'panels',
+      label: 'Panneaux',
+      type: 'array',
+      minRows: 1,
+      maxRows: 2,
+      fields: [
+        { name: 'title', label: 'Titre', type: 'text', localized: true, required: true },
+        { name: 'text', label: 'Texte', type: 'textarea', localized: true },
+        linkGroup('link'),
+        {
+          name: 'items',
+          label: 'Frise de photos',
+          type: 'array',
+          minRows: 1,
+          maxRows: 6,
+          admin: { description: 'Sans photo, une vignette couleur avec l’icône et le nom s’affiche en attendant.' },
+          fields: [
+            { name: 'name', label: 'Nom', type: 'text', localized: true, admin: { description: 'Facultatif : légende sur la photo.' } },
+            { name: 'image', label: 'Photo', type: 'upload', relationTo: 'media' },
+            { ...iconField('icon'), label: 'Icône (vignette sans photo)', defaultValue: undefined },
+          ],
+        },
       ],
     },
   ],
@@ -514,6 +570,7 @@ export const ALL_BLOCKS: Block[] = [
   TextImageBlock,
   CategoryGridBlock,
   ListingsBlock,
+  DuoBlock,
   IconCardsBlock,
   FeaturedEventBlock,
   ProgramBlock,

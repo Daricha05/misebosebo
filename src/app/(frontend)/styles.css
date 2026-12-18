@@ -348,10 +348,9 @@ h3.sub{font-family:var(--serif);font-size:24px;margin:36px 0 14px}
 /* Sélection de fiches « carrousel » (lst2) et décor plein cadre (scenic, bloc avec image de fond) — d'après la maquette « Les lieux à ne pas manquer » */
 .lcta{margin-top:28px}
 .scenic{position:relative;isolation:isolate;overflow:hidden;color-scheme:light;color:#171916;background:#FBF6EA;padding-bottom:clamp(110px,11vw,170px)}
-.scenic .bgi{position:absolute;inset:0;left:50%;width:min(100%,2200px);transform:translateX(-50%);z-index:-2}
-@media(min-width:2201px){.scenic .bgi{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}}
-.scenic .bgi .img{width:100%;height:100%;object-fit:cover}
-.scenic::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(251,246,234,.6),rgba(251,246,234,.2) 40%,rgba(251,246,234,0) 65%)}
+.scenic::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:min(100%,2200px);transform:translateX(-50%);z-index:-2;background:var(--bg) center bottom/cover no-repeat;pointer-events:none}
+@media(min-width:2201px){.scenic::before{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}}
+.scenic::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(251,246,234,.6),rgba(251,246,234,.2) 40%,rgba(251,246,234,0) 65%)}
 :is(.scenic,.lst2) .head{align-items:center}
 :is(.scenic,.lst2) .kick{display:flex;align-items:center;gap:10px;color:var(--gr)}
 :is(.scenic,.lst2) .kick::before{content:'';width:18px;height:18px;flex:none;background:#4F8A3A;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z'/%3E%3Cpath d='M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z'/%3E%3Cpath d='M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -381,7 +380,7 @@ h3.sub{font-family:var(--serif);font-size:24px;margin:36px 0 14px}
 :is(.scenic,.lst2) .lcta .btn:hover{background:var(--g)}
 @media(max-width:1100px){:is(.scenic,.lst2) .rail{grid-auto-columns:calc((100% - 40px)/3)}}
 @media(max-width:820px){:is(.scenic,.lst2) .rail{grid-auto-columns:calc((100% - 20px)/2)}}
-@media(max-width:560px){:is(.scenic,.lst2) .rail{grid-auto-columns:min(80vw,300px)}.scenic::before{background:linear-gradient(180deg,rgba(251,246,234,.82),rgba(251,246,234,.4) 55%,rgba(251,246,234,.1))}:is(.scenic,.lst2) .lcta::before,:is(.scenic,.lst2) .lcta::after{display:none}:is(.scenic,.lst2) .railw .rnav{left:-8px;right:-8px}}
+@media(max-width:560px){:is(.scenic,.lst2) .rail{grid-auto-columns:min(80vw,300px)}.scenic::after{background:linear-gradient(180deg,rgba(251,246,234,.82),rgba(251,246,234,.4) 55%,rgba(251,246,234,.1))}:is(.scenic,.lst2) .lcta::before,:is(.scenic,.lst2) .lcta::after{display:none}:is(.scenic,.lst2) .railw .rnav{left:-8px;right:-8px}}
 /* Grille de catégories sur décor (bloc « Catégories » avec image de fond) — maquette « Explorer la région de Fitovinagny » */
 .cat .tt{display:flex;align-items:center;gap:8px}.cat .tt svg{flex:none}
 .split h2::after{display:none}
@@ -398,3 +397,65 @@ h3.sub{font-family:var(--serif);font-size:24px;margin:36px 0 14px}
 .split:has(.xlist li:nth-child(1) a:is(:hover,:focus-visible)) .cat:nth-child(1),.split:has(.xlist li:nth-child(2) a:is(:hover,:focus-visible)) .cat:nth-child(2),.split:has(.xlist li:nth-child(3) a:is(:hover,:focus-visible)) .cat:nth-child(3),.split:has(.xlist li:nth-child(4) a:is(:hover,:focus-visible)) .cat:nth-child(4),.split:has(.xlist li:nth-child(5) a:is(:hover,:focus-visible)) .cat:nth-child(5),.split:has(.xlist li:nth-child(6) a:is(:hover,:focus-visible)) .cat:nth-child(6),.split:has(.xlist li:nth-child(7) a:is(:hover,:focus-visible)) .cat:nth-child(7),.split:has(.xlist li:nth-child(8) a:is(:hover,:focus-visible)) .cat:nth-child(8),.split:has(.xlist li:nth-child(9) a:is(:hover,:focus-visible)) .cat:nth-child(9){box-shadow:0 0 0 3px var(--o),0 20px 40px -22px rgba(23,40,30,.7)}
 @media(max-width:1240px){.xsplit{grid-template-columns:1fr}.xlist{display:none}.xside .lead{max-width:52ch}.split .lcta{margin-bottom:4px}}
 @media(max-width:560px){.split .cat{min-height:170px}}
+/* Bandeau double (bloc « duo ») — maquette générale : « Goûtez la région » + « Où séjourner ? » */
+.duob{padding-block:clamp(28px,4vw,52px)}
+.duo{display:flex;gap:clamp(12px,1.6vw,20px)}
+.dpan{flex:1 1 0;min-width:0;display:flex;gap:8px;padding:8px;border-radius:16px;background:var(--sand);box-shadow:0 1px 0 var(--line),0 14px 30px -24px rgba(23,25,22,.35)}
+.dtx{flex:0 0 clamp(210px,18.5vw,262px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;padding:14px 10px 14px 16px}
+.dtx h2{font-size:clamp(24px,2.2vw,30px);line-height:1.1}
+.dtx p{margin:0;font-size:14.5px;line-height:1.45;color:var(--mute)}
+.dtx .btn{margin-top:6px;min-height:40px;padding:8px 16px;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--o);text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:600;white-space:normal;text-align:left;line-height:1.25}
+.dtx .btn:hover{background:var(--o);color:#171916}
+.dstrip{flex:1;display:flex;gap:6px;list-style:none;margin:0;padding:0;min-height:clamp(170px,15vw,210px)}
+.dph{position:relative;flex:1 1 0;min-width:0;border-radius:10px;overflow:hidden;background:#173C30}
+.dph .scene{position:absolute;inset:0}.dph .scene .img{width:100%;height:100%;object-fit:cover}
+.dph:not(.none)::after{content:'';position:absolute;inset:45% 0 0;background:linear-gradient(0deg,rgba(23,25,22,.72),rgba(23,25,22,0));pointer-events:none}
+.dph span{position:absolute;left:10px;right:8px;bottom:9px;z-index:1;color:#FCFAF5;font-size:13.5px;font-weight:600;line-height:1.2}
+.dph.none{display:grid;place-items:center;color:#FCFAF5;background:linear-gradient(165deg,#C9673F,#9E412C)}
+.dph.none:nth-child(5n+2){background:linear-gradient(165deg,#C98A3A,#9A5F23)}.dph.none:nth-child(5n+3){background:linear-gradient(165deg,#2F6B57,#173C30)}.dph.none:nth-child(5n+4){background:linear-gradient(165deg,#7A5236,#4E3322)}.dph.none:nth-child(5n){background:linear-gradient(165deg,#B8443F,#86292B)}
+.dph.none svg{opacity:.85;margin-bottom:22px}
+@media(max-width:1100px){.duo{flex-direction:column}}
+@media(max-width:640px){.dpan{flex-direction:column}.dtx{flex-basis:auto;padding:12px 10px 8px}.dstrip{min-height:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.dph{flex:0 0 132px;height:150px;scroll-snap-align:start}.dph:only-child{flex:1 1 auto;height:180px}}
+/* Mosaïque d'expériences (bloc « Fiches » en mosaïque) + décor sombre (thème vert / noir avec image de fond) */
+.big .scene .img{width:100%;height:100%;object-fit:cover}
+.big .scene img{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}.big:hover .scene img{transform:scale(1.05)}
+.big .tx{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;width:100%}
+.big .du{display:flex;align-items:center;gap:6px}.big .du svg{color:var(--o);flex:none}
+.big .go{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(252,250,245,.85);display:grid;place-items:center;flex:none;transition:background .25s,transform .25s,box-shadow .25s}
+.big:hover .go{background:var(--o);color:#171916;box-shadow:none;transform:translateX(4px)}
+.lst2 .xgrid{gap:16px}.lst2 .big{border-radius:14px;box-shadow:0 22px 44px -28px rgba(0,0,0,.6)}
+.lst2 .xgrid .big:first-child h3{font-size:clamp(26px,2.6vw,36px)}
+.scenic.dk{color-scheme:dark;color:#FCFAF5;background:#0A3A22}
+.scenic.dk::after{background:linear-gradient(180deg,rgba(8,40,24,.5),rgba(8,40,24,0) 45%)}
+.scenic.dk h2{color:#FCFAF5}.scenic.dk h2::after{display:none}.scenic.dk .kick::before{background:#8CC3A7}
+.scenic.dk .lcta::before,.scenic.dk .lcta::after{background:#FCFAF5;opacity:.3}
+.scenic.dk .lcta .btn{background:var(--o);color:#171916}.scenic.dk .lcta .btn:hover{background:#F0AA4F}
+.scenic.dk{background:#013922}.scenic.dk::before{background-size:100% auto}
+
+/* Événement à la une (festival) — maquette générale : photo en fondu à gauche, pastilles date / lieu, compte à rebours */
+.fest .fbg{position:absolute;top:0;bottom:0;left:0;width:min(50%,1100px);z-index:0;-webkit-mask-image:linear-gradient(90deg,#000 45%,transparent);mask-image:linear-gradient(90deg,#000 45%,transparent)}
+.fest .fbg .scene{position:absolute;inset:0}
+.fest .fthumbs{position:absolute;z-index:1;left:max(5vw,16px,calc((100% - 1240px)/2));bottom:clamp(36px,4.5vw,64px);display:flex;gap:14px}
+.fest .fthumbs .scene{width:clamp(110px,10vw,150px);aspect-ratio:4/3;border-radius:8px;border:5px solid #FCFAF5;box-shadow:0 16px 30px -16px rgba(0,0,0,.6);transform:rotate(-3deg)}
+.fest .fthumbs .scene+.scene{transform:rotate(2.5deg);margin-top:18px}
+.fwrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.fcol{grid-column:2}
+.fest h2{font-size:clamp(36px,4.4vw,60px);line-height:1.04;color:#FCFAF5;margin-bottom:18px}
+.fchips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+.fchip{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(243,235,221,.4);font-size:15px;font-weight:600;color:#FCFAF5}
+.fchip svg{color:var(--o);flex:none}
+.fchip.sun{background:#F3C98B;color:#171916;box-shadow:none}.fchip.sun svg{color:#171916}
+.fest .fx{font-size:17px;line-height:1.55;max-width:52ch;margin:0}
+.cd{margin:28px 0 6px}
+.cdt{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#F3C98B}
+.cdt::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--o);box-shadow:0 0 0 4px rgba(230,154,58,.22);flex:none}
+.cd.live .cdt{font-size:15px}.cd.live .cdt::before{animation:cdp 1.6s ease-in-out infinite}
+@keyframes cdp{50%{box-shadow:0 0 0 9px rgba(230,154,58,0)}}
+@media(prefers-reduced-motion:reduce){.cd.live .cdt::before{animation:none}}
+.cdg{display:grid;grid-template-columns:repeat(4,minmax(0,96px));gap:10px;list-style:none;margin:0;padding:0}
+.cdg li{display:flex;flex-direction:column;align-items:center;padding:14px 6px 12px;border-radius:12px;background:rgba(252,250,245,.06);box-shadow:inset 0 0 0 1px rgba(252,250,245,.14)}
+.cdg b{font-family:var(--serif);font-size:clamp(30px,3vw,42px);font-weight:800;line-height:1;color:#FCFAF5;font-variant-numeric:tabular-nums lining-nums}
+.cdg span{margin-top:7px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#cfe0d4}
+.fest .flist{margin:24px 0 28px}
+@media(max-width:900px){.fest .fbg{width:100%;bottom:auto;height:clamp(240px,60vw,380px);-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent);mask-image:linear-gradient(180deg,#000 45%,transparent)}.fest .fthumbs{display:none}.fwrap{grid-template-columns:1fr;padding-top:clamp(120px,36vw,240px)}.fcol{grid-column:auto}}
+@media(max-width:420px){.cdg{gap:6px}.cdg li{padding:12px 2px 10px}.cdg span{font-size:10px;letter-spacing:.06em}}

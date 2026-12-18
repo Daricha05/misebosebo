@@ -5,7 +5,7 @@ import type { Locale } from '@/i18n/locales'
 import { ContentSM } from '@/services/content/ContentSM'
 import { LISTING_TYPE_VALUES } from '@/i18n/listingTypes'
 import { getTaxonomies } from '@/utilities/data'
-import { Btn, formatDate, hrefOf, Icon, Media, RichText } from '@/components/ui'
+import { Btn, formatDate, hrefOf, Icon, isMedia, Media, RichText } from '@/components/ui'
 import { Editable as E, BlockFrame } from '@/components/edit/Editable'
 import { ListingCard } from '@/components/ListingCard'
 import { Checklist, ProgramTabs, RequestForm, type ProgramDay } from '@/components/client'
@@ -14,6 +14,7 @@ import { NewsletterForm } from '@/components/newsletter'
 import { eventArtistIds, programDays } from '@/utilities/program'
 import { parseVideoUrl } from '@/utilities/video'
 import { VideoPlayer } from '@/components/video'
+import { Countdown } from '@/components/countdown'
 import { mapLabels, mapPoints } from '@/utilities/map'
 import { LightboxGallery, Rail } from '@/components/gallery'
 import { SubmissionForm } from '@/components/submission'
@@ -27,12 +28,16 @@ export type Ctx = { locale: Locale; ui: Record<string, string>; target: EditTarg
 type P<T extends Block['blockType']> = { b: B<T>; p: string; c: Ctx }
 
 const BLOCK_LABEL: Record<string, string> = {
-  hero: 'Hero', textImage: 'Texte + image', categoryGrid: 'Catégories', listings: 'Fiches', iconCards: 'Cartes',
+  hero: 'Hero', textImage: 'Texte + image', categoryGrid: 'Catégories', listings: 'Fiches', duo: 'Bandeau double', iconCards: 'Cartes',
   featuredEvent: 'Événement', program: 'Programme', news: 'Actualités', gallery: 'Galerie', editorialRows: 'Rangées',
   guide: 'Guide', partners: 'Partenaires', map: 'Carte', cta: 'Appel à l’action', contactForm: 'Formulaire', submissionForm: 'Proposer un établissement', video: 'Vidéo', artists: 'Artistes', newsletter: 'Newsletter', richContent: 'Texte',
 }
 
 const th = (t?: string | null) => (t && t !== 'light' ? ` t-${t}` : '')
+
+/** Décor de section (« Image de fond ») : passé en variable CSS --bg, dessiné par .scenic::before. */
+const decor = (m: Parameters<typeof isMedia>[0]): React.CSSProperties | undefined =>
+  isMedia(m) && m.url ? ({ '--bg': `url("${m.sizes?.hero?.url || m.url}")` } as React.CSSProperties) : undefined
 
 function Head({ b, p, c }: { b: { kicker?: string | null; title?: string | null; intro?: string | null }; p: string; c: Ctx }) {
   if (!b.kicker && !b.title && !b.intro) return null
@@ -189,8 +194,7 @@ function CategoryGrid({ b, p, c }: P<'categoryGrid'>) {
   if (scenic) {
     // Variante « décor » : titre et liste des catégories à gauche, tuiles à droite.
     return (
-      <section className="band explore scenic split">
-        <Media m={b.background} size="hero" className="bgi" alt="" />
+      <section className="band explore scenic split" style={decor(b.background)}>
         <div className="in xsplit">
           <div className="xside">
             <E as="p" className="kick" value={b.kicker} path={`${p}.kicker`} target={c.target} />
@@ -251,8 +255,15 @@ async function Listings({ b, p, c }: P<'listings'>) {
             <Media m={d.cover} className="scene" />
             {d.isDemo && <span className="demo">{c.ui.demoBadge}</span>}
             <div className="tx">
-              <h3>{d.title}</h3>
-              <p>{d.activity?.duration ?? d.excerpt}</p>
+              <div>
+                <h3>{d.title}</h3>
+                {d.activity?.duration ? (
+                  <p className="du"><Icon n="clock" s={15} />{d.activity.duration}</p>
+                ) : (
+                  <p>{d.excerpt}</p>
+                )}
+              </div>
+              <span className="go"><Icon n="arrow" s={18} /></span>
             </div>
           </Link>
         ))}
@@ -263,8 +274,10 @@ async function Listings({ b, p, c }: P<'listings'>) {
   const scenic = typeof b.background === 'object' && b.background !== null
   return (
     // Carrousel ou décor : en-tête souligné, cartes arrondies, bouton centré (classe lst2).
-    <section className={`band${b.display === 'rail' || scenic ? ' lst2' : ''}${scenic ? ' scenic' : th(b.theme)}`}>
-      {scenic && <Media m={b.background} size="hero" className="bgi" alt="" />}
+    <section
+      className={`band${b.display === 'rail' || scenic ? ' lst2' : ''}${scenic ? ` scenic${b.theme === 'green' || b.theme === 'dark' ? ' dk' : ''}` : th(b.theme)}`}
+      style={scenic ? decor(b.background) : undefined}
+    >
       <div className="in">
         <Head b={b} p={p} c={c} />
         {b.aside?.length ? (
@@ -290,6 +303,44 @@ async function Listings({ b, p, c }: P<'listings'>) {
             </Btn>
           </div>
         )}
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ duo */
+function Duo({ b, p, c }: P<'duo'>) {
+  return (
+    <section className={`band duob${th(b.theme)}`}>
+      <div className="in duo">
+        {b.panels?.map((pn, i) => {
+          const items = pn.items ?? []
+          return (
+            <div key={i} className="dpan" style={{ flexGrow: items.length + 2.4 }}>
+              <div className="dtx">
+                <E as="h2" value={pn.title} path={`${p}.panels.${i}.title`} target={c.target} />
+                <E as="p" value={pn.text} path={`${p}.panels.${i}.text`} target={c.target} multiline />
+                {pn.link?.label && (
+                  <Btn link={pn.link} locale={c.locale}>
+                    <E value={pn.link.label} path={`${p}.panels.${i}.link.label`} target={c.target} /> <Icon n="arrow" s={16} />
+                  </Btn>
+                )}
+              </div>
+              <ul className="dstrip">
+                {items.map((it, j) => (
+                  <li key={j} className={typeof it.image === 'object' && it.image ? 'dph' : 'dph none'}>
+                    {typeof it.image === 'object' && it.image ? (
+                      <Media m={it.image} className="scene" />
+                    ) : (
+                      <Icon n={it.icon || 'leaf'} s={30} />
+                    )}
+                    {it.name && <E as="span" value={it.name} path={`${p}.panels.${i}.items.${j}.name`} target={c.target} />}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        })}
       </div>
     </section>
   )
@@ -327,30 +378,64 @@ function IconCards({ b, p, c }: P<'iconCards'>) {
 function FeaturedEvent({ b, p, c }: P<'featuredEvent'>) {
   const ev = typeof b.event === 'object' ? (b.event as Event) : null
   if (!ev) return null
+  const [main, ...more] = (b.images ?? []).filter(isMedia)
   return (
     <section className={`band fest${th(b.theme)}`}>
-      <div className="in fgrid2">
-        <div>
+      {main && (
+        <div className="fbg">
+          <Media m={main} size="hero" className="scene" />
+        </div>
+      )}
+      {more.length > 0 && (
+        <div className="fthumbs">
+          {more.map((m) => (
+            <Media key={m.id} m={m} className="scene" />
+          ))}
+        </div>
+      )}
+      <div className="in fwrap">
+        <div className="fcol">
           <E as="p" className="kick" value={b.kicker} path={`${p}.kicker`} target={c.target} />
           <h2>{ev.title}</h2>
-          <p className="fdate">{ev.dateLabel}<small>{ev.venue}</small></p>
-          <p>{ev.excerpt}</p>
-          <dl className="flist">
-            {b.rows?.map((r, j) => (
-              <div key={j}>
-                <E as="dt" value={r.label} path={`${p}.rows.${j}.label`} target={c.target} />
-                <E as="dd" value={r.value} path={`${p}.rows.${j}.value`} target={c.target} />
-              </div>
-            ))}
-          </dl>
+          {(ev.dateLabel || ev.venue) && (
+            <p className="fchips">
+              {ev.dateLabel && (
+                <span className="fchip sun">
+                  <Icon n="calendar" s={18} />
+                  {ev.dateLabel}
+                </span>
+              )}
+              {ev.venue && (
+                <span className="fchip">
+                  <Icon n="pin" s={18} />
+                  {ev.venue}
+                </span>
+              )}
+            </p>
+          )}
+          {ev.excerpt && <p className="fx">{ev.excerpt}</p>}
+          {b.countdown !== false && ev.startDate && (
+            <Countdown
+              start={ev.startDate}
+              end={ev.endDate}
+              title={<E value={b.countdownTitle} path={`${p}.countdownTitle`} target={c.target} />}
+              live={<E value={b.countdownLive} path={`${p}.countdownLive`} target={c.target} />}
+              units={{ days: c.ui.countdownDays, hours: c.ui.countdownHours, minutes: c.ui.countdownMinutes, seconds: c.ui.countdownSeconds }}
+            />
+          )}
+          {b.rows?.length ? (
+            <dl className="flist">
+              {b.rows.map((r, j) => (
+                <div key={j}>
+                  <E as="dt" value={r.label} path={`${p}.rows.${j}.label`} target={c.target} />
+                  <E as="dd" value={r.value} path={`${p}.rows.${j}.value`} target={c.target} />
+                </div>
+              ))}
+            </dl>
+          ) : null}
           <Btn link={b.cta} locale={c.locale} className="btn sun">
             <E value={b.cta?.label} path={`${p}.cta.label`} target={c.target} /> <Icon n="arrow" s={18} />
           </Btn>
-        </div>
-        <div className="fph">
-          {(b.images ?? []).map((m, j) => (
-            <Media key={j} m={m as MediaDoc} className="scene" />
-          ))}
         </div>
       </div>
     </section>
@@ -717,6 +802,7 @@ const REGISTRY: { [K in Block['blockType']]: (props: P<K>) => React.ReactNode | 
   textImage: TextImage,
   categoryGrid: CategoryGrid,
   listings: Listings,
+  duo: Duo,
   iconCards: IconCards,
   featuredEvent: FeaturedEvent,
   program: Program,
