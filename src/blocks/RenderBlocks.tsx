@@ -158,6 +158,62 @@ function TextImage({ b, p, c }: P<'textImage'>) {
 
 /* --------------------------------------------------------- categoryGrid */
 function CategoryGrid({ b, p, c }: P<'categoryGrid'>) {
+  const scenic = typeof b.background === 'object' && b.background !== null
+  const items = b.items ?? []
+  const tiles = (
+    <div className="cats">
+      {items.map((it, j) => (
+        <Link key={j} className="cat" href={hrefOf(it.link, c.locale) || '#'}>
+          <Media m={it.image} className="scene" />
+          <div className="tx">
+            <div>
+              <div className="tt">
+                {it.icon && <Icon n={it.icon} s={20} />}
+                <E as="h3" value={it.title} path={`${p}.items.${j}.title`} target={c.target} />
+              </div>
+              <E as="p" value={it.text} path={`${p}.items.${j}.text`} target={c.target} />
+            </div>
+            <span className="go"><Icon n="arrow" s={18} /></span>
+          </div>
+        </Link>
+      ))}
+    </div>
+  )
+  const cta = b.cta?.label ? (
+    <div className="lcta">
+      <Btn link={b.cta} locale={c.locale}>
+        <E value={b.cta.label} path={`${p}.cta.label`} target={c.target} /> <Icon n="arrow" s={18} />
+      </Btn>
+    </div>
+  ) : null
+  if (scenic) {
+    // Variante « décor » : titre et liste des catégories à gauche, tuiles à droite.
+    return (
+      <section className="band explore scenic split">
+        <Media m={b.background} size="hero" className="bgi" alt="" />
+        <div className="in xsplit">
+          <div className="xside">
+            <E as="p" className="kick" value={b.kicker} path={`${p}.kicker`} target={c.target} />
+            <E as="h2" value={b.title} path={`${p}.title`} target={c.target} />
+            <E as="p" className="lead" value={b.intro} path={`${p}.intro`} target={c.target} multiline />
+            <ul className="xlist">
+              {items.map((it, j) => (
+                <li key={j}>
+                  <Link href={hrefOf(it.link, c.locale) || '#'}>
+                    {it.icon && <span className="xi"><Icon n={it.icon} s={22} /></span>}
+                    <span className="xt">{it.title}</span>
+                    <Icon n="right" s={18} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            {cta}
+          </div>
+          {tiles}
+        </div>
+      </section>
+    )
+  }
   return (
     <section className={`band explore${th(b.theme)}`}>
       <div className="in">
@@ -168,20 +224,8 @@ function CategoryGrid({ b, p, c }: P<'categoryGrid'>) {
             <E as="p" value={b.intro} path={`${p}.intro`} target={c.target} multiline />
           </div>
         )}
-        <div className="cats">
-          {b.items?.map((it, j) => (
-            <Link key={j} className="cat" href={hrefOf(it.link, c.locale) || '#'}>
-              <Media m={it.image} className="scene" />
-              <div className="tx">
-                <div>
-                  <E as="h3" value={it.title} path={`${p}.items.${j}.title`} target={c.target} />
-                  <E as="p" value={it.text} path={`${p}.items.${j}.text`} target={c.target} />
-                </div>
-                <span className="go"><Icon n="arrow" s={18} /></span>
-              </div>
-            </Link>
-          ))}
-        </div>
+        {tiles}
+        {cta}
       </div>
     </section>
   )
@@ -216,8 +260,11 @@ async function Listings({ b, p, c }: P<'listings'>) {
     ) : (
       <div className="cards">{cards}</div>
     )
+  const scenic = typeof b.background === 'object' && b.background !== null
   return (
-    <section className={`band${th(b.theme)}`}>
+    // Carrousel ou décor : en-tête souligné, cartes arrondies, bouton centré (classe lst2).
+    <section className={`band${b.display === 'rail' || scenic ? ' lst2' : ''}${scenic ? ' scenic' : th(b.theme)}`}>
+      {scenic && <Media m={b.background} size="hero" className="bgi" alt="" />}
       <div className="in">
         <Head b={b} p={p} c={c} />
         {b.aside?.length ? (
@@ -237,7 +284,7 @@ async function Listings({ b, p, c }: P<'listings'>) {
         )}
         {!items.length && <div className="empty">{c.ui.noResults}</div>}
         {b.cta?.label && (
-          <div style={{ marginTop: 28 }}>
+          <div className="lcta">
             <Btn link={b.cta} locale={c.locale}>
               <E value={b.cta.label} path={`${p}.cta.label`} target={c.target} /> <Icon n="arrow" s={18} />
             </Btn>

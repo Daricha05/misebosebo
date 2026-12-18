@@ -92,6 +92,16 @@ export const CategoryGridBlock: Block = {
   labels: { singular: 'Grille de catégories', plural: 'Grilles de catégories' },
   fields: [
     themeField,
+    {
+      name: 'background',
+      label: 'Image de fond',
+      type: 'upload',
+      relationTo: 'media',
+      admin: {
+        description:
+          'Facultative : avec une image, la section passe en deux colonnes (titre et liste des catégories à gauche, tuiles à droite). Garder une zone claire au centre.',
+      },
+    },
     ...sectionHeading(),
     {
       name: 'items',
@@ -99,12 +109,14 @@ export const CategoryGridBlock: Block = {
       minRows: 1,
       maxRows: 9,
       fields: [
+        { ...iconField('icon'), label: 'Icône', defaultValue: undefined, admin: { description: 'Facultative.' } },
         { name: 'title', type: 'text', localized: true, required: true },
         { name: 'text', type: 'text', localized: true },
         { name: 'image', type: 'upload', relationTo: 'media', required: true },
         linkGroup('link', { label: false }),
       ],
     },
+    linkGroup('cta'),
   ],
 }
 
@@ -113,6 +125,16 @@ export const ListingsBlock: Block = {
   labels: { singular: 'Sélection de fiches', plural: 'Sélections de fiches' },
   fields: [
     themeField,
+    {
+      name: 'background',
+      label: 'Image de fond',
+      type: 'upload',
+      relationTo: 'media',
+      admin: {
+        description:
+          'Facultative : décor plein cadre derrière la sélection (garder une zone claire en haut à gauche pour le titre). Remplace le fond de la section.',
+      },
+    },
     ...sectionHeading(),
     {
       type: 'row',

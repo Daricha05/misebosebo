@@ -418,11 +418,79 @@ export interface Page {
           }
         | {
             theme?: ('light' | 'sand' | 'terracotta' | 'green' | 'dark') | null;
+            /**
+             * Facultative : avec une image, la section passe en deux colonnes (titre et liste des catégories à gauche, tuiles à droite). Garder une zone claire au centre.
+             */
+            background?: (number | null) | Media;
             kicker?: string | null;
             title?: string | null;
             intro?: string | null;
             items?:
               | {
+                  /**
+                   * Facultative.
+                   */
+                  icon?:
+                    | (
+                        | 'menu'
+                        | 'x'
+                        | 'arrow'
+                        | 'up'
+                        | 'left'
+                        | 'right'
+                        | 'pin'
+                        | 'cal'
+                        | 'clock'
+                        | 'globe'
+                        | 'users'
+                        | 'music'
+                        | 'mic'
+                        | 'sparkles'
+                        | 'utensils'
+                        | 'scissors'
+                        | 'store'
+                        | 'activity'
+                        | 'leaf'
+                        | 'compass'
+                        | 'mountain'
+                        | 'waves'
+                        | 'home'
+                        | 'plane'
+                        | 'repeat'
+                        | 'link'
+                        | 'heart'
+                        | 'zoom'
+                        | 'mail'
+                        | 'check'
+                        | 'fb'
+                        | 'ig'
+                        | 'tt'
+                        | 'yt'
+                        | 'search'
+                        | 'phone'
+                        | 'chat'
+                        | 'nav'
+                        | 'map'
+                        | 'bed'
+                        | 'grid'
+                        | 'plus'
+                        | 'minus'
+                        | 'target'
+                        | 'wifi'
+                        | 'car'
+                        | 'info'
+                        | 'bus'
+                        | 'train'
+                        | 'cash'
+                        | 'alert'
+                        | 'camera'
+                        | 'sun'
+                        | 'cross'
+                        | 'lang'
+                        | 'ticket'
+                        | 'calendar'
+                      )
+                    | null;
                   title: string;
                   text?: string | null;
                   image: number | Media;
@@ -447,12 +515,35 @@ export interface Page {
                   id?: string | null;
                 }[]
               | null;
+            cta?: {
+              type?: ('page' | 'route' | 'url') | null;
+              label?: string | null;
+              page?: (number | null) | Page;
+              route?:
+                | (
+                    | 'home'
+                    | 'news'
+                    | 'map'
+                    | 'explore/places'
+                    | 'explore/restaurants'
+                    | 'explore/stays'
+                    | 'explore/activities'
+                    | 'explore/artisans'
+                  )
+                | null;
+              url?: string | null;
+              style?: ('primary' | 'sun' | 'ghost' | 'soft') | null;
+            };
             id?: string | null;
             blockName?: string | null;
             blockType: 'categoryGrid';
           }
         | {
             theme?: ('light' | 'sand' | 'terracotta' | 'green' | 'dark') | null;
+            /**
+             * Facultative : décor plein cadre derrière la sélection (garder une zone claire en haut à gauche pour le titre). Remplace le fond de la section.
+             */
+            background?: (number | null) | Media;
             kicker?: string | null;
             title?: string | null;
             intro?: string | null;
@@ -1821,12 +1912,14 @@ export interface PagesSelect<T extends boolean = true> {
           | T
           | {
               theme?: T;
+              background?: T;
               kicker?: T;
               title?: T;
               intro?: T;
               items?:
                 | T
                 | {
+                    icon?: T;
                     title?: T;
                     text?: T;
                     image?: T;
@@ -1841,6 +1934,16 @@ export interface PagesSelect<T extends boolean = true> {
                         };
                     id?: T;
                   };
+              cta?:
+                | T
+                | {
+                    type?: T;
+                    label?: T;
+                    page?: T;
+                    route?: T;
+                    url?: T;
+                    style?: T;
+                  };
               id?: T;
               blockName?: T;
             };
@@ -1848,6 +1951,7 @@ export interface PagesSelect<T extends boolean = true> {
           | T
           | {
               theme?: T;
+              background?: T;
               kicker?: T;
               title?: T;
               intro?: T;
