@@ -11,5 +11,14 @@ export const isDemoDoc = (d: unknown) => Boolean(d && typeof d === 'object' && (
 
 export async function pageMeta(o: Input): Promise<Metadata> {
   const { settings } = await getGlobals(o.locale as Locale)
-  return buildMetadata({ ...o, images: [...(o.images ?? []), settings.seoImage], siteName: settings.siteName })
+  // Sans titre propre (accueil) : « nom — signature » ; sans description : signature secondaire (réglages).
+  const fallbackTitle = [settings.siteName, settings.tagline].filter(Boolean).join(' — ')
+  return buildMetadata({
+    ...o,
+    title: o.title || fallbackTitle,
+    absoluteTitle: o.absoluteTitle ?? !o.title,
+    description: o.description || settings.secondaryTagline,
+    images: [...(o.images ?? []), settings.seoImage],
+    siteName: settings.siteName,
+  })
 }

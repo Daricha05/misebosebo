@@ -276,6 +276,18 @@ export const NewsBlock: Block = {
     { name: 'category', type: 'relationship', relationTo: 'categories' },
     { name: 'limit', type: 'number', defaultValue: 3, min: 1, max: 9 },
     linkGroup('cta'),
+    {
+      name: 'newsletter',
+      label: 'Encart newsletter',
+      type: 'group',
+      admin: { description: 'Facultatif : petite carte d’inscription à droite des actualités (même inscription que le bloc « Inscription newsletter »).' },
+      fields: [
+        { name: 'enabled', label: 'Afficher l’encart', type: 'checkbox', defaultValue: false },
+        { name: 'title', label: 'Titre', type: 'text', localized: true, admin: { condition: (_, s) => Boolean(s?.enabled) } },
+        { name: 'text', label: 'Texte', type: 'textarea', localized: true, admin: { condition: (_, s) => Boolean(s?.enabled) } },
+        { name: 'note', label: 'Mention sous le formulaire', type: 'text', localized: true, admin: { condition: (_, s) => Boolean(s?.enabled) } },
+      ],
+    },
   ],
 }
 

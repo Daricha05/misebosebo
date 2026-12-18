@@ -20,6 +20,8 @@ export async function generateMetadata({ params }: Props) {
     locale,
     path: `/news/${slug}`,
     title: p.meta?.title || p.title,
+    // Titre SEO saisi : affiché tel quel, sans le suffixe « — nom du site »
+    absoluteTitle: Boolean(p.meta?.title),
     description: p.meta?.description || p.excerpt,
     images: [p.meta?.image, p.cover],
     type: 'article',

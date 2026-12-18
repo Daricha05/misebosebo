@@ -25,6 +25,8 @@ export async function generateMetadata({ params }: Props) {
     locale,
     path: `/events/${slug}`,
     title: ev.meta?.title || ev.title,
+    // Titre SEO saisi : affiché tel quel, sans le suffixe « — nom du site »
+    absoluteTitle: Boolean(ev.meta?.title),
     description: ev.meta?.description || ev.excerpt || [ev.dateLabel, ev.venue].filter(Boolean).join(' · '),
     images: [ev.meta?.image, ev.cover],
     noindex: isDemoDoc(ev),

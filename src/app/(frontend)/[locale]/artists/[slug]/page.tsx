@@ -33,6 +33,8 @@ export async function generateMetadata({ params }: Props) {
     locale,
     path: `/artists/${slug}`,
     title: a.meta?.title || a.name,
+    // Titre SEO saisi : affiché tel quel, sans le suffixe « — nom du site »
+    absoluteTitle: Boolean(a.meta?.title),
     description: a.meta?.description || a.bio || [a.discipline, a.origin].filter(Boolean).join(' · '),
     images: [a.meta?.image, a.photo],
     noindex: isDemoDoc(a),

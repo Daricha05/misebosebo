@@ -109,14 +109,37 @@ export const Footer: GlobalConfig = {
   access: { read: anyone, update: editors },
   hooks: { afterChange: [revalidateAll] },
   fields: [
+    {
+      name: 'background',
+      label: 'Image de fond',
+      type: 'upload',
+      relationTo: 'media',
+      admin: { description: 'Paysage large (environ 2048 × 768), partie gauche sombre : les textes s’y posent. Sans image : vert uni.' },
+    },
     { name: 'about', type: 'textarea', localized: true },
     {
       name: 'columns',
       type: 'array',
       maxRows: 4,
-      fields: [t('title', 'Titre'), { name: 'links', type: 'array', fields: [linkGroup('link')] }],
+      fields: [
+        t('title', 'Titre'),
+        { ...iconField('icon'), label: 'Icône du titre', defaultValue: undefined },
+        { name: 'links', type: 'array', fields: [linkGroup('link')] },
+      ],
+    },
+    {
+      name: 'newsletter',
+      label: 'Encart newsletter',
+      type: 'group',
+      fields: [
+        { name: 'enabled', label: 'Afficher l’encart', type: 'checkbox', defaultValue: false },
+        { name: 'title', label: 'Titre', type: 'text', localized: true, admin: { condition: (_, s) => Boolean(s?.enabled) } },
+        { name: 'text', label: 'Texte', type: 'textarea', localized: true, admin: { condition: (_, s) => Boolean(s?.enabled) } },
+      ],
     },
     t('copyright', 'Copyright', '© 2026 Misebosebo. Tous droits réservés.'),
+    { name: 'origin', label: 'Mention d’origine (avec drapeau malgache)', type: 'text', localized: true },
+    { name: 'legalLinks', label: 'Liens légaux (en bas à droite)', type: 'array', maxRows: 5, fields: [linkGroup('link')] },
   ],
 }
 
@@ -214,6 +237,7 @@ const ui: [string, string, string][] = [
   ['artistOnStage', 'Artiste : titre « au programme »', 'Au programme'],
   ['artistLinks', 'Artiste : titre des liens', 'Écouter et suivre'],
   ['videoPlay', 'Vidéo : bouton lecture (lecteurs d’écran)', 'Lire la vidéo'],
+  ['backToTop', 'Bouton « retour en haut » (lecteurs d’écran, info-bulle)', 'Retour en haut'],
   // Newsletter (double opt-in)
   ['newsletterSubmit', 'Newsletter : bouton d’inscription', 'Je m’inscris'],
   ['newsletterSent', 'Newsletter : message après inscription', 'Merci ! Confirmez votre inscription grâce au lien que nous venons de vous envoyer par e-mail.'],

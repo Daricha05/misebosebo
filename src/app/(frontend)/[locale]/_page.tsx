@@ -38,6 +38,8 @@ export async function pageMetadata(slug: string, raw: string) {
     path: slug === 'home' ? '' : `/${slug}`,
     // Accueil : le gabarit du site (« nom — signature ») plutôt que « Accueil — nom »
     title: page.meta?.title || (slug === 'home' ? undefined : page.title),
+    // Titre SEO saisi : affiché tel quel, sans le suffixe « — nom du site »
+    absoluteTitle: Boolean(page.meta?.title),
     description: page.meta?.description || (first('text') as string | undefined) || (first('intro') as string | undefined),
     images: [page.meta?.image, first('image')],
     noindex: isDemoDoc(page),

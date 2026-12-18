@@ -863,6 +863,15 @@ export interface Page {
               url?: string | null;
               style?: ('primary' | 'sun' | 'ghost' | 'soft') | null;
             };
+            /**
+             * Facultatif : petite carte d’inscription à droite des actualités (même inscription que le bloc « Inscription newsletter »).
+             */
+            newsletter?: {
+              enabled?: boolean | null;
+              title?: string | null;
+              text?: string | null;
+              note?: string | null;
+            };
             id?: string | null;
             blockName?: string | null;
             blockType: 'news';
@@ -2214,6 +2223,14 @@ export interface PagesSelect<T extends boolean = true> {
                     url?: T;
                     style?: T;
                   };
+              newsletter?:
+                | T
+                | {
+                    enabled?: T;
+                    title?: T;
+                    text?: T;
+                    note?: T;
+                  };
               id?: T;
               blockName?: T;
             };
@@ -3087,10 +3104,75 @@ export interface Header {
  */
 export interface Footer {
   id: number;
+  /**
+   * Paysage large (environ 2048 × 768), partie gauche sombre : les textes s’y posent. Sans image : vert uni.
+   */
+  background?: (number | null) | Media;
   about?: string | null;
   columns?:
     | {
         title?: string | null;
+        icon?:
+          | (
+              | 'menu'
+              | 'x'
+              | 'arrow'
+              | 'up'
+              | 'left'
+              | 'right'
+              | 'pin'
+              | 'cal'
+              | 'clock'
+              | 'globe'
+              | 'users'
+              | 'music'
+              | 'mic'
+              | 'sparkles'
+              | 'utensils'
+              | 'scissors'
+              | 'store'
+              | 'activity'
+              | 'leaf'
+              | 'compass'
+              | 'mountain'
+              | 'waves'
+              | 'home'
+              | 'plane'
+              | 'repeat'
+              | 'link'
+              | 'heart'
+              | 'zoom'
+              | 'mail'
+              | 'check'
+              | 'fb'
+              | 'ig'
+              | 'tt'
+              | 'yt'
+              | 'search'
+              | 'phone'
+              | 'chat'
+              | 'nav'
+              | 'map'
+              | 'bed'
+              | 'grid'
+              | 'plus'
+              | 'minus'
+              | 'target'
+              | 'wifi'
+              | 'car'
+              | 'info'
+              | 'bus'
+              | 'train'
+              | 'cash'
+              | 'alert'
+              | 'camera'
+              | 'sun'
+              | 'cross'
+              | 'lang'
+              | 'ticket'
+              | 'calendar'
+            )
+          | null;
         links?:
           | {
               link?: {
@@ -3118,7 +3200,37 @@ export interface Footer {
         id?: string | null;
       }[]
     | null;
+  newsletter?: {
+    enabled?: boolean | null;
+    title?: string | null;
+    text?: string | null;
+  };
   copyright?: string | null;
+  origin?: string | null;
+  legalLinks?:
+    | {
+        link?: {
+          type?: ('page' | 'route' | 'url') | null;
+          label?: string | null;
+          page?: (number | null) | Page;
+          route?:
+            | (
+                | 'home'
+                | 'news'
+                | 'map'
+                | 'explore/places'
+                | 'explore/restaurants'
+                | 'explore/stays'
+                | 'explore/activities'
+                | 'explore/artisans'
+              )
+            | null;
+          url?: string | null;
+          style?: ('primary' | 'sun' | 'ghost' | 'soft') | null;
+        };
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -3215,6 +3327,7 @@ export interface UiLabel {
   artistOnStage?: string | null;
   artistLinks?: string | null;
   videoPlay?: string | null;
+  backToTop?: string | null;
   newsletterSubmit?: string | null;
   newsletterSent?: string | null;
   newsletterError?: string | null;
@@ -3320,11 +3433,13 @@ export interface HeaderSelect<T extends boolean = true> {
  * via the `definition` "footer_select".
  */
 export interface FooterSelect<T extends boolean = true> {
+  background?: T;
   about?: T;
   columns?:
     | T
     | {
         title?: T;
+        icon?: T;
         links?:
           | T
           | {
@@ -3342,7 +3457,30 @@ export interface FooterSelect<T extends boolean = true> {
             };
         id?: T;
       };
+  newsletter?:
+    | T
+    | {
+        enabled?: T;
+        title?: T;
+        text?: T;
+      };
   copyright?: T;
+  origin?: T;
+  legalLinks?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              label?: T;
+              page?: T;
+              route?: T;
+              url?: T;
+              style?: T;
+            };
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -3437,6 +3575,7 @@ export interface UiLabelsSelect<T extends boolean = true> {
   artistOnStage?: T;
   artistLinks?: T;
   videoPlay?: T;
+  backToTop?: T;
   newsletterSubmit?: T;
   newsletterSent?: T;
   newsletterError?: T;

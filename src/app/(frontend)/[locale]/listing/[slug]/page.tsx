@@ -15,6 +15,7 @@ import { RequestForm } from '@/components/client'
 import { PhoneST, directionsUrl } from '@/services/tech/PhoneST'
 import { PageHero } from '../../_hero'
 import { isDemoDoc, pageMeta } from '@/utilities/metadata'
+import { jsonLdHtml, listingJsonLd } from '@/utilities/seo'
 
 type Props = { params: Promise<{ locale: string; slug: string }> }
 
@@ -27,6 +28,8 @@ export async function generateMetadata({ params }: Props) {
     locale,
     path: `/listing/${slug}`,
     title: l.meta?.title || l.title,
+    // Titre SEO saisi : affiché tel quel, sans le suffixe « — nom du site »
+    absoluteTitle: Boolean(l.meta?.title),
     description: l.meta?.description || l.excerpt,
     images: [l.meta?.image, l.cover],
     noindex: isDemoDoc(l),
@@ -61,8 +64,18 @@ export default async function ListingPage({ params }: Props) {
   if (d.phone) rows.push(['phone', ui.call, PhoneST.display(d.phone)])
   if (d.email) rows.push(['mail', 'E-mail', d.email])
 
+  // Données structurées : fiches réelles et publiées uniquement (jamais le contenu de démonstration)
+  const ld = d.isDemo || d._status !== 'published'
+    ? null
+    : listingJsonLd({
+        type: d.type, name: d.title, url: `/${locale}/listing/${d.slug}`, description: d.excerpt, image: d.cover,
+        address: d.address, town: d.town, telephone: PhoneST.normalize(d.phone), email: d.email, geo: d.geo,
+        servesCuisine: d.type === 'restaurant' ? d.restaurant?.specialties : null, inLanguage: locale,
+      })
+
   return (
     <>
+      {ld && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(ld)} />}
       <EditTargetMarker {...target} label={d.title} />
       <PageHero image={d.cover} title={d.title} locale={locale} crumb={{ href: `/${locale}/explore/${EXPLORE_SEGMENT[d.type]}`, label: typeLabel }} />
       <section className="band" style={{ paddingTop: 48 }}>

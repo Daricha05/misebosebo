@@ -348,18 +348,26 @@ function Duo({ b, p, c }: P<'duo'>) {
 
 /* ------------------------------------------------------------ iconCards */
 function IconCards({ b, p, c }: P<'iconCards'>) {
+  const head = b.kicker || b.title || b.intro
   return (
-    <section className={`band${th(b.theme)}`}>
-      <div className="in">
-        <Head b={b} p={p} c={c} />
+    <section className={`band icx${th(b.theme)}`}>
+      <div className={`in${head ? ' pwrap' : ''}`}>
+        {head && (
+          <div className="nhead">
+            <E as="p" className="kick" value={b.kicker} path={`${p}.kicker`} target={c.target} />
+            <E as="h2" value={b.title} path={`${p}.title`} target={c.target} />
+            <E as="p" value={b.intro} path={`${p}.intro`} target={c.target} multiline />
+          </div>
+        )}
         <div className="plan">
           {b.items?.map((it, j) => {
             const href = hrefOf(it.link, c.locale)
             const inner = (
               <>
-                <span className="n"><Icon n={it.icon} s={22} /></span>
+                <span className="n"><Icon n={it.icon} s={30} /></span>
                 <E as="b" value={it.title} path={`${p}.items.${j}.title`} target={c.target} />
                 <E as="span" value={it.text} path={`${p}.items.${j}.text`} target={c.target} multiline />
+                {href && <span className="pgo" aria-hidden="true"><Icon n="arrow" s={16} /></span>}
               </>
             )
             return href ? (
@@ -537,17 +545,33 @@ export function ArtistGrid({ artists, c }: { artists: Artist[]; c: Pick<Ctx, 'lo
 async function News({ b, p, c }: P<'news'>) {
   const cat = typeof b.category === 'object' ? b.category?.id : b.category
   const { docs } = await ContentSM.posts({ locale: c.locale, draft: c.draft, user: c.user, limit: b.limit ?? 3, category: cat ?? null })
+  const nl = b.newsletter?.enabled ? b.newsletter : null
   return (
-    <section className={`band${th(b.theme)}`}>
-      <div className="in">
-        <Head b={b} p={p} c={c} />
-        <NewsGrid posts={docs} c={c} />
-        {b.cta?.label && (
-          <div style={{ marginTop: 28 }}>
-            <Btn link={b.cta} locale={c.locale}>
-              <E value={b.cta.label} path={`${p}.cta.label`} target={c.target} />
+    <section className={`band nws${th(b.theme)}`}>
+      <div className={`in nwrap${nl ? ' withnl' : ''}`}>
+        <div className="nhead">
+          <E as="p" className="kick" value={b.kicker} path={`${p}.kicker`} target={c.target} />
+          <E as="h2" value={b.title} path={`${p}.title`} target={c.target} />
+          <E as="p" value={b.intro} path={`${p}.intro`} target={c.target} multiline />
+          {b.cta?.label && (
+            <Btn link={b.cta} locale={c.locale} className="btn nall">
+              <E value={b.cta.label} path={`${p}.cta.label`} target={c.target} /> <Icon n="arrow" s={16} />
             </Btn>
-          </div>
+          )}
+        </div>
+        <NewsGrid posts={docs} c={c} />
+        {nl && (
+          <aside className="nlcard" id="newsletter">
+            <Icon n="mail" s={26} />
+            <E as="h3" value={nl.title} path={`${p}.newsletter.title`} target={c.target} />
+            <E as="p" value={nl.text} path={`${p}.newsletter.text`} target={c.target} multiline />
+            <NewsletterForm
+              compact
+              locale={c.locale}
+              labels={{ email: c.ui.formEmail, submit: c.ui.newsletterSubmit, sent: c.ui.newsletterSent, error: c.ui.newsletterError }}
+            />
+            <E as="p" className="note" value={nl.note} path={`${p}.newsletter.note`} target={c.target} />
+          </aside>
         )}
       </div>
     </section>
@@ -731,7 +755,7 @@ function Cta({ b, p, c }: P<'cta'>) {
         <E as="p" className="kick" value={b.kicker} path={`${p}.kicker`} target={c.target} />
         <E as="h2" value={b.title} path={`${p}.title`} target={c.target} />
         <E as="p" value={b.text} path={`${p}.text`} target={c.target} multiline />
-        <div className="ctas" style={{ justifyContent: 'center' }}>
+        <div className="ctas">
           {b.links?.map((x, j) => (
             <Btn key={j} link={x.link} locale={c.locale}>
               <E value={x.link?.label} path={`${p}.links.${j}.link.label`} target={c.target} /> <Icon n="arrow" s={18} />

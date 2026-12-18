@@ -9,6 +9,7 @@ import { EditProvider } from '@/components/edit/EditProvider'
 import { AdminBar } from '@/components/edit/AdminBar'
 import { LivePreviewListener, MobileNav, SiteHeader } from '@/components/client'
 import { SiteFooter } from '@/components/SiteFooter'
+import { BackToTop } from '@/components/backtotop'
 import { hrefOf, logoSrc } from '@/components/ui'
 import { Toaster } from '@/components/trip'
 import { OfflineSupport } from '@/components/offline'
@@ -36,6 +37,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     ...base,
     metadataBase: new URL(siteUrl()),
     title: { default: `${settings.siteName} — ${settings.tagline}`, template: `%s — ${settings.siteName}` },
+    // Codes de vérification Google Search Console / Bing Webmaster Tools (variables d'environnement)
+    verification: {
+      ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
+      ...(process.env.BING_SITE_VERIFICATION ? { other: { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } } : {}),
+    },
   }
 }
 
@@ -82,8 +88,9 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             ui={headerLabels(ui)}
           />
           <main>{children}</main>
-          <SiteFooter locale={locale} settings={settings} footer={footer} />
+          <SiteFooter locale={locale} settings={settings} footer={footer} ui={ui} />
           <MobileNav items={mobile} />
+          <BackToTop label={ui.backToTop ?? ''} />
           <Toaster />
           <OfflineSupport visitor={!user && !draft.isEnabled} locale={locale} labels={{ offline: ui.offline ?? '', offlineLink: ui.offlineLink ?? '' }} />
           {user && <AdminBar name={user.name} role={user.role} />}

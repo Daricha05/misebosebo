@@ -81,6 +81,82 @@ export function eventJsonLd(o: {
   }
 }
 
+/** Accueil : site (WebSite) et éditeur (Organization) — nom, logo et réseaux sociaux saisis dans les réglages. */
+export function siteJsonLd(o: { name: string; description?: string | null; logo?: unknown; sameAs: string[]; inLanguage: Locale }) {
+  const logo = o.logo && typeof o.logo === 'object' ? (o.logo as Media).url : undefined
+  const org = {
+    '@type': 'Organization',
+    '@id': `${siteUrl()}/#organization`,
+    name: o.name,
+    url: siteUrl(),
+    ...(logo ? { logo: absoluteUrl(logo) } : {}),
+    ...(o.sameAs.length ? { sameAs: o.sameAs } : {}),
+  }
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${siteUrl()}/#website`,
+        name: o.name,
+        url: absoluteUrl(`/${o.inLanguage}`),
+        inLanguage: o.inLanguage,
+        ...(o.description ? { description: clip(o.description, 300) } : {}),
+        publisher: { '@id': org['@id'] },
+      },
+      org,
+    ],
+  }
+}
+
+/** Type schema.org d'une fiche de l'annuaire. */
+const LISTING_SCHEMA: Record<string, string> = {
+  place: 'TouristAttraction',
+  activity: 'TouristAttraction',
+  stay: 'LodgingBusiness',
+  restaurant: 'Restaurant',
+  artisan: 'LocalBusiness',
+}
+
+/** Fiche de l'annuaire (résultats enrichis / Google Maps) : uniquement les champs renseignés, jamais de valeur inventée. */
+export function listingJsonLd(o: {
+  type: string
+  name: string
+  url: string
+  description?: string | null
+  image?: unknown
+  address?: string | null
+  town?: string | null
+  telephone?: string | null
+  email?: string | null
+  geo?: { lat?: number | null; lng?: number | null } | null
+  servesCuisine?: string | null
+  inLanguage: Locale
+}) {
+  const img = ogImage(o.image, o.name)?.[0]?.url
+  const hasGeo = o.geo?.lat != null && o.geo?.lng != null
+  return {
+    '@context': 'https://schema.org',
+    '@type': LISTING_SCHEMA[o.type] ?? 'Place',
+    name: o.name,
+    url: absoluteUrl(o.url),
+    inLanguage: o.inLanguage,
+    ...(o.description ? { description: clip(o.description, 300) } : {}),
+    ...(img ? { image: [img] } : {}),
+    address: {
+      '@type': 'PostalAddress',
+      ...(o.address ? { streetAddress: o.address } : {}),
+      ...(o.town ? { addressLocality: o.town } : {}),
+      addressRegion: 'Fitovinagny',
+      addressCountry: 'MG',
+    },
+    ...(hasGeo ? { geo: { '@type': 'GeoCoordinates', latitude: o.geo!.lat, longitude: o.geo!.lng } } : {}),
+    ...(o.telephone ? { telephone: o.telephone } : {}),
+    ...(o.email ? { email: o.email } : {}),
+    ...(o.servesCuisine ? { servesCuisine: o.servesCuisine } : {}),
+  }
+}
+
 /** Balise <script type="application/ld+json"> sûre (« < » échappé). */
 export const jsonLdHtml = (data: unknown) => ({ __html: JSON.stringify(data).replace(/</g, '\\u003c') })
 
@@ -97,14 +173,17 @@ export function buildMetadata(o: {
   /** Pages utilitaires (Mon voyage, hors ligne…) ou contenus de démonstration. */
   noindex?: boolean
   siteName?: string | null
+  /** Titre complet, sans le suffixe « — nom du site » du gabarit (accueil). */
+  absoluteTitle?: boolean
 }): Metadata {
   const title = o.title || undefined
   const description = clip(o.description) || undefined
   const url = absoluteUrl(`/${o.locale}${o.path}`)
   const images = o.images?.map((m) => ogImage(m, title ?? '')).find(Boolean)
   return {
-    title,
-    description,
+    // Clés absentes plutôt que `undefined` : une valeur `undefined` effacerait le titre / la description par défaut du gabarit.
+    ...(title ? { title: o.absoluteTitle ? { absolute: title } : title } : {}),
+    ...(description ? { description } : {}),
     alternates: { canonical: url, languages: languageAlternates(o.path) },
     openGraph: {
       type: o.type ?? 'website',
