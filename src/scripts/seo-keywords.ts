@@ -106,13 +106,22 @@ for (const [slug, meta] of Object.entries(PAGES)) {
   for (const l of ['fr', 'en', 'mg'] as const) {
     const page = await payload.findByID({ collection: 'pages', id: found.id, locale: l, draft: true, depth: 0, fallbackLocale: false })
     const layout = structuredClone(page.layout ?? [])
-    const changed = addSpelling(layout)
+    // Une seule fois par page et par langue : rien si « Fitovinany » figure déjà quelque part.
+    const changed = JSON.stringify(layout).includes('Fitovinany') ? null : addSpelling(layout)
     const data: Record<string, unknown> = {}
     if (l !== 'mg') data.meta = { ...(page.meta ?? {}), title: meta.title[l], description: meta.description[l] }
     if (changed) data.layout = layout
     if (!Object.keys(data).length) continue
     log(`  ${slug} [${l}] ${data.meta ? 'titre + description SEO' : ''}${data.meta && changed ? ' · ' : ''}${changed ? `« Fitovinany » → ${changed}` : ''}`)
-    if (!dryRun) await payload.update({ collection: 'pages', id: found.id, locale: l, draft: !publish, data: { ...data, _status: status } as never })
+    if (dryRun) continue
+    try {
+      await payload.update({ collection: 'pages', id: found.id, locale: l, draft: !publish, data: { ...data, _status: status } as never })
+    } catch (e) {
+      // Publication refusée (ex. champ obligatoire pas encore traduit dans cette langue) : on garde en brouillon.
+      if (!publish) throw e
+      await payload.update({ collection: 'pages', id: found.id, locale: l, draft: true, data: { ...data, _status: 'draft' } as never })
+      log(`    ! ${slug} [${l}] non publiable (${(e as Error).message}) : enregistré en brouillon`)
+    }
   }
 }
 
