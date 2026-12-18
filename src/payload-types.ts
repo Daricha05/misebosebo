@@ -2623,8 +2623,75 @@ export interface Setting {
  */
 export interface Header {
   id: number;
+  /**
+   * Une entrée avec des sous-liens devient un menu déroulant (son propre lien est alors ignoré).
+   */
   nav?:
     | {
+        /**
+         * Facultative : si elle est choisie, seule l’icône s’affiche (le libellé reste lu par les lecteurs d’écran).
+         */
+        icon?:
+          | (
+              | 'menu'
+              | 'x'
+              | 'arrow'
+              | 'up'
+              | 'left'
+              | 'right'
+              | 'pin'
+              | 'cal'
+              | 'clock'
+              | 'globe'
+              | 'users'
+              | 'music'
+              | 'mic'
+              | 'sparkles'
+              | 'utensils'
+              | 'scissors'
+              | 'store'
+              | 'activity'
+              | 'leaf'
+              | 'compass'
+              | 'mountain'
+              | 'waves'
+              | 'home'
+              | 'plane'
+              | 'repeat'
+              | 'link'
+              | 'heart'
+              | 'zoom'
+              | 'mail'
+              | 'check'
+              | 'fb'
+              | 'ig'
+              | 'tt'
+              | 'yt'
+              | 'search'
+              | 'phone'
+              | 'chat'
+              | 'nav'
+              | 'map'
+              | 'bed'
+              | 'grid'
+              | 'plus'
+              | 'minus'
+              | 'target'
+              | 'wifi'
+              | 'car'
+              | 'info'
+              | 'bus'
+              | 'train'
+              | 'cash'
+              | 'alert'
+              | 'camera'
+              | 'sun'
+              | 'cross'
+              | 'lang'
+              | 'ticket'
+              | 'calendar'
+            )
+          | null;
         link?: {
           type?: ('page' | 'route' | 'url') | null;
           label?: string | null;
@@ -2644,6 +2711,91 @@ export interface Header {
           url?: string | null;
           style?: ('primary' | 'sun' | 'ghost' | 'soft') | null;
         };
+        children?:
+          | {
+              icon?:
+                | (
+                    | 'menu'
+                    | 'x'
+                    | 'arrow'
+                    | 'up'
+                    | 'left'
+                    | 'right'
+                    | 'pin'
+                    | 'cal'
+                    | 'clock'
+                    | 'globe'
+                    | 'users'
+                    | 'music'
+                    | 'mic'
+                    | 'sparkles'
+                    | 'utensils'
+                    | 'scissors'
+                    | 'store'
+                    | 'activity'
+                    | 'leaf'
+                    | 'compass'
+                    | 'mountain'
+                    | 'waves'
+                    | 'home'
+                    | 'plane'
+                    | 'repeat'
+                    | 'link'
+                    | 'heart'
+                    | 'zoom'
+                    | 'mail'
+                    | 'check'
+                    | 'fb'
+                    | 'ig'
+                    | 'tt'
+                    | 'yt'
+                    | 'search'
+                    | 'phone'
+                    | 'chat'
+                    | 'nav'
+                    | 'map'
+                    | 'bed'
+                    | 'grid'
+                    | 'plus'
+                    | 'minus'
+                    | 'target'
+                    | 'wifi'
+                    | 'car'
+                    | 'info'
+                    | 'bus'
+                    | 'train'
+                    | 'cash'
+                    | 'alert'
+                    | 'camera'
+                    | 'sun'
+                    | 'cross'
+                    | 'lang'
+                    | 'ticket'
+                    | 'calendar'
+                  )
+                | null;
+              link?: {
+                type?: ('page' | 'route' | 'url') | null;
+                label?: string | null;
+                page?: (number | null) | Page;
+                route?:
+                  | (
+                      | 'home'
+                      | 'news'
+                      | 'map'
+                      | 'explore/places'
+                      | 'explore/restaurants'
+                      | 'explore/stays'
+                      | 'explore/activities'
+                      | 'explore/artisans'
+                    )
+                  | null;
+                url?: string | null;
+                style?: ('primary' | 'sun' | 'ghost' | 'soft') | null;
+              };
+              id?: string | null;
+            }[]
+          | null;
         id?: string | null;
       }[]
     | null;
@@ -2856,6 +3008,7 @@ export interface HeaderSelect<T extends boolean = true> {
   nav?:
     | T
     | {
+        icon?: T;
         link?:
           | T
           | {
@@ -2865,6 +3018,22 @@ export interface HeaderSelect<T extends boolean = true> {
               route?: T;
               url?: T;
               style?: T;
+            };
+        children?:
+          | T
+          | {
+              icon?: T;
+              link?:
+                | T
+                | {
+                    type?: T;
+                    label?: T;
+                    page?: T;
+                    route?: T;
+                    url?: T;
+                    style?: T;
+                  };
+              id?: T;
             };
         id?: T;
       };

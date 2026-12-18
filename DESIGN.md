@@ -213,7 +213,7 @@ Les deux familles sont chargées depuis Google Fonts avec `display=swap`, limit�
 - **En-tête et hero** : l'en-tête fixe (72px de haut) utilise une marge de max(3vw, 16px). Le contenu des bandeaux (hero et pages intérieures) reprend exactement cette marge pour s'aligner sur le logo. Le hero mesure clamp(600px, 88svh, 860px), contenu centré verticalement dans une colonne de 760px au plus ; la barre de raccourcis occupe toute la largeur en bas.
 - **En-tête de section** (`.head`) : grille à deux colonnes 1.35fr / 1fr, titre à gauche, chapô à droite aligné en bas, écart 18px / 64px ; une seule colonne sous 760px.
 - **Grilles de cartes** : `auto-fill` avec minimum 290px (240px dans certains blocs), écart clamp(14px, 1.6vw, 24px).
-- **Points de rupture observés** : 1240px (menu burger), 960 / 900 / 860px (grilles à 2 colonnes, détail en 1 colonne), 760px (barre de navigation basse sur mobile, en-têtes en 1 colonne), 560 / 520px (1 colonne), 420 / 380px (ajustements fins).
+- **Points de rupture observés** : 1060px (menu burger), 960 / 900 / 860px (grilles à 2 colonnes, détail en 1 colonne), 760px (barre de navigation basse sur mobile, en-têtes en 1 colonne), 560 / 520px (1 colonne), 420 / 380px (ajustements fins).
 - **Mobile** : une barre de navigation basse à 5 entrées apparaît sous 760px ; les éléments fixes remontent pour ne pas la recouvrir.
 
 ## Elevation & Depth
@@ -266,8 +266,10 @@ Collage de deux photos tirées comme des épreuves : la principale (4/3) avec un
 Champs pleine largeur, 16px (pas de zoom iOS), padding 12px 14px, filet 1px, rayon 6px, fond carte. Recherche : pilule de 50px (58px dans l'overlay) avec icône à gauche.
 
 ### Navigation
-- **En-tête** : transparent et texte crème sur le hero, il devient papier translucide flouté (94 %, flou 14px) avec un filet au défilement. Médaillon du logo (48px, image du réglage « Logo », repli : soleil dessiné) + MISEBOSEBO en Playfair 19px 800 et « Discover Fitovinagny » en capitales 10.5px. Liens 14.5px 500 à 85 % d'opacité, page active soulignée d'un trait soleil de 2px. Outils ronds de 46px (recherche, voyage, carte) et sélecteur de langue en pilule (langue active en vert forêt, texte papier).
-- **Mobile** : menu burger sous 1240px ; barre basse à 5 entrées sous 760px.
+- **En-tête** : barre flottante arrondie (rayon 18px, marges de 10px), fond forêt profonde translucide à 60 % flouté (12px) sur le hero, opaque à 94 % avec ombre au défilement ; texte crème partout. Médaillon du logo (48px, image du réglage « Logo », repli : soleil dessiné) + MISEBOSEBO en Playfair 19px 800 et « Discover Fitovinagny » en capitales 10.5px.
+- **Menu court** (Header › Menu principal) : 4 entrées au plus visibles. Une entrée avec icône n'affiche que l'icône (libellé lu par les lecteurs d'écran) ; une entrée avec « Sous-liens » devient un menu déroulant (chevron qui pivote, ouverture au survol ou au clic, fermeture par Échap / clic extérieur). Liens 15px 500, page active soulignée d'un trait vert clair (#8CC3A7) de 2px. Panneau déroulant : forêt à 97 %, rayon 14px, liens 15px avec icône soleil, survol en voile crème 8 %.
+- **Outils** : sélecteur FR / EN / MG encadré de deux filets verticaux (langue active en pastille vert forêt), puis outils ronds de 46px (recherche, voyage, carte).
+- **Mobile** : menu burger sous 1060px ; panneau plein écran avec les entrées directes en Playfair et les groupes en sous-titre capitales + liens à icône sur 2 colonnes (1 sous 420px). Sous 560px la barre passe à 62px de haut, marges de 8px. Barre basse à 5 entrées sous 760px.
 
 ### Signature : Hero
 D'après la maquette du client. Panorama côtier plein cadre, fondu vert forêt depuis la gauche. Colonne de texte : mention de lieu en capitales crème précédée d'un repère soleil, titre display en un bloc (titre + signature), chapô, deux boutons (soleil + fantôme). En bas, une barre de raccourcis pleine largeur (fond forêt translucide à 66 %, filet crème en haut, liens de 66px avec icône soleil, séparateurs verticaux de 1px), masquée sous 760px où la barre de navigation basse prend le relais. Sous 520px, les boutons passent en pleine largeur. Image décorative (`alt=""`) ; apparition dans l'ordre de lecture (0 / .08 / .16 / .24s), le titre ne fait que glisser et reste visible dès le premier affichage.

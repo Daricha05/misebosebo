@@ -46,7 +46,15 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const [{ settings, header, footer, uiMap: ui }, user, draft] = await Promise.all([getGlobals(locale), currentUser(), draftMode()])
 
   const nav = (header.nav ?? [])
-    .map((n, i) => ({ href: hrefOf(n.link, locale) || '#', label: n.link?.label || '', path: `nav.${i}.link.label` }))
+    .map((n, i) => ({
+      href: hrefOf(n.link, locale) || '#',
+      label: n.link?.label || '',
+      path: `nav.${i}.link.label`,
+      icon: n.icon || null,
+      children: (n.children ?? [])
+        .map((x, j) => ({ href: hrefOf(x.link, locale) || '#', label: x.link?.label || '', path: `nav.${i}.children.${j}.link.label`, icon: x.icon || null }))
+        .filter((x) => x.label),
+    }))
     .filter((n) => n.label)
   const mobile = (header.mobileNav ?? [])
     .map((n) => ({ href: hrefOf(n.link, locale) || '#', label: n.link?.label || '', icon: n.icon || 'arrow' }))

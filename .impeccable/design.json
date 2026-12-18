@@ -220,13 +220,13 @@
       {
         "name": "header",
         "value": "0.35s",
-        "purpose": "Passage de l'en-tête transparent à l'en-tête papier."
+        "purpose": "Passage de la barre flottante translucide à la barre opaque au défilement."
       }
     ],
     "breakpoints": [
       {
         "name": "nav-burger",
-        "value": "1240px"
+        "value": "1060px"
       },
       {
         "name": "two-col",

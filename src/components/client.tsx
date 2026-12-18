@@ -32,7 +32,8 @@ export function LangSwitch({ locale }: { locale: string }) {
 }
 
 /* -------------------------------------------------------------- En-tête */
-export type NavItem = { href: string; label: string; path: string }
+export type NavLink = { href: string; label: string; path: string; icon?: string | null }
+export type NavItem = NavLink & { children?: NavLink[] }
 
 export function SiteHeader({
   locale,
@@ -54,6 +55,8 @@ export function SiteHeader({
   const [solid, setSolid] = useState(false)
   const [open, setOpen] = useState(false)
   const [bar, setBar] = useState(true)
+  const [drop, setDrop] = useState<number | null>(null)
+  const navRef = useRef<HTMLElement>(null)
   const path = usePathname()
   useEffect(() => {
     const on = () => setSolid(window.scrollY > 40)
@@ -61,7 +64,22 @@ export function SiteHeader({
     addEventListener('scroll', on, { passive: true })
     return () => removeEventListener('scroll', on)
   }, [])
-  useEffect(() => setOpen(false), [path])
+  useEffect(() => {
+    setOpen(false)
+    setDrop(null)
+  }, [path])
+  // Menu déroulant : fermeture par Échap ou clic en dehors.
+  useEffect(() => {
+    if (drop === null) return
+    const key = (e: KeyboardEvent) => e.key === 'Escape' && setDrop(null)
+    const out = (e: PointerEvent) => !navRef.current?.contains(e.target as Node) && setDrop(null)
+    addEventListener('keydown', key)
+    addEventListener('pointerdown', out)
+    return () => {
+      removeEventListener('keydown', key)
+      removeEventListener('pointerdown', out)
+    }
+  }, [drop])
   const target = { global: 'header' as const }
   return (
     <>
@@ -82,12 +100,35 @@ export function SiteHeader({
               <small>{tagline}</small>
             </span>
           </Link>
-          <nav className="nav" aria-label="Navigation principale">
-            {nav.map((n, i) => (
-              <Link key={i} href={n.href} className={path === n.href ? 'act' : ''}>
-                <Editable value={n.label} path={n.path} target={target} />
-              </Link>
-            ))}
+          <nav className="nav" aria-label="Navigation principale" ref={navRef}>
+            {nav.map((n, i) =>
+              n.children?.length ? (
+                <div key={i} className={`dd${drop === i ? ' open' : ''}`} onMouseEnter={() => setDrop(i)} onMouseLeave={() => setDrop(null)}>
+                  <button
+                    type="button"
+                    className={n.children.some((x) => x.href === path) ? 'act' : ''}
+                    aria-expanded={drop === i}
+                    aria-controls={`dd-${i}`}
+                    onClick={() => setDrop(drop === i ? null : i)}
+                  >
+                    <Editable value={n.label} path={n.path} target={target} />
+                    <Icon n="down" s={16} />
+                  </button>
+                  <div className="ddp" id={`dd-${i}`}>
+                    {n.children.map((x, j) => (
+                      <Link key={j} href={x.href} className={path === x.href ? 'act' : ''} tabIndex={drop === i ? 0 : -1}>
+                        {x.icon && <Icon n={x.icon} s={18} />}
+                        <Editable value={x.label} path={x.path} target={target} />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <Link key={i} href={n.href} className={`${path === n.href ? 'act' : ''}${n.icon ? ' ico' : ''}`} aria-label={n.icon ? n.label : undefined}>
+                  {n.icon ? <Icon n={n.icon} s={20} /> : <Editable value={n.label} path={n.path} target={target} />}
+                </Link>
+              ),
+            )}
           </nav>
           <div className="tools">
             <SearchButton locale={locale} ui={ui} />
@@ -115,11 +156,23 @@ export function SiteHeader({
           </button>
         </div>
         <nav>
-          {nav.map((n, i) => (
-            <Link key={i} href={n.href} tabIndex={open ? 0 : -1}>
-              {n.label}
-            </Link>
-          ))}
+          {nav.map((n, i) =>
+            n.children?.length ? (
+              <div key={i} className="mmg">
+                <p>{n.label}</p>
+                {n.children.map((x, j) => (
+                  <Link key={j} href={x.href} tabIndex={open ? 0 : -1}>
+                    {x.icon && <Icon n={x.icon} s={20} />}
+                    {x.label}
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <Link key={i} className="mmt" href={n.href} tabIndex={open ? 0 : -1}>
+                {n.label}
+              </Link>
+            ),
+          )}
         </nav>
         <div className="bot">
           <LangSwitch locale={locale} />

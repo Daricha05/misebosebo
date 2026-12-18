@@ -8,6 +8,7 @@ import * as migration_20261216_123335_m5_festival from './20261216_123335_m5_fes
 import * as migration_20261216_125552_festival_video from './20261216_125552_festival_video';
 import * as migration_20261216_132026_m6_storage from './20261216_132026_m6_storage';
 import * as migration_20261217_122809_welcome_collage from './20261217_122809_welcome_collage';
+import * as migration_20261218_064127_header_dropdowns from './20261218_064127_header_dropdowns';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20261217_122809_welcome_collage.up,
     down: migration_20261217_122809_welcome_collage.down,
-    name: '20261217_122809_welcome_collage'
+    name: '20261217_122809_welcome_collage',
+  },
+  {
+    up: migration_20261218_064127_header_dropdowns.up,
+    down: migration_20261218_064127_header_dropdowns.down,
+    name: '20261218_064127_header_dropdowns'
   },
 ];

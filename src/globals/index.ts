@@ -1,6 +1,6 @@
 import type { Field, GlobalConfig } from 'payload'
 import { admins, anyone, editors } from '@/access/roles'
-import { linkGroup } from '@/fields'
+import { iconField, linkGroup } from '@/fields'
 import { revalidateAll } from '@/utilities/revalidate'
 
 const t = (name: string, label: string, def?: string): Field => ({
@@ -79,7 +79,24 @@ export const Header: GlobalConfig = {
   access: { read: anyone, update: editors },
   hooks: { afterChange: [revalidateAll] },
   fields: [
-    { name: 'nav', label: 'Menu principal', type: 'array', maxRows: 9, fields: [linkGroup('link')] },
+    {
+      name: 'nav',
+      label: 'Menu principal',
+      type: 'array',
+      maxRows: 9,
+      admin: { description: 'Une entrée avec des sous-liens devient un menu déroulant (son propre lien est alors ignoré).' },
+      fields: [
+        { ...iconField('icon'), label: 'Icône', defaultValue: undefined, admin: { description: 'Facultative : si elle est choisie, seule l’icône s’affiche (le libellé reste lu par les lecteurs d’écran).' } },
+        linkGroup('link'),
+        {
+          name: 'children',
+          label: 'Sous-liens',
+          type: 'array',
+          maxRows: 8,
+          fields: [{ ...iconField('icon'), label: 'Icône', defaultValue: undefined }, linkGroup('link')],
+        },
+      ],
+    },
     { name: 'mobileNav', label: 'Barre mobile (5 max.)', type: 'array', maxRows: 5, fields: [{ name: 'icon', type: 'text' }, linkGroup('link')] },
   ],
 }
